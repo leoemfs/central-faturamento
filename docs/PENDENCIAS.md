@@ -3,7 +3,7 @@
 ## Fila aprovada
 | # | Item | Tamanho | Situação |
 |---|---|---|---|
-| 1 | Alertas agrupados por unidade e tipo | M | construído na v0.5.0; falta testar com os dados reais e publicar |
+| 1 | Alertas agrupados por unidade e tipo | M | publicado na v0.5.0; falta conferir com os dados reais |
 | 2 | Tela de vínculos de convênio | M | pronto para começar |
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
