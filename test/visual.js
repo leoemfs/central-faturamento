@@ -40,9 +40,9 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     await p.setViewportSize({ width: 800, height: 900 }); await p.waitForTimeout(200); ok((await p.locator('.sidebar').boundingBox()).width === 64, 'janela estreita recolhe sozinha');
     await p.setViewportSize({ width: 1366, height: 900 });
 
-    await ir('configuracoes/geral'); await p.check('[name=ap-cor][value=vinho]'); ok(await css('#gf-save', 'backgroundColor') === 'rgb(140, 47, 69)', 'cor de destaque muda na hora');
-    await p.check('[name=ap-tema][value=dark]'); await p.reload(); await p.waitForSelector('#ap-card'); ok(await css('body', 'backgroundColor') === 'rgb(18, 24, 33)' && await p.isChecked('[name=ap-cor][value=vinho]'), 'tema escuro e cor continuam ao reabrir');
-    await p.click('#ap-padrao'); ok(await css('body', 'backgroundColor') === 'rgb(243, 246, 250)' && await css('#gf-save', 'backgroundColor') === 'rgb(31, 95, 153)', '«Voltar ao padrão» volta ao claro e azul');
+    await ir('configuracoes/geral'); await p.click('label:has([name=ap-cor][value=vinho])'); ok(await css('#op-save', 'backgroundColor') === 'rgb(140, 47, 69)', 'cor de destaque muda na hora');
+    await p.click('label:has([name=ap-tema][value=dark])'); await p.reload(); await p.waitForSelector('#ap-card'); ok(await css('body', 'backgroundColor') === 'rgb(18, 24, 33)' && await p.isChecked('[name=ap-cor][value=vinho]'), 'tema escuro e cor continuam ao reabrir');
+    await p.click('#ap-padrao'); ok(await css('body', 'backgroundColor') === 'rgb(243, 246, 250)' && await css('#op-save', 'backgroundColor') === 'rgb(31, 95, 153)', '«Voltar ao padrão» volta ao claro e azul');
     await p.emulateMedia({ colorScheme: 'dark' }); await p.waitForTimeout(200); ok(await css('body', 'backgroundColor') === 'rgb(18, 24, 33)', 'automático segue o Windows'); await p.emulateMedia({ colorScheme: 'light' }); await p.waitForTimeout(200);
     ok(await p.evaluate(() => Object.keys(localStorage).every(k => /^(central-|cgf)/.test(k))), 'nomes próprios no navegador: ' + await p.evaluate(() => Object.keys(localStorage).join(', ')));
 

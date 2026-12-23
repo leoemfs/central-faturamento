@@ -16,6 +16,11 @@ Mesma linha visual do Repasse Médico, com os aplicativos independentes: o padr�
 - **Guias:** Início fixo, no máximo 8; a aberta há mais tempo fecha sozinha.
 - **Menu:** recolhe no ☰ ou com Ctrl+B; em janela estreita começa recolhido. Contagem de críticos em vermelho.
 
+## Fidelidade à família
+- Repasse Médico, Contas a Pagar e Central devem parecer do mesmo projeto. Ao mexer numa peça que existe lá, **conferir medidas, textos e ícones no original**, não aproximar de memória.
+- **Ícones do menu:** o mesmo desenho do Repasse para a mesma função (Início, Não conformidades, Configurações).
+- **Ícone do aplicativo:** `icones/icone.svg`, com fundo azul-marinho, folha e círculo com $. O que é só da Central: as barras na folha e o anel de andamento. Os PNG são gerados dele, e o mesmo desenho está embutido no `index.html`.
+
 ## Preferências de cada pessoa
 Tema, cor, menu e guias ficam só no navegador, com nomes que começam por `central-faturamento.` (o endereço é dividido com outros projetos).
 
