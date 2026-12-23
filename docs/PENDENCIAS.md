@@ -8,7 +8,7 @@
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
-| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | pedido em 23/12/2026; prévia simples da parte 1 enviada; falta aprovar |
+| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | pedido em 23/12/2026; prévia simples da parte 1 (v2, com guias e tema escuro) enviada; falta aprovar |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -18,9 +18,9 @@
 
 ### Item 6 — Mesmo visual do Repasse Médico (divisão proposta, a aprovar)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
-- Parte 1, aparência: cores, menu lateral (grupos com título, recolher para só ícones), topo, botões, cartões, abas, tabelas, avisos e janelas. Trazer as regras de telas para um `docs/padrao-de-telas.md` próprio.
-- Parte 2, navegação: busca Ctrl+K no menu, subitens no menu, telas abertas em abas no topo e favoritos.
-- Parte 3, extras: tema escuro e Guia de uso.
+- Parte 1, aparência: cores, menu lateral (grupos com título, recolher para só ícones), topo, botões, cartões, abas, tabelas, avisos e janelas, mais as **guias** no topo (telas abertas em abas, pedido de 23/12/2026) e, se aprovado, tema escuro e cor de destaque. Trazer as regras de telas para um `docs/padrao-de-telas.md` próprio.
+- Parte 2, navegação: busca Ctrl+K no menu, subitens no menu e favoritos.
+- Parte 3, extras: Guia de uso.
 - Fica próprio da Central: nome, ícone, itens do menu e conteúdo das telas.
 
 ### O que dá para reaproveitar do Repasse Médico (levantado em 23/12/2026, v3.0.0-alpha.116; nada aprovado)
