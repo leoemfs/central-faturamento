@@ -6,3 +6,5 @@ Roda inteira no navegador (Edge ou Chrome), em um único HTML, sem servidor. Pla
 
 - Regras de trabalho: [`CLAUDE.md`](CLAUDE.md)
 - Fila e decisões: [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md)
+
+A ferramenta é o arquivo [`index.html`](index.html), publicado em https://leoemfs.github.io/central-faturamento/.

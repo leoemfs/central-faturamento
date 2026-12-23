@@ -3,10 +3,10 @@
 ## Fila aprovada
 | # | Item | Tamanho | Situação |
 |---|---|---|---|
-| 1 | Alertas agrupados por unidade e tipo | M | falta o HTML v0.4 |
-| 2 | Tela de vínculos de convênio | M | falta o HTML v0.4 |
-| 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | falta o HTML v0.4 |
-| 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | Leonardo vai criar o repositório |
+| 1 | Alertas agrupados por unidade e tipo | M | pronto para começar |
+| 2 | Tela de vínculos de convênio | M | pronto para começar |
+| 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
+| 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
