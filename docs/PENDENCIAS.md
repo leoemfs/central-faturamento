@@ -8,7 +8,7 @@
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
-| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | pedido em 23/12/2026; prévia simples da parte 1 (v2, com guias e tema escuro) enviada; falta aprovar |
+| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 construída na v0.6.0, falta publicar; parte 2 a aprovar |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -16,9 +16,9 @@
 - Nunca apagar, mover ou alterar as planilhas dos faturistas. Continua possível importar escolhendo arquivos.
 - O navegador pode pedir para liberar o acesso de novo ao reabrir.
 
-### Item 6 — Mesmo visual do Repasse Médico (divisão proposta, a aprovar)
+### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
-- Parte 1, aparência: cores, menu lateral (grupos com título, recolher para só ícones), topo, botões, cartões, abas, tabelas, avisos e janelas, mais as **guias** no topo (telas abertas em abas, pedido de 23/12/2026) e, se aprovado, tema escuro e cor de destaque. Trazer as regras de telas para um `docs/padrao-de-telas.md` próprio.
+- Parte 1, aparência (**feita na v0.6.0**; regras em `docs/padrao-de-telas.md`): cores, menu lateral (grupos com título, recolher para só ícones), topo, botões, cartões, abas, tabelas, avisos e janelas, mais as **guias** no topo (telas abertas em abas, pedido de 23/12/2026), tema escuro e cor de destaque.
 - Parte 2, navegação: busca Ctrl+K no menu, subitens no menu e favoritos.
 - Parte 3, extras: Guia de uso.
 - Fica próprio da Central: nome, ícone, itens do menu e conteúdo das telas.
@@ -28,7 +28,7 @@ Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum
 
 | Ideia | Como é no Repasse | Onde entra aqui | Tamanho |
 |---|---|---|---|
-| Aparência em Configurações | tema automático, claro ou escuro; 5 cores de destaque; topo que some ou fica preso ao rolar; «Voltar ao padrão»; vale só no navegador da pessoa | item 6, junto do visual | M |
+| Aparência em Configurações | tema automático, claro ou escuro; 5 cores de destaque; topo que some ou fica preso ao rolar; «Voltar ao padrão»; vale só no navegador da pessoa | tema e cor feitos na v0.6.0; falta decidir o topo ao rolar | P |
 | Selo «só sua» / «da equipe» | mostra se a configuração é da pessoa ou compartilhada | item 5, parte 2 | P |
 | Backup diário na pasta | um por dia ao abrir, relido depois de gravar, mantém os últimos 30 e lista para restaurar | item 5, parte 1 | M |
 | Restaurar por partes | mostra o que há no arquivo e a pessoa escolhe; guarda antes uma cópia do estado atual | item 5, parte 1 | M |
@@ -53,7 +53,7 @@ Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum
 
 ## Decidido
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js` e `node test/alertas.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js` e `node test/visual.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.

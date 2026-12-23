@@ -1,0 +1,23 @@
+# Padrão de telas da Central (aprovado pelo Leonardo em 23/12/2026)
+
+Mesma linha visual do Repasse Médico, com os aplicativos independentes: o padrão foi refeito aqui, sem código ou arquivo em comum. Quando o padrão mudar lá, a mudança só vem para cá se o Leonardo pedir.
+
+## Níveis
+- **Grupo** do menu (título) → **tela** (item do menu, abre uma guia no topo) → **aba** (linha abaixo do topo). Não existe aba dentro de aba: quando parecer preciso, vira outra tela.
+- **Seção**: cartão com título. **Função**: botão. **Janela**: edição de um item só, com título e botões fixos.
+- Teste para cada coisa nova: outro objeto → tela; outro jeito de ver o mesmo objeto → aba; bloco de informação → seção; algo que se faz → botão; editar um item → janela.
+
+## Aparência
+- **Cores:** sempre pelas variáveis do início do `index.html` (`--pri`, `--card`, `--bd`, `--tx`…). Cor fixa quebra o tema escuro.
+- **Cores de situação** (crítico, atenção, em dia) têm significado e não mudam com a cor de destaque.
+- **Botões:** um principal cheio (`btn-primary`) por tela; os outros contornados. Apagar sempre em vermelho e com confirmação.
+- **Tabelas:** cabeçalho na cor de destaque. **Cartões:** borda e sombra leves.
+- **Topo:** título à esquerda; operador e ações à direita; guias logo abaixo, presas no alto ao rolar.
+- **Guias:** Início fixo, no máximo 8; a aberta há mais tempo fecha sozinha.
+- **Menu:** recolhe no ☰ ou com Ctrl+B; em janela estreita começa recolhido. Contagem de críticos em vermelho.
+
+## Preferências de cada pessoa
+Tema, cor, menu e guias ficam só no navegador, com nomes que começam por `central-faturamento.` (o endereço é dividido com outros projetos).
+
+## Conferência
+`node test/visual.js` percorre todas as telas nos dois temas e acusa texto com pouco contraste ou área clara esquecida no escuro.
