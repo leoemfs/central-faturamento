@@ -21,7 +21,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     const conta = () => p.evaluate(() => { const l = Alerts.compute().filter(a => !a.ciente), G = Alerts.agrupar(l); return { total: l.length, crit: l.filter(a => a.prioridade === 'critico').length, soma: [...G.criticos, ...G.demais].flatMap(u => u.tipos).reduce((s, t) => s + t.itens.length, 0) }; });
     const c0 = await conta();
     ok(c0.total > 800 && c0.soma === c0.total && c0.crit === 3, `todos os alertas entram em um grupo, uma vez só (${c0.total})`);
-    ok(await n('.alert') === 0 && await n('[aria-expanded=true]') === 0, 'grupos começam fechados');
+    ok(await n('.alert') === 0 && await n('.al-tg[aria-expanded=true]') === 0, 'grupos começam fechados');
     ok((await p.locator('.al-sec').first().textContent()).includes('Críticos (3)'), 'críticos no topo, com contagem');
     const nomes = await p.locator('.al-g.u .al-tg > span:first-of-type').allTextContents();
     ok(nomes.indexOf('Unidade 2') > 0 && nomes.indexOf('Unidade 2') < nomes.indexOf('Unidade 10'), 'unidades em ordem: ' + nomes.join(' | '));
