@@ -3,7 +3,7 @@
 ## Fila aprovada
 | # | Item | Tamanho | Situação |
 |---|---|---|---|
-| 1 | Alertas agrupados por unidade e tipo | M | pronto para começar |
+| 1 | Alertas agrupados por unidade e tipo | M | prévia simples feita, aguardando aprovação |
 | 2 | Tela de vínculos de convênio | M | pronto para começar |
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
@@ -26,6 +26,7 @@
 - Mostrar «Produção 10/2026 · Competência 11/2026»? Hoje a ferramenta usa o mês de atendimento.
 
 ## Decidido
+- Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
 - v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
