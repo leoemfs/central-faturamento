@@ -8,7 +8,7 @@
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
-| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | pedido em 23/12/2026; falta aprovar a prévia e a divisão em partes |
+| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | pedido em 23/12/2026; prévia simples da parte 1 enviada; falta aprovar |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -22,6 +22,24 @@ Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repas
 - Parte 2, navegação: busca Ctrl+K no menu, subitens no menu, telas abertas em abas no topo e favoritos.
 - Parte 3, extras: tema escuro e Guia de uso.
 - Fica próprio da Central: nome, ícone, itens do menu e conteúdo das telas.
+
+### O que dá para reaproveitar do Repasse Médico (levantado em 23/12/2026, v3.0.0-alpha.116; nada aprovado)
+Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum.
+
+| Ideia | Como é no Repasse | Onde entra aqui | Tamanho |
+|---|---|---|---|
+| Aparência em Configurações | tema automático, claro ou escuro; 5 cores de destaque; topo que some ou fica preso ao rolar; «Voltar ao padrão»; vale só no navegador da pessoa | item 6, junto do visual | M |
+| Selo «só sua» / «da equipe» | mostra se a configuração é da pessoa ou compartilhada | item 5, parte 2 | P |
+| Backup diário na pasta | um por dia ao abrir, relido depois de gravar, mantém os últimos 30 e lista para restaurar | item 5, parte 1 | M |
+| Restaurar por partes | mostra o que há no arquivo e a pessoa escolhe; guarda antes uma cópia do estado atual | item 5, parte 1 | M |
+| Criar pastas padronizadas | mostra antes o que vai criar; nunca apaga, move nem substitui (grava « (2)») | item 5, parte 1; estrutura a definir com o Leonardo | M |
+| Gravar os Excel na pasta | opção no lugar de Downloads | item 5, parte 1 | P |
+| Sincronização entre duas pessoas | compara a minha versão, a da pasta e a última em comum; só o que os dois mudaram vira escolha; confere a data antes de gravar e relê depois | item 5, parte 2 (referência: `docs/padrao-sincronizacao.md` do Repasse) | G |
+| Aviso «Nova versão publicada» | confere ao abrir e a cada 30 min; botão «Atualizar agora» | versão junto com outra mudança | P |
+| Testes automáticos no GitHub | rodam a cada envio | junto com a próxima versão | P |
+
+- Cuidado: os dois sites ficam em `leoemfs.github.io`, e o navegador guarda os dados por endereço. Toda chave nova da Central precisa de nome próprio, para não misturar com as do Repasse.
+- Não trazer: regras de repasse, equivalências TUSS, modelos de exportação e as pastas do Repasse.
 
 ## Sugestões (não aprovadas)
 - Não conformidades (G) e Indicadores (G): itens «futuro» do menu
