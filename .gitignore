@@ -1,0 +1,6 @@
+dados/
+node_modules/
+*.xlsx
+!planilhas_padrao/*MODELO*.xlsx
+*.csv
+backup-*.json
