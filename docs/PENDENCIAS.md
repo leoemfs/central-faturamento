@@ -41,8 +41,23 @@ Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum
 - Cuidado: os dois sites ficam em `leoemfs.github.io`, e o navegador guarda os dados por endereço. Toda chave nova da Central precisa de nome próprio, para não misturar com as do Repasse.
 - Não trazer: regras de repasse, equivalências TUSS, modelos de exportação e as pastas do Repasse.
 
+## v0.6.2 — rapidez e acabamento (24/12/2026, falta conferir com os dados reais)
+Medido com 12 mil remessas fictícias:
+- Previsões de pagamento abria em 1 s e agora abre em menos de 0,1 s (a demora era a ordenação da tabela). Trocar de tela: de 50 ms para menos de 20 ms; os alertas só são recalculados quando algum dado muda.
+- Previsões: soma em R$ do que está filtrado ou pesquisado; salvar uma remessa mantém a ordem e a quantidade na tela.
+- Tabelas longas: cabeçalho preso e barra de rolagem à vista. Números com ponto de milhar.
+- Janelas: Esc ou ✕ com algo digitado pergunta antes de descartar.
+
 ## Sugestões (não aprovadas)
-- Não conformidades (G) e Indicadores (G): itens «futuro» do menu
+Levantadas em 24/12/2026, na ordem recomendada:
+- **Baixa em lote** (M): marcar várias remessas em Previsões e confirmar o recebimento de uma vez; o mesmo para entregas. Hoje é uma por uma. A decidir: o valor recebido fica vazio ou repete o da NF?
+- **Quadro por unidade** (M): uma linha por unidade com fechamento, NF e previsão pendentes, vencidas em R$ e data da última planilha; clicar aplica o filtro. Usa as mesmas contas do item 3 da fila: fazer juntos.
+- **Busca Ctrl+K** (M): já prevista no item 6, parte 2; achar também remessa, NF e convênio.
+- **Indicadores, parte 1** (G): onde as remessas param (fechamento → NF → pagamento, em dias e R$), pagas até a previsão, glosa e faturado × recebido por competência. As datas já vêm das planilhas; regras de cada conta a confirmar.
+- **Previsões caber na tela** (P, com prévia): em tela de 1366 px a coluna Pagamento ainda fica cortada; juntar ou esconder colunas.
+
+Anteriores:
+- Não conformidades (G): item «futuro» do menu
 - Convênio agrupador (UNIMED de todas as unidades) (M)
 - Fechar e reabrir competência com justificativa (M)
 - Lote e protocolo exigidos só nos convênios marcados no cadastro (P)
@@ -53,7 +68,7 @@ Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum
 
 ## Decidido
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js` e `node test/visual.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js` e `node test/uso.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.
