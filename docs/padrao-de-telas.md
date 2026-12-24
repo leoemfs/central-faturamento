@@ -12,6 +12,8 @@ Mesma linha visual do Repasse Médico, com os aplicativos independentes: o padr�
 - **Cores de situação** (crítico, atenção, em dia) têm significado e não mudam com a cor de destaque.
 - **Botões:** um principal cheio (`btn-primary`) por tela; os outros contornados. Apagar sempre em vermelho e com confirmação.
 - **Tabelas:** cabeçalho na cor de destaque. **Cartões:** borda e sombra leves.
+- **Tabela longa:** rola dentro da tela, com o cabeçalho preso. **Números:** com ponto de milhar (`U.fmtInt`).
+- **Janela com formulário:** Esc e ✕ perguntam antes de descartar o que foi digitado; «Cancelar» fecha direto.
 - **Topo:** título à esquerda; operador e ações à direita; guias logo abaixo, presas no alto ao rolar.
 - **Guias:** Início fixo, no máximo 8; a aberta há mais tempo fecha sozinha.
 - **Menu:** recolhe no ☰ ou com Ctrl+B; em janela estreita começa recolhido. Contagem de críticos em vermelho.
