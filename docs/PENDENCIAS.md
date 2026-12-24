@@ -60,9 +60,14 @@ Medido com 12 mil remessas fictícias:
 - Refeito aqui, no método do Repasse, sem código em comum. Falta o Leonardo ler e dizer o que não ficou claro.
 - Atualizar junto com cada mudança de tela (regra no `CLAUDE.md`; teste `test/guia.js`).
 
+## v0.8.1 — vínculo de convênio inativado (pedido em 24/12/2026)
+- Corrigido: ao importar depois de inativar um convênio, as remessas dele que não estão no MV ficavam «sem vínculo» ou passavam, sem aviso, para um convênio ativo de nome parecido. Agora continuam no convênio inativo, enquanto o nome na planilha for o mesmo.
+- Só mudam de convênio se um ativo tiver exatamente aquele nome ou nome alternativo, se o nome mudar na planilha ou se a pessoa escolher outro na prévia.
+- Remessa nova não entra sozinha em convênio inativo; escolhido na prévia, agora fica valendo (antes se perdia).
+- Vínculo perdido antes desta versão não volta sozinho: escolher o convênio na prévia da próxima importação.
+
 ## Sugestões (não aprovadas)
 Levantadas ao escrever o guia (24/12/2026):
-- **Convênio inativado perde o vínculo** (P): na importação seguinte, as remessas dele que não estão no MV voltam a «sem vínculo». O guia já avisa; o melhor seria manter o vínculo antigo.
 - **«?» em cada tela** (P): abrir o guia direto na seção daquela tela.
 
 Levantadas em 24/12/2026, na ordem recomendada:
@@ -83,7 +88,7 @@ Anteriores:
 ## Decidido
 - Baixa em lote: o valor recebido fica **vazio**; remessa já paga não pode ser marcada; data no futuro não é aceita; observações antigas são mantidas; uma linha de histórico por registro; «Desfazer» por 12 segundos, sem mexer no que foi mudado depois.
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js` e `node test/guia.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js`, `node test/guia.js` e `node test/vinculo.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.
