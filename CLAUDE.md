@@ -33,6 +33,7 @@ Várias mudanças P/M na mesma versão. Uma sessão por vez mexendo no repositó
 - A importação não apaga: preserva confirmações, observações e histórico.
 - Não inventar regra de faturamento: confirmar com o Leonardo e registrar em `docs/PENDENCIAS.md`.
 - Planilha dos faturistas não leva indicadores do gestor (sem abas de resumo ou pendências).
+- **Guia de uso:** mudou algo que a pessoa vê ou faz (tela, aba, botão, aviso, configuração)? Atualizar o guia **no mesmo PR**: texto em `SECOES`, no módulo `Guia` do `index.html`, e subir `ATUALIZADO`. `node test/guia.js` falha se uma tela, aba, link ou nome de botão ficar desatualizado.
 
 ## Git
 - PR para `main`; antes de abrir, juntar `origin/main`. Sempre mandar o link do PR.

@@ -8,7 +8,7 @@
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
-| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 2 a aprovar |
+| 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 3 (Guia de uso) feita na v0.8.0; parte 2 a aprovar |
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
@@ -21,7 +21,7 @@
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
 - Parte 1, aparência (**feita na v0.6.0**; regras em `docs/padrao-de-telas.md`): cores, menu lateral (grupos com título, recolher para só ícones), topo, botões, cartões, abas, tabelas, avisos e janelas, mais as **guias** no topo (telas abertas em abas, pedido de 23/12/2026), tema escuro e cor de destaque.
 - Parte 2, navegação: busca Ctrl+K no menu, subitens no menu e favoritos.
-- Parte 3, extras: Guia de uso.
+- Parte 3, extras: Guia de uso (**feita na v0.8.0**).
 - Fica próprio da Central: nome, ícone, itens do menu e conteúdo das telas.
 
 ### O que dá para reaproveitar do Repasse Médico (levantado em 23/12/2026, v3.0.0-alpha.116; nada aprovado)
@@ -55,7 +55,16 @@ Medido com 12 mil remessas fictícias:
 - Colunas de Previsões: faturista embaixo da unidade e competência embaixo da remessa («est.» = estimada), para a coluna Pagamento caber em 1366 px. Não dá mais para ordenar por essas duas; os filtros continuam.
 - Corrigido da v0.6.2: «Mostrar mais» e salvar uma remessa jogavam a lista de volta ao topo.
 
+## v0.8.0 — Guia de uso (prévia aprovada em 24/12/2026)
+- Item novo no menu, em Configurações, com 13 seções: começar (o mês em 6 passos, primeira vez, menu), uma por tela, instalar e backup, planilha padrão, glossário e perguntas. Busca sem acento, botão que abre a tela e links para cada aba.
+- Refeito aqui, no método do Repasse, sem código em comum. Falta o Leonardo ler e dizer o que não ficou claro.
+- Atualizar junto com cada mudança de tela (regra no `CLAUDE.md`; teste `test/guia.js`).
+
 ## Sugestões (não aprovadas)
+Levantadas ao escrever o guia (24/12/2026):
+- **Convênio inativado perde o vínculo** (P): na importação seguinte, as remessas dele que não estão no MV voltam a «sem vínculo». O guia já avisa; o melhor seria manter o vínculo antigo.
+- **«?» em cada tela** (P): abrir o guia direto na seção daquela tela.
+
 Levantadas em 24/12/2026, na ordem recomendada:
 - **Quadro por unidade** (M): uma linha por unidade com fechamento, NF e previsão pendentes, vencidas em R$ e data da última planilha; clicar aplica o filtro. Usa as mesmas contas do item 3 da fila: fazer juntos.
 - **Busca Ctrl+K** (M): já prevista no item 6, parte 2; achar também remessa, NF e convênio.
@@ -74,7 +83,7 @@ Anteriores:
 ## Decidido
 - Baixa em lote: o valor recebido fica **vazio**; remessa já paga não pode ser marcada; data no futuro não é aceita; observações antigas são mantidas; uma linha de histórico por registro; «Desfazer» por 12 segundos, sem mexer no que foi mudado depois.
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js` e `node test/lote.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js` e `node test/guia.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.

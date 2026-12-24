@@ -22,7 +22,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     const css = (s, k) => p.locator(s).first().evaluate((e, k) => getComputedStyle(e)[k], k);
 
     ok((await p.locator('.grupo-nav').allTextContents()).join() === 'Trabalho do mês,Configurações,Em breve', 'menu em três grupos');
-    ok(await p.locator('#nav a').count() === 9 && (await p.textContent('#oper')) === 'Operador Exemplo', 'todas as telas no menu e operador no topo');
+    ok(await p.locator('#nav a').count() === 10 && (await p.textContent('#oper')) === 'Operador Exemplo', 'todas as telas no menu e operador no topo');
 
     ok((await guias()).join() === 'Início' && await p.locator('.guia button').count() === 0, 'começa só com Início, sem fechar');
     await ir('previsoes/conferencia'); await ir('convenios'); await ir('previsoes/conferencia');
@@ -63,7 +63,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     });
     for (const tema of ['light', 'dark']) {
       await p.evaluate(t => { Aparencia.gravar('tema', t); Aparencia.aplicar(); }, tema); const x = [];
-      for (const r of ['inicio', 'cronogramas/calendario', 'cronogramas/lista', 'cronogramas/regras', 'previsoes/lista', 'previsoes/conferencia', 'previsoes/regras', 'sincronizacao', 'convenios', 'configuracoes/geral', 'configuracoes/unidades', 'configuracoes/faturistas', 'configuracoes/feriados', 'configuracoes/leitura', 'configuracoes/backup', 'configuracoes/auditoria', 'procedimentos', 'nao-conformidades', 'indicadores']) {
+      for (const r of ['inicio', 'cronogramas/calendario', 'cronogramas/lista', 'cronogramas/regras', 'previsoes/lista', 'previsoes/conferencia', 'previsoes/regras', 'sincronizacao', 'convenios', 'configuracoes/geral', 'configuracoes/unidades', 'configuracoes/faturistas', 'configuracoes/feriados', 'configuracoes/leitura', 'configuracoes/backup', 'configuracoes/auditoria', 'guia/previsoes', 'guia/planilha', 'guia/computador', 'procedimentos', 'nao-conformidades', 'indicadores']) {
         await ir(r); if (/lista$/.test(r)) await p.locator('[data-marca]:not(:disabled)').first().check(); (await ruins()).forEach(v => x.push(r + ' → ' + v));
         if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], `${tema}-${r.replace('/', '-')}.png`) });
       }

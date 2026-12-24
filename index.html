@@ -355,11 +355,32 @@ input:not([type=checkbox],[type=radio],[type=file]),select,textarea{border-radiu
 .dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13px;margin:0 0 12px}.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:600}
 .assinatura{border-top:1px solid var(--bd2);margin:14px 0 0;padding-top:10px;font-size:12px;color:var(--mut)}
 
+/* Guia de uso: índice à esquerda, seção à direita */
+.gu-grade{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+.gu-grade .card{padding:16px 18px}.gu-grade h2{font-size:16px;font-weight:700;margin-bottom:10px}
+.gu-indice{position:sticky;top:46px;max-height:calc(100vh - 60px);overflow:auto}
+.gu-grupo{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--mut);margin:14px 0 4px}
+.gu-item{display:block;padding:4px 8px;border-radius:6px;font-size:13px;color:var(--tx);text-decoration:none}
+.gu-item:hover{background:var(--infob);color:var(--pri)}.gu-item.on{background:var(--infob);font-weight:700;color:var(--tx)}
+.gu-item:focus-visible{outline:2px solid var(--pri2);outline-offset:-1px}
+.gu-sec{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gu-cab{border-left:4px solid var(--pri)}.gu-cab h2{font-size:20px;margin:6px 0 4px}.gu-cab p{margin:0 0 12px;color:var(--mut)}
+.gu-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gu-passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.gu-passos li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;overflow-wrap:anywhere}
+.gu-passos li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--sobre);display:grid;place-items:center;font-weight:700;font-size:12px}
+.gu-passos span{color:var(--mut)}
+.gu-pares{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.gu-pares>.card:last-child:nth-child(odd){grid-column:1/-1}
+#view .gu-sec .table-wrap{max-height:none}
+.gu-def{margin:7px 0}.gu-def .chip{margin-right:3px}
+.gu-faq{margin:5px 0}.gu-faq summary{font-weight:600}.gu-faq p{margin:4px 0 8px;color:var(--mut)}
+.gu-cuidados{background:var(--warnb);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}.gu-cuidados h2 .ic{color:var(--warn)}.gu-cuidados p{margin:6px 0}
+
 @media (max-width:1280px){ .kpi-groups{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:1080px){ .grid-2,.grid-3,.ap-grade{grid-template-columns:1fr} }
 @media (max-width:900px){
   .topbar,#filters,#view{padding-left:16px;padding-right:16px} .guias{margin-left:16px;margin-right:16px}
-  .kpi-groups{grid-template-columns:1fr}
+  .kpi-groups,.gu-grade,.gu-pares{grid-template-columns:1fr} .gu-indice{position:static;max-height:none}
   .exc-row{grid-template-columns:1fr 1fr}
 }
 @media print{ .sidebar,#filters,.guias,.topo-dir{display:none} }
@@ -446,6 +467,7 @@ const Aparencia = (() => {
      Filtros    filtros globais persistentes
      UI         componentes (modal, toast, tabela, calendário, chips)
      Views      telas de cada módulo
+     Guia       guia de uso (texto e tela)
      Router     navegação por hash (#/modulo/aba)
 
    Fase 3: leitura das planilhas de faturamento e da exportação do Power BI (MV),
@@ -453,7 +475,7 @@ const Aparencia = (() => {
    ============================================================================= */
 
 const APP_ID = 'central-gestao-faturamento';
-const APP_VERSION = '0.7.0';
+const APP_VERSION = '0.8.0';
 /* Modelo padrão da planilha de controle (gerado a partir de Leitura.PADRAO), embutido para funcionar offline */
 const MODELO_XLSX_B64 = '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';
 
@@ -466,6 +488,7 @@ const ICONS = {
   building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M2 21h20"/>',
   book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
   gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/>',
   bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',
   alert:'<path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
@@ -2958,6 +2981,9 @@ const Views = {
     } }] });
   },
 
+  /* ---------------------------------------------------------------- GUIA DE USO */
+  guia(el, act, tab) { Guia.tela(el, tab); },
+
   /* ---------------------------------------------------------------- PROCEDIMENTOS */
   naoConformidades(el, act) {
     act.innerHTML = '';
@@ -3223,6 +3249,438 @@ const Views = {
   },
 };
 
+/* ============================== Guia: GUIA DE USO ==============================
+   SECOES é a única fonte do texto; a tela só desenha o que está aqui.
+   Mudou algo que a pessoa vê ou faz (tela, aba, botão, aviso, configuração)? Atualize a seção no mesmo PR e suba ATUALIZADO.
+   O teste test/guia.js falha se uma tela ou aba ficar fora do guia, ou se um link levar a lugar que não existe.
+
+   Campos (todos opcionais, menos id, grupo, titulo e resumo):
+     rota       tela que o botão «Abrir» abre            abas       [[chave da aba, nome, texto]]
+     passos     [[título, texto]] = «Passo a passo»      sinais     [[título, grupo em ST, [[chave, texto]]]] (o rótulo vem de ST)
+     roteiros   [[título, passos]], para mais de um      blocos     [[título, [[nome, texto]]]]
+     colunas    true = tabela das colunas da planilha padrão (vem de Leitura.PADRAO)
+     perguntas  [[pergunta, resposta]]                   cuidados   [texto]
+   No texto: **negrito** e [nome](#/tela/aba) para link. */
+const Guia = (() => {
+  const ATUALIZADO = '0.8.0';
+  const GRUPOS = [['comece', 'Comece aqui'], ['mes', 'Trabalho do mês'], ['config', 'Configurações'], ['consulta', 'Consulta']];
+  const SECOES = [
+    /* ---------- Comece aqui ---------- */
+    { id: 'mes', grupo: 'comece', titulo: 'O mês em 6 passos', rota: 'inicio',
+      resumo: 'A Central junta num lugar só as **planilhas das unidades** e os dados do **MV** (exportação do Power BI), mostra o que está pendente e guarda o que você confirma.',
+      passos: [
+        ['Traga os dados do MV', 'Em [Sincronização de dados](#/sincronizacao), clique em «Selecionar exportação» e escolha o arquivo do Power BI. Confira a prévia e confirme.'],
+        ['Traga as planilhas das unidades', 'Na mesma tela, use «Selecionar planilhas» ou «Selecionar pasta». A prévia mostra o que é novo, o que mudou e o que está fora do padrão, antes de gravar.'],
+        ['Veja o que pede atenção', 'No [Início](#/inicio), comece pelos alertas **críticos**. Clicar num alerta abre a remessa ou a entrega.'],
+        ['Registre as entregas aos convênios', 'Em [Lista de entregas](#/cronogramas/lista), marque o que já foi entregue e informe a data.'],
+        ['Confirme os recebimentos', 'Em [Previsões de pagamento](#/previsoes/lista), marque as remessas pagas e informe a data do recebimento.'],
+        ['Confira com o MV e guarde uma cópia', 'Em [Conferência com o MV](#/previsoes/conferencia), veja o que está no MV e falta na planilha. No fim, faça o [backup](#/configuracoes/backup).'],
+      ],
+      perguntas: [
+        ['Preciso seguir essa ordem?', 'Não. Dá para importar e confirmar a qualquer momento. Trazer o MV primeiro ajuda porque as remessas das planilhas são ligadas ao convênio certo pelo número. Se vier depois, a Central refaz essa ligação sozinha.'],
+        ['De quanto em quanto tempo devo importar?', 'Sempre que as planilhas mudarem. A Central só enxerga o que estava no arquivo na hora da importação.'],
+      ],
+      cuidados: ['A Central é uma ferramenta de apoio: ela **não altera** o MV nem as planilhas dos faturistas.', 'Os dados ficam só neste navegador, neste computador. Sem backup, trocar de computador ou limpar o navegador pode apagar tudo.'] },
+
+    { id: 'primeira-vez', grupo: 'comece', titulo: 'Primeira vez: cadastros', rota: 'configuracoes',
+      resumo: 'O que deixar pronto uma vez só. Depois disso, são apenas ajustes.',
+      passos: [
+        ['Informe o seu nome', 'Em [Configurações › Geral](#/configuracoes/geral), preencha «Operador». O nome fica registrado em cada confirmação e alteração.'],
+        ['Importe a exportação do Power BI', 'Em [Sincronização de dados](#/sincronizacao). Ela cadastra sozinha as unidades, os convênios e os faturistas.'],
+        ['Confira o código das unidades', 'Em [Configurações › Unidades](#/configuracoes/unidades). É pelo código que a Central reconhece de quem é cada planilha.'],
+        ['Complete os feriados', 'Os nacionais deste ano e do próximo já vêm prontos. Inclua os estaduais e municipais em [Feriados e dias não úteis](#/configuracoes/feriados).'],
+        ['Importe as planilhas das unidades', 'Na prévia, ligue os nomes de convênio que a Central não reconheceu. Ela aprende e não pergunta de novo.'],
+        ['Cadastre os cronogramas de entrega', 'Em [Convênios](#/convenios), clique no ícone de calendário do convênio, ou use «Novo cronograma» em [Cronogramas de entrega](#/cronogramas/regras).'],
+        ['Instale o aplicativo e faça o primeiro backup', 'O caminho está em [Instalar, backup e outro computador](#/guia/computador).'],
+      ],
+      perguntas: [
+        ['Já existe uma base em outro computador. Começo do zero?', 'Não. Faça o backup lá e restaure aqui. Veja em [Instalar, backup e outro computador](#/guia/computador).'],
+        ['E quando virar o ano?', 'Abra [Feriados e dias não úteis](#/configuracoes/feriados), escolha o ano e clique em «Incluir feriados nacionais». Se um ano ficar sem feriados, [Cronogramas](#/cronogramas/calendario) avisa.'],
+      ] },
+
+    { id: 'menu', grupo: 'comece', titulo: 'Menu, guias e aparência', rota: '',
+      resumo: 'Como andar pela ferramenta e deixá-la do seu jeito.',
+      blocos: [
+        ['O que tem na tela', [
+          ['Menu lateral', 'as telas, por grupo. O ☰ ou **Ctrl+B** recolhe o menu e deixa só os ícones. As telas marcadas «futuro» ainda não funcionam.'],
+          ['Número ao lado de Início', 'em vermelho, a quantidade de alertas críticos. Sem críticos, mostra em laranja os de atenção.'],
+          ['Pé do menu', 'a data da última sincronização e do último backup.'],
+          ['Guias no topo', 'cada tela aberta vira uma guia, para ir e voltar sem perder o lugar. Cabem 8, com o Início fixo; a aberta há mais tempo fecha sozinha. O × fecha.'],
+          ['Seu nome, no alto à direita', 'mostra quem está usando. Clique para trocar.'],
+        ]],
+        ['Filtros, tabelas e janelas', [
+          ['Filtros', 'competência, unidade, convênio, faturista e tipo de pendência. São os mesmos no Início, em Cronogramas e em Previsões, e **continuam ligados** quando você troca de tela ou fecha a Central. «Limpar filtros» desliga todos.'],
+          ['Ordenar', 'clique no título da coluna. Clicar de novo inverte.'],
+          ['Listas longas', 'aparecem 200 linhas por vez. «Mostrar mais» traz as próximas.'],
+          ['Sair de uma janela', 'Esc ou ✕ perguntam antes, se você digitou algo. «Cancelar» fecha direto, sem salvar.'],
+        ]],
+        ['Aparência', [
+          ['Tema', 'claro, escuro ou automático, que segue o Windows.'],
+          ['Cor de destaque', 'cinco opções. As cores de crítico, atenção e em dia não mudam.'],
+          ['Onde muda', 'em [Configurações › Geral](#/configuracoes/geral). Vale só neste navegador.'],
+        ]],
+      ],
+      perguntas: [['Sumiram remessas da tela. E agora?', 'Quase sempre é um filtro ligado de antes. Clique em «Limpar filtros» e confira também o botão de situação e a pesquisa da tela.']] },
+
+    /* ---------- Trabalho do mês ---------- */
+    { id: 'inicio', grupo: 'mes', titulo: 'Início e alertas', rota: 'inicio',
+      resumo: 'O painel do dia: as quantidades, o calendário e o que pede a sua atenção.',
+      passos: [
+        ['Escolha os filtros', 'Quadros, calendário e alertas mostram só o que passa pelos filtros do alto.'],
+        ['Leia os quadros', 'Clique em qualquer número para ver a lista que o compõe. Dentro dela, «Exportar CSV» gera o arquivo.'],
+        ['Comece pelos críticos', 'Eles vêm primeiro, juntos por unidade e tipo. Abra o grupo e clique no alerta para ir direto à remessa ou à entrega.'],
+        ['Passe pelos demais', 'Vêm agrupados por unidade e, dentro dela, por tipo.'],
+        ['Marque «ciente» no que já viu', 'O ✓ tira o alerta da lista. Dentro de um grupo aberto, «Ciente nos …» marca todos de uma vez. Os críticos só podem ser marcados um a um.'],
+        ['Use o calendário', '**E** são entregas e **P** são pagamentos previstos. Clique no dia para ver o que há nele.'],
+      ],
+      sinais: [['Prioridade dos alertas', 'prio', [
+        ['critico', 'entrega atrasada ou que vence hoje; pagamento previsto para hoje; previsão vencida há até 30 dias; e NF pendente com pagamento a até 3 dias úteis ou vencido há até 30 dias.'],
+        ['atencao', 'entrega ou pagamento em até 3 dias úteis; falta de fechamento, de previsão ou de NF; previsão vencida há mais de 30 dias; NF fora do padrão; remessa repetida; remessa do MV que não está na planilha.'],
+        ['info', 'entrega ou pagamento em 4 ou 5 dias úteis; NF aguardando solicitação do convênio; valor não informado; preenchimento fora do padrão; e lembrete de backup.'],
+      ]]],
+      blocos: [['Os quadros', [
+        ['Fechamento', 'remessas identificadas, as que ainda não têm NF interna e as que estão sem previsão de pagamento.'],
+        ['Notas fiscais', 'NF da Prefeitura já emitidas e as pendentes.'],
+        ['Pagamentos', 'o que está previsto para os próximos 5 dias úteis, as previsões vencidas e o total a receber (tudo o que tem previsão e ainda não foi recebido, inclusive o vencido).'],
+        ['Entregas', 'prazos próximos, entregas pendentes e prazos vencidos.'],
+      ]]],
+      perguntas: [
+        ['O que o «ciente» faz?', 'Só tira o alerta da lista; a pendência continua. Para rever, ligue «mostrar cientes». Se a situação mudar, o alerta volta: o ciente dado a 5 dias do prazo não esconde o aviso de 3 dias.'],
+        ['Por que o número do menu é diferente do painel?', 'O menu conta todos os alertas. O painel mostra só os que passam pelos filtros.'],
+        ['Por que um quadro mostra «—»?', 'Ainda não há dados para ele: falta importar as planilhas ou cadastrar cronogramas.'],
+        ['Um alerta sumiu sozinho. Por quê?', 'A pendência foi resolvida pela última planilha importada, ou há um filtro ligado.'],
+        ['Dá para mudar os 5 e 3 dias?', 'Sim, em [Configurações › Geral](#/configuracoes/geral), no cartão «Alertas».'],
+      ] },
+
+    { id: 'cronogramas', grupo: 'mes', titulo: 'Cronogramas de entrega', rota: 'cronogramas',
+      resumo: 'Os prazos para encaminhar as remessas a cada convênio. Você cadastra a regra uma vez; a Central calcula as datas e avisa antes.',
+      passos: [
+        ['Cadastre a regra', 'Em «Novo cronograma», escolha o convênio, as unidades (nenhuma marcada vale para todas), o tipo de regra e o que fazer quando a data cai em dia não útil. No fim da janela, a prévia mostra as próximas datas antes de salvar.'],
+        ['Acompanhe os prazos', 'O calendário mostra o mês, com uma cor para cada situação. As setas trocam o mês.'],
+        ['Registre a entrega', 'Clique na entrega, mude a situação para «Entregue» e informe a data. Protocolo, responsável e observações também ficam ali.'],
+        ['Registre várias de uma vez', 'Na [Lista de entregas](#/cronogramas/lista), marque as caixinhas e clique em «Registrar entrega». A data é a mesma para todas; o protocolo é preenchido depois, em cada uma. Errou? «Desfazer» aparece por 12 segundos.'],
+        ['Mudou só uma data?', 'Edite o cronograma e use «Adicionar exceção» para mover, cancelar ou acrescentar uma data, sem mexer na regra.'],
+      ],
+      abas: [
+        ['calendario', 'Calendário de entregas', 'o mês inteiro, com os dias não úteis marcados.'],
+        ['lista', 'Lista de entregas', 'os prazos do mês em tabela, para registrar em lote e exportar em CSV.'],
+        ['regras', 'Cronogramas cadastrados', 'as regras de cada convênio, com o próximo prazo. Aqui você edita, duplica ou exclui.'],
+      ],
+      sinais: [['O que significa', 'entrega', [
+        ['pendente', 'dentro do prazo, ainda longe.'],
+        ['proxima', 'faltam 5 dias úteis ou menos.'],
+        ['atrasada', 'o prazo passou e não há registro de entrega.'],
+        ['entregue', 'registrada. Se a data passou do prazo, aparece também «fora do prazo».'],
+        ['cancelada', 'não haverá entrega nessa data.'],
+      ]]],
+      blocos: [['Tipos de regra', [
+        ['Dia fixo do mês', 'por exemplo, todo dia 10. Os dias 29 a 31 usam o último dia nos meses menores.'],
+        ['Dia útil específico do mês', 'por exemplo, o 5º dia útil, ou o último dia útil.'],
+        ['Intervalo de datas no mês', 'por exemplo, de 1 a 5. O prazo é o dia final.'],
+        ['Ciclo recorrente', 'a cada tantos dias, a partir de uma data: 7 é semanal, 14 é quinzenal.'],
+        ['Datas cadastradas individualmente', 'uma lista de datas, para convênio com calendário próprio.'],
+      ]]],
+      perguntas: [
+        ['Excluir ou inativar um cronograma?', 'Se o convênio já teve entregas registradas, prefira «Inativo». Excluir mantém os registros no histórico, mas eles somem do calendário.'],
+        ['O «pagamento estimado» é a previsão da remessa?', 'Não. Ele serve só de referência. A previsão que vale é a da planilha da unidade.'],
+        ['Por que a competência é a do mês anterior?', 'É o padrão de um cronograma novo. Mude em «Competência de referência», dentro do cronograma.'],
+        ['Uma entrega atrasada antiga não aparece nos alertas. Por quê?', 'A busca vai até 120 dias para trás. O número muda em [Configurações › Geral](#/configuracoes/geral).'],
+      ],
+      cuidados: ['Dias úteis dependem dos feriados cadastrados. Confira os estaduais e municipais em [Feriados e dias não úteis](#/configuracoes/feriados).'] },
+
+    { id: 'previsoes', grupo: 'mes', titulo: 'Previsões de pagamento', rota: 'previsoes',
+      resumo: 'Lista todas as remessas das planilhas e mostra, em cada uma, se falta **fechamento**, **nota fiscal**, **previsão** ou **recebimento**.',
+      passos: [
+        ['Filtre o que quer ver', 'Use os filtros do alto (competência, unidade, convênio…) e os botões de situação, como «Vencido» ou «NF pendente». O número em cada botão é a quantidade de remessas.'],
+        ['Pesquise e confira a soma', 'A busca acha remessa, NF, convênio, unidade ou faturista. À direita aparece a soma em R$ do que está na lista.'],
+        ['Abra a remessa', 'Clique na linha para ver tudo: o que veio da planilha, o que veio do MV e o histórico. Ali você informa a data e o valor recebido e escreve suas observações.'],
+        ['Dê baixa em várias de uma vez', 'Marque as caixinhas e clique em «Confirmar recebimento». A data é a mesma para todas; o valor recebido fica vazio, para preencher depois. As marcadas continuam ao trocar a pesquisa ou o filtro. Errou? «Desfazer» aparece por 12 segundos.'],
+        ['Exporte, se precisar', '«Exportar CSV» gera a lista que está na tela, com os filtros aplicados. O arquivo abre no Excel.'],
+      ],
+      abas: [
+        ['lista', 'Remessas', 'a tela principal, descrita acima.'],
+        ['conferencia', 'Conferência com o MV', 'compara a exportação do Power BI com as planilhas: remessas do MV sem registro na planilha, diferenças de NF interna ou de valor e atendimentos ainda sem remessa.'],
+        ['regras', 'Regras de identificação', 'como cada coluna da planilha é lida e o padrão de preenchimento.'],
+      ],
+      sinais: [
+        ['Situação do pagamento', 'pag', [
+          ['confirmado', 'tem data de recebimento, na planilha ou informada por você.'],
+          ['proximo', 'faltam 5 dias úteis ou menos.'],
+          ['vencido', 'a previsão passou e não há recebimento.'],
+          ['aguardando', 'tem previsão, ainda longe.'],
+          ['sem_previsao', 'falta a data na planilha, ou ela é inválida.'],
+          ['historico', 'previsão antiga, anterior à data de corte. Não gera alerta.'],
+        ]],
+        ['Situação da NF da Prefeitura', 'nf', [
+          ['emitida', 'o número está na planilha.'],
+          ['externa', 'emitida por outra unidade.'],
+          ['aguardando', 'o convênio ainda vai pedir a nota.'],
+          ['pendente', 'a planilha diz que ainda não foi emitida.'],
+          ['vazio', 'a coluna está vazia.'],
+          ['indefinido', 'texto ou símbolo que não dá para entender, como **.'],
+          ['nao_aplica', 'não precisa de nota, como numa cortesia.'],
+        ]],
+      ],
+      blocos: [['Outros botões de situação', [
+        ['Fechamento pendente', 'a NF interna não foi preenchida.'],
+        ['Convênio sem vínculo', 'o nome na planilha não foi ligado a um convênio do cadastro.'],
+        ['Competência estimada', 'a planilha não informou e o MV não tem a remessa: a Central usou o mês anterior ao fechamento.'],
+        ['Fora do padrão', 'algo na linha não segue a [planilha padrão](#/guia/planilha). Abra a remessa para ver o quê.'],
+        ['Fora da planilha', 'estava numa importação anterior e não veio na última.'],
+      ]]],
+      perguntas: [
+        ['Confirmei o recebimento e depois importei a planilha de novo. Perco?', 'Não. O que você confirma e anota fica guardado à parte, e a importação não mexe.'],
+        ['Por que uma remessa aparece como «Fora da planilha»?', 'Ela não estava na última planilha daquela unidade e ano. A Central não apaga: tira das contas e dos alertas e guarda o histórico. Se voltar à planilha, volta ao normal.'],
+        ['Como desfaço um recebimento confirmado?', 'Se foi você: abra a remessa, apague a data e o valor recebido e salve. Se veio da planilha: corrija lá e importe de novo.'],
+        ['Por que a caixinha de uma remessa está travada?', 'O pagamento dela já está confirmado.'],
+        ['O faturista corrigiu o número da remessa. O que acontece?', 'A Central entende como uma remessa nova. A antiga fica «Fora da planilha», com a sua confirmação nela; confirme de novo na nova, se for o caso.'],
+        ['A diferença de valor com o MV é sempre erro?', 'Não. Ela também aparece quando a exportação do Power BI não cobre todos os meses de atendimento da remessa.'],
+      ],
+      cuidados: ['O que você confirma aqui fica só na Central: a planilha do faturista e o MV **não mudam**.', 'NF errada ou fora do padrão se corrige na planilha da unidade; depois, importe de novo em [Sincronização de dados](#/sincronizacao).'] },
+
+    { id: 'sincronizacao', grupo: 'mes', titulo: 'Sincronização de dados', rota: 'sincronizacao',
+      resumo: 'A porta de entrada: as **planilhas das unidades** e a **exportação do Power BI**. Tudo é lido no seu navegador; nada vai para a internet.',
+      roteiros: [
+        ['Importar a exportação do Power BI', [
+          ['Clique em «Selecionar exportação»', 'Escolha o arquivo .xlsx baixado do Power BI.'],
+          ['Confira a prévia', 'Ela mostra os meses, o valor total e as unidades, convênios e faturistas novos.'],
+          ['Clique em «Confirmar importação»', 'Os cadastros novos entram e as remessas das planilhas são ligadas ao convênio certo pelo número.'],
+        ]],
+        ['Importar as planilhas das unidades', [
+          ['Escolha os arquivos', '«Selecionar planilhas» aceita um ou vários arquivos .xlsx. «Selecionar pasta» lê todos os da pasta e das subpastas.'],
+          ['Confira a unidade de cada arquivo', 'Ela é reconhecida pelo código dentro da planilha ou no nome do arquivo. Se aparecer «Unidade não definida», escolha na lista.'],
+          ['Ligue os convênios sem vínculo', 'Escolha o convênio do cadastro, ou «+ Criar convênio com este nome». A escolha vale para as próximas importações.'],
+          ['Veja os pontos fora do padrão', 'A lista traz a aba, a linha e o problema. É o que o faturista precisa corrigir na planilha.'],
+          ['Clique em «Confirmar importação»', 'Só entra o que é novo ou mudou. Pode importar a mesma planilha quantas vezes quiser.'],
+        ]],
+      ],
+      sinais: [['Vínculo do convênio', 'vinc', [
+        ['mv', 'o número da remessa existe no MV. É o vínculo mais seguro.'],
+        ['alias', 'o nome da planilha está nos nomes alternativos do convênio.'],
+        ['nome', 'o nome é igual ou parecido com o do cadastro. Vale conferir.'],
+        ['', 'não achou, ou achou mais de um. Escolha na prévia.'],
+      ]]],
+      blocos: [
+        ['O resto da tela', [
+          ['Planilha padrão', 'gera o modelo de cada unidade. Veja [Planilha padrão dos faturistas](#/guia/planilha).'],
+          ['Situação por unidade', 'a data da última planilha, se está no modelo padrão, quantas remessas estão fora do padrão e quantas do MV faltam na planilha.'],
+          ['Importações realizadas', 'tudo o que já foi importado, por quem e quando. «Detalhes» mostra os avisos de novo.'],
+        ]],
+        ['Colunas que a exportação do Power BI precisa ter', [
+          ['Obrigatórias', 'Nome Empresa, Cod Convenio, Nome Convenio, Cod Remessa, Nr Id Nota Fiscal, Valor Total Conta, Conta Fechada e Data Atendimento.'],
+          ['Opcionais', 'Nome do Usuario que Fechou a Conta (identifica o faturista), Tipo Convenio e Cod Conta.'],
+        ]],
+      ],
+      perguntas: [
+        ['Importar de novo apaga alguma coisa?', 'Não. Confirmações, observações e histórico continuam. A remessa que saiu da planilha fica marcada como «Fora da planilha», sem ser apagada.'],
+        ['Importei a planilha errada. E agora?', 'Em «Importações realizadas», clique em «Remover». A Central oferece um backup antes. Suas confirmações ficam guardadas e voltam se a planilha for importada de novo.'],
+        ['Apareceu «Nenhum cabeçalho reconhecido».', 'A planilha precisa ter, numa mesma linha, a coluna Remessa e pelo menos outras duas conhecidas. Os nomes aceitos estão em [Leitura das planilhas](#/configuracoes/leitura).'],
+        ['O arquivo é .xls antigo.', 'Abra no Excel e salve como .xlsx.'],
+        ['Os dados dos pacientes ficam guardados?', 'Não. Da exportação ficam só totais por remessa, unidade e convênio, e o login de quem fechou as contas. Nome, CPF e procedimento são descartados depois da leitura.'],
+      ],
+      cuidados: ['A Central não busca os arquivos sozinha: se a planilha mudou na rede, importe de novo.', 'Se a unidade de um arquivo estiver errada na prévia, corrija **antes** de confirmar. As remessas entram na unidade escolhida.'] },
+
+    /* ---------- Configurações ---------- */
+    { id: 'convenios', grupo: 'config', titulo: 'Convênios', rota: 'convenios',
+      resumo: 'O cadastro dos convênios e as regras de cada um, para consulta. A maioria entra sozinha pela exportação do Power BI.',
+      passos: [
+        ['Procure antes de criar', 'A busca acha por nome, código ou nome alternativo.'],
+        ['Abra e complete', 'Clique na linha. Marque as unidades atendidas e o faturista de referência.'],
+        ['Informe os nomes alternativos', 'É como o convênio aparece nas planilhas, separado por vírgula. Vale a partir da próxima importação.'],
+        ['Anote as regras de trabalho', 'Prazo, ciclo de pagamento, emissão de NF e particularidades. São textos de consulta: não calculam datas nem geram alertas.'],
+        ['Crie o cronograma de entrega', 'O ícone de calendário, na linha do convênio, já abre a janela com ele escolhido. É o cronograma que calcula as datas.'],
+      ],
+      perguntas: [
+        ['Por que não consigo excluir um convênio?', 'Ele tem cronogramas ou remessas ligados. Mude a situação para «Inativo».'],
+        ['O que muda ao inativar?', 'O convênio deixa de ser sugerido nas próximas planilhas. As remessas dele continuam na base; as que não estão no MV podem voltar a ficar «sem vínculo» na próxima importação.'],
+        ['Para que serve o faturista de referência?', 'Para preencher o faturista das remessas que não estão no MV, quando a planilha não informa o responsável.'],
+        ['Posso repetir um nome alternativo em dois convênios?', 'Só se eles não atenderem a mesma unidade. Senão a Central não saberia qual escolher.'],
+      ],
+      cuidados: ['Inativar o convênio **não** inativa os cronogramas dele. Faça isso também em [Cronogramas cadastrados](#/cronogramas/regras).'] },
+
+    { id: 'configuracoes', grupo: 'config', titulo: 'Configurações', rota: 'configuracoes',
+      resumo: 'Cadastros básicos, avisos, leitura das planilhas, backup e o histórico do que foi alterado.',
+      passos: [
+        ['Ajuste os avisos', 'Em [Geral](#/configuracoes/geral), «Avisos de entrega» e «Avisos de pagamento» dizem quantos dias úteis antes a Central avisa. O padrão é 5, 3, 0, e o 0 é o próprio dia.'],
+        ['Mantenha os feriados em dia', 'Em [Feriados e dias não úteis](#/configuracoes/feriados), inclua os nacionais do ano com um clique e cadastre os estaduais e municipais.'],
+        ['Ensine os textos da coluna de NF', 'Em [Leitura das planilhas](#/configuracoes/leitura), diga o que cada texto quer dizer, como «AGUARDANDO». Vale a primeira regra que combinar, de cima para baixo, também para o que já foi importado.'],
+        ['Escolha o valor dos totais', 'Na mesma aba: valor da NF interna (o padrão) ou da NF da Prefeitura, em que cada nota conta uma vez só.'],
+      ],
+      abas: [
+        ['geral', 'Geral', 'operador, versão e instalação, aparência, avisos e espaço usado.'],
+        ['unidades', 'Unidades', 'nome, código e nomes alternativos.'],
+        ['faturistas', 'Faturistas', 'nome, contato e unidades.'],
+        ['feriados', 'Feriados e dias não úteis', 'os dias que não contam como úteis, ano a ano. Sábados e domingos já não contam.'],
+        ['leitura', 'Leitura das planilhas', 'textos da coluna de NF, valor dos totais, data de corte e nomes de coluna aceitos.'],
+        ['backup', 'Backup e restauração', 'exportar, restaurar ou apagar a base.'],
+        ['auditoria', 'Histórico de alterações', 'quem mudou o quê, quando, e o valor de antes e depois. Exporta em CSV.'],
+      ],
+      perguntas: [
+        ['O que é a data de corte?', 'É o campo «Ignorar previsões vencidas anteriores a», em [Leitura das planilhas](#/configuracoes/leitura). Previsões mais antigas que ela, sem recebimento, não geram alerta. Serve para o histórico antigo, em que o pagamento não foi anotado na planilha. O padrão é 01/01/2026.'],
+        ['Mudei o nome de uma coluna aceita e nada aconteceu.', 'Os nomes de coluna valem para as próximas importações. Importe a planilha de novo.'],
+        ['As notificações do navegador não aparecem.', 'Elas só funcionam com a Central aberta e se o navegador tiver autorizado.'],
+        ['Por que não consigo excluir uma unidade ou um faturista?', 'Há convênios, cronogramas ou remessas ligados. Mude a situação para «Inativo».'],
+      ],
+      cuidados: ['«Apagar base local…», em [Backup e restauração](#/configuracoes/backup), remove tudo deste navegador e não tem volta. Exporte um backup antes.'] },
+
+    /* ---------- Consulta ---------- */
+    { id: 'computador', grupo: 'consulta', titulo: 'Instalar, backup e outro computador', rota: 'configuracoes/backup',
+      resumo: 'Como abrir a Central como aplicativo, guardar uma cópia dos dados e levá-los para outro computador.',
+      roteiros: [
+        ['Instalar como aplicativo', [
+          ['Abra o site no Edge ou no Chrome', 'O endereço é **https://leoemfs.github.io/central-faturamento/**.'],
+          ['Clique em «Instalar aplicativo»', 'O botão fica em [Configurações › Geral](#/configuracoes/geral), no cartão «Aplicativo». Se ele não aparecer, o aplicativo já está instalado ou o navegador não oferece a instalação.'],
+          ['Use normalmente', 'Abre pelo ícone, com ou sem internet. Com internet, vem sempre a versão mais nova.'],
+        ]],
+        ['Fazer o backup', [
+          ['Clique em «Exportar backup»', 'O arquivo .json vai para a pasta Downloads.'],
+          ['Guarde em lugar seguro', 'Por exemplo, a pasta de rede do setor. Deixe pelo menos os últimos, para poder voltar atrás.'],
+          ['Repita toda semana', 'A Central lembra a cada 7 dias. O intervalo muda em [Configurações › Geral](#/configuracoes/geral).'],
+        ]],
+        ['Levar para outro computador', [
+          ['No computador antigo, exporte o backup', 'E copie o arquivo para um lugar que o novo alcance.'],
+          ['No novo, escolha o arquivo em «Restaurar backup»', 'A janela compara, tabela por tabela, o que há na base e o que há no arquivo.'],
+          ['Clique em «Restaurar»', 'Deixe marcado «Baixar backup da base atual antes de restaurar».'],
+          ['Refaça o que é de cada navegador', 'Tema, cor, guias abertas e filtros não vão no backup.'],
+        ]],
+      ],
+      perguntas: [
+        ['Duas pessoas podem usar ao mesmo tempo?', 'Cada navegador tem a sua base: o que uma confirma não aparece para a outra. Por enquanto, combine quem registra; o backup troca a base inteira, não junta as duas.'],
+        ['Abri o arquivo do computador e o site, e os dados são diferentes.', 'São duas bases separadas. Para passar do arquivo para o site, faça o backup num e restaure no outro.'],
+        ['Limpei os dados do navegador. Perdi tudo?', 'Pode ter perdido. Restaure o último backup. Para diminuir o risco, use «Solicitar armazenamento persistente», em [Configurações › Geral](#/configuracoes/geral), se o botão aparecer.'],
+        ['Como sei a versão, e como atualizo?', 'A versão fica embaixo do nome, no alto do menu. Para atualizar, recarregue a página (F5) com internet.'],
+      ],
+      cuidados: ['Restaurar **substitui tudo** o que está na base atual.', 'O backup tem valores e dados do setor. Não mande por e-mail nem deixe em lugar aberto.'] },
+
+    { id: 'planilha', grupo: 'consulta', titulo: 'Planilha padrão dos faturistas', rota: 'sincronizacao',
+      resumo: 'Um modelo só para todas as unidades, com **uma linha por remessa**. Obrigatório a partir de 2027; até lá, as planilhas atuais continuam sendo lidas.',
+      passos: [
+        ['Baixe o modelo da unidade', 'Em [Sincronização de dados](#/sincronizacao), clique em «Baixar planilha padrão (.xlsx)» e escolha a unidade e o ano.'],
+        ['Marque os convênios e os responsáveis', 'Só os convênios que têm este controle. Eles viram as listas de escolha da planilha, e a seleção fica guardada para a próxima vez.'],
+        ['Entregue ao faturista', 'O nome do arquivo e os títulos das colunas devem ficar como estão, para a Central reconhecer a planilha.'],
+        ['O faturista preenche a aba Remessas', 'Uma linha por remessa, seguindo as colunas abaixo.'],
+        ['Importe', 'Na prévia, «Planilha no modelo padrão» confirma que o arquivo é o modelo certo. O que faltou preencher aparece logo abaixo, linha a linha.'],
+      ],
+      colunas: true,
+      blocos: [
+        ['As três abas', [
+          ['Instruções', 'traz o nome e o código da unidade e o ano. Não apague.'],
+          ['Remessas', 'a única que o faturista preenche.'],
+          ['Listas', 'os convênios, os responsáveis e as situações da NF que aparecem para escolher.'],
+        ]],
+        ['Regras de ouro', [
+          ['Datas e valores', 'sempre como data e número, sem texto junto.'],
+          ['Símbolos', 'nada de **, # ou traço no lugar de uma informação.'],
+          ['Lote e protocolo', 'opcionais. Se o convênio não tem, deixe vazio ou escreva N/P.'],
+          ['Uma planilha por ano', 'cada remessa fica no arquivo do ano da competência.'],
+        ]],
+      ],
+      perguntas: [
+        ['Uma NF cobre várias remessas. Como preencher?', 'Repita o mesmo número e o mesmo valor em cada linha.'],
+        ['Uma remessa tem várias NFs. Como preencher?', 'Ponha os números na mesma célula, separados por barra ( / ), com o valor total e a data da última.'],
+        ['Pode acrescentar colunas?', 'A Central ignora as que não conhece. Para anotações, use Observações.'],
+        ['Virou o ano. O que muda?', 'Baixe um arquivo novo com o ano novo. Importar um ano não mexe nas remessas dos outros.'],
+      ] },
+
+    { id: 'glossario', grupo: 'consulta', titulo: 'Glossário', rota: '',
+      resumo: 'O que cada palavra quer dizer dentro da Central.',
+      blocos: [
+        ['Faturamento', [
+          ['Remessa', 'o conjunto de contas enviado a um convênio, com um número do MV. É a linha principal da Central.'],
+          ['Competência', 'o mês de atendimento da remessa.'],
+          ['Fechamento', 'a remessa está fechada quando tem o número da NF interna.'],
+          ['NF interna', 'o número interno da remessa, preenchido depois do fechamento.'],
+          ['NF da Prefeitura', 'a nota fiscal de serviço. Uma pode cobrir várias remessas.'],
+          ['Previsão de pagamento', 'a data em que se espera receber. Vem da planilha.'],
+          ['Baixa ou recebimento', 'a confirmação de que o pagamento entrou.'],
+          ['Valor glosado', 'a parte que o convênio não pagou.'],
+          ['Lote e protocolo', 'os números do envio ao convênio. Nem todos têm.'],
+          ['N/P', 'não possui. Usado em lote e protocolo.'],
+          ['Faturista ou responsável', 'quem cuida da remessa.'],
+        ]],
+        ['Ferramenta', [
+          ['MV', 'o sistema onde as contas são lançadas e fechadas. A Central só lê os dados dele, pela exportação do Power BI.'],
+          ['Vínculo', 'a ligação entre o nome do convênio na planilha e o cadastro.'],
+          ['Nome alternativo', 'outro jeito de escrever o mesmo convênio.'],
+          ['Dia útil', 'de segunda a sexta, menos os feriados cadastrados.'],
+          ['D-5, D-3 e D0', 'faltam até 5 dias úteis, até 3, ou é hoje.'],
+          ['Ciente', 'você já viu o alerta. Ele sai da lista, mas a pendência continua.'],
+          ['Data de corte', 'previsões mais antigas que ela não geram alerta.'],
+          ['Fora da planilha', 'a remessa não veio na última importação da unidade.'],
+          ['Fora do padrão', 'o preenchimento não segue a planilha padrão.'],
+          ['Operador', 'o nome de quem está usando, registrado no histórico.'],
+          ['CSV', 'arquivo de tabela que abre no Excel.'],
+          ['Backup', 'a cópia de todos os dados num arquivo.'],
+        ]],
+      ] },
+
+    { id: 'perguntas', grupo: 'consulta', titulo: 'Perguntas frequentes', rota: '',
+      resumo: 'As dúvidas mais comuns. As de cada tela ficam na seção dela.',
+      perguntas: [
+        ['A Central muda alguma coisa no MV ou nas planilhas?', 'Não. Ela só lê. O que você confirma fica guardado nela.'],
+        ['Meus dados vão para a internet?', 'Não. Ficam neste navegador. O site só entrega o programa.'],
+        ['Os números parecem baixos demais.', 'Veja se há filtro ligado («Limpar filtros») e quando foi a última planilha de cada unidade, em [Sincronização de dados](#/sincronizacao).'],
+        ['Não acho uma remessa.', 'Em [Previsões](#/previsoes/lista), limpe os filtros, escolha «Todas» e pesquise o número. Se não aparecer, olhe «Fora da planilha». Depois, em «Importações realizadas», veja em «Detalhes» se a linha foi ignorada, por exemplo por não ter o número da remessa.'],
+        ['O faturista corrigiu a planilha, mas aqui continua igual.', 'Importe a planilha de novo. A Central não acompanha o arquivo sozinha.'],
+        ['Como faço um alerta sumir?', 'Resolvendo a pendência: registrar a entrega, confirmar o recebimento ou corrigir a planilha e importar. O «ciente» só esconde.'],
+        ['Errei uma baixa em lote e o «Desfazer» já sumiu.', 'Abra cada remessa, apague a data do recebimento e salve. O [Histórico de alterações](#/configuracoes/auditoria) mostra quais foram: pesquise «em lote».'],
+        ['O convênio aparece «sem vínculo».', 'Importe a planilha de novo e escolha o convênio na prévia. Da próxima vez ele já vem ligado.'],
+        ['O total não bate com a soma da NF da Prefeitura.', 'O padrão é somar a NF interna. Mude em [Leitura das planilhas](#/configuracoes/leitura).'],
+        ['Procedimentos, Não conformidades e Indicadores não fazem nada.', 'São telas futuras. O menu mostra «futuro» ao lado delas.'],
+        ['Em qual navegador devo usar?', 'Edge ou Chrome, fora do modo anônimo: nele os dados não ficam guardados.'],
+      ] },
+  ];
+
+  /* ---------- tela ---------- */
+  const T = t => U.esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((#\/[\w\/-]+)\)/g, '<a href="$2">$1</a>');
+  const colunas = () => Leitura.PADRAO.map(([, nome, d]) => [nome, d]);
+  /** Todo o texto da seção, para a busca (sem acento e sem diferença de maiúscula). */
+  const texto = s => U.norm([s.titulo, s.resumo, s.passos, s.roteiros, (s.abas || []).map(a => a.slice(1)), (s.sinais || []).map(([t, g, l]) => [t, l.map(([k, d]) => [ST[g][k][0], d])]), s.blocos, s.colunas && colunas(), s.perguntas, s.cuidados]
+    .flat(Infinity).filter(Boolean).join(' ').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\]\(#[^)]*\)|\[/g, ' '));
+  const acha = (t, q) => q.split(' ').every(x => t.includes(x));
+  const filtrar = busca => { const q = U.norm(busca); return q ? SECOES.filter(s => acha(texto(s), q)) : SECOES; };
+
+  function indice(lista, atual) {
+    return GRUPOS.map(([g, nome]) => {
+      const itens = lista.filter(s => s.grupo === g); if (!itens.length) return '';
+      return `<h3 class="gu-grupo">${nome}</h3>${itens.map(s => `<a class="gu-item ${s === atual ? 'on' : ''}" href="#/guia/${s.id}"${s === atual ? ' aria-current="true"' : ''}>${g === 'comece' ? SECOES.indexOf(s) + 1 + '. ' : ''}${s.titulo}</a>`).join('')}`;
+    }).join('') || '<p class="muted small">Nada encontrado. Tente outra palavra.</p>';
+  }
+  function secao(s, busca) {
+    const q = U.norm(busca), cartao = (titulo, corpo, cls = '') => `<div class="card ${cls}"><h2>${titulo}</h2>${corpo}</div>`;
+    const lista = l => l.map(([n, d]) => `<p class="gu-def"><b>${T(n)}</b>: ${T(d)}</p>`).join('');
+    const passos = ([titulo, l]) => cartao(titulo, `<ol class="gu-passos">${l.map(([t, d]) => `<li><div><b>${T(t)}</b><br><span>${T(d)}</span></div></li>`).join('')}</ol>`);
+    const [idTela, idAba] = (s.rota || '').split('/'), destino = idAba ? SECOES.find(x => x.rota === idTela && x.abas).abas.find(a => a[0] === idAba)[1] : ROUTES.find(r => r.id === idTela)?.title;
+    const pares = [
+      ...(s.abas ? [cartao('Abas', s.abas.map(([k, n, d]) => `<p class="gu-def"><a href="#/${s.rota}/${k}"><b>${n}</b></a>: ${T(d)}</p>`).join(''))] : []),
+      ...(s.sinais || []).map(([titulo, g, l]) => cartao(titulo, l.map(([k, d]) => `<p class="gu-def">${UI.st(g, k)} ${T(d)}</p>`).join(''))),
+      ...(s.blocos || []).map(([titulo, l]) => cartao(titulo, lista(l))),
+    ];
+    return `<div class="card gu-cab"><span class="eyebrow">${GRUPOS.find(g => g[0] === s.grupo)[1]}</span><h2>${s.titulo}</h2><p>${T(s.resumo)}</p>
+        <div class="gu-acoes">${destino ? `<a class="btn btn-primary" href="#/${s.rota}">Abrir ${destino} →</a>` : ''}<span class="chip chip-neutral">Atualizado na v${ATUALIZADO}</span></div></div>
+      ${[...(s.passos ? [['Passo a passo', s.passos]] : []), ...(s.roteiros || [])].map(passos).join('')}
+      ${s.colunas ? cartao('Coluna por coluna', `<div class="table-wrap"><table class="tbl"><thead><tr><th>#</th><th>Coluna</th><th>Como preencher</th></tr></thead><tbody>${colunas().map(([n, d], i) => `<tr><td>${i + 1}</td><td><b>${U.esc(n)}</b></td><td>${U.esc(d)}</td></tr>`).join('')}</tbody></table></div>`) : ''}
+      ${pares.length ? `<div class="gu-pares">${pares.join('')}</div>` : ''}
+      ${s.perguntas ? cartao('Perguntas', s.perguntas.map(([p, r]) => `<details class="gu-faq"${q && acha(U.norm(p + ' ' + r), q) ? ' open' : ''}><summary>${T(p)}</summary><p>${T(r)}</p></details>`).join('')) : ''}
+      ${s.cuidados ? cartao(`${icon('alert')} Cuidados`, s.cuidados.map(c => `<p>${T(c)}</p>`).join(''), 'gu-cuidados') : ''}`;
+  }
+  let ultima = null; // seção mostrada por último: ao trocar, a página volta ao alto
+  function tela(el, id) {
+    const busca = () => UIState.guiaBusca || '';
+    el.innerHTML = `<div class="gu-grade"><nav class="card gu-indice" aria-label="Índice do guia"><input type="search" id="gu-q" placeholder="Buscar (ex.: glosa, backup)" aria-label="Buscar no guia" value="${U.esc(busca())}"><div id="gu-lista"></div></nav><div class="gu-sec" id="gu-sec"></div></div>`;
+    const desenhar = () => {
+      const lista = filtrar(busca()), escolhida = SECOES.find(s => s.id === id) || SECOES[0], s = lista.includes(escolhida) ? escolhida : lista[0];
+      el.querySelector('#gu-lista').innerHTML = indice(lista, s);
+      el.querySelector('#gu-sec').innerHTML = s ? secao(s, busca()) : '';
+      if (s && ultima && s !== ultima) window.scrollTo(0, 0);
+      ultima = s || ultima;
+    };
+    el.querySelector('#gu-q').oninput = ev => { UIState.guiaBusca = ev.target.value; desenhar(); };
+    desenhar();
+  }
+  return { SECOES, GRUPOS, ATUALIZADO, tela, filtrar };
+})();
+
 /* ============================== ROUTER ============================== */
 const ROUTES = [ // «grupo» abre um título no menu
   { id: 'inicio', title: 'Início', sub: 'Painel gerencial do faturamento', icon: 'home', view: 'inicio', filters: true, grupo: 'Trabalho do mês' },
@@ -3231,6 +3689,7 @@ const ROUTES = [ // «grupo» abre um título no menu
   { id: 'sincronizacao', title: 'Sincronização de dados', sub: 'Importação manual das planilhas e do Power BI', icon: 'sync', view: 'sincronizacao' },
   { id: 'convenios', title: 'Convênios', sub: 'Cadastro e regras operacionais', icon: 'building', view: 'convenios', grupo: 'Configurações' },
   { id: 'configuracoes', title: 'Configurações', sub: 'Cadastros básicos, feriados, alertas, backup e histórico', icon: 'gear', view: 'configuracoes' },
+  { id: 'guia', title: 'Guia de uso', sub: 'Passo a passo de cada tela, glossário e perguntas frequentes', icon: 'help', view: 'guia' },
   { id: 'procedimentos', title: 'Procedimentos', sub: 'Biblioteca de instruções de faturamento', icon: 'book', view: 'procedimentos', future: true, grupo: 'Em breve' },
   { id: 'nao-conformidades', title: 'Não conformidades', sub: 'Registro e acompanhamento de não conformidades do faturamento', icon: 'alert', view: 'naoConformidades', future: true },
   { id: 'indicadores', title: 'Indicadores', sub: 'Indicadores gerenciais do faturamento', icon: 'chart', view: 'indicadores', future: true },
