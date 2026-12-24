@@ -43,7 +43,7 @@ Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum
 
 ## v0.6.2 — rapidez e acabamento (24/12/2026, falta conferir com os dados reais)
 Medido com 12 mil remessas fictícias:
-- Previsões de pagamento abria em 1 s e agora abre em menos de 0,1 s (a demora era a ordenação da tabela). Trocar de tela: de 50 ms para menos de 20 ms; os alertas só são recalculados quando algum dado muda.
+- Previsões de pagamento abria em 1 s e agora abre em menos de 0,1 s (a demora era a ordenação da tabela). Trocar de tela: de 50 a 140 ms para menos de 30 ms; os alertas só são recalculados quando algum dado muda.
 - Previsões: soma em R$ do que está filtrado ou pesquisado; salvar uma remessa mantém a ordem e a quantidade na tela.
 - Tabelas longas: cabeçalho preso e barra de rolagem à vista. Números com ponto de milhar.
 - Janelas: Esc ou ✕ com algo digitado pergunta antes de descartar.
