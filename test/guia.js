@@ -51,6 +51,18 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     await p.locator('.gu-cab .btn').click(); await p.waitForTimeout(80); ok((await p.textContent('#page-title')) === 'Previsões de pagamento', '«Abrir …» leva à tela');
     await ir('guia/computador'); ok((await p.textContent('.gu-cab .btn')).includes('Abrir Backup e restauração'), '«Abrir …» diz o nome da aba');
 
+    // «?» ao lado do título: leva à seção da tela, mesmo com uma busca antiga no guia
+    const semAjuda = []; await p.evaluate(() => { UIState.guiaBusca = 'xyzxyz'; });
+    for (const [rota, sec] of [...telas.map(t => [t.id, t.id]), ['previsoes/conferencia', 'previsoes'], ['configuracoes/backup', 'computador']]) {
+      await ir(rota); await p.locator('#btn-ajuda').click(); await p.waitForTimeout(60);
+      if (await p.evaluate(() => location.hash) !== '#/guia/' + sec || await p.textContent('.gu-cab h2') !== await p.evaluate(id => Guia.SECOES.find(s => s.id === id).titulo, sec) || await p.inputValue('#gu-q')) semAjuda.push(rota);
+      if (rota === 'previsoes/conferencia') { await p.locator('.guia a', { hasText: 'Previsões' }).click(); await p.waitForTimeout(60); if (await p.evaluate(() => location.hash) !== '#/' + rota) semAjuda.push('volta a ' + rota); }
+      await p.evaluate(() => { UIState.guiaBusca = 'xyzxyz'; });
+    }
+    ok(!semAjuda.length, '«?» abre o guia na seção de cada tela, e a guia do topo volta para a mesma aba ' + semAjuda);
+    const sobrando = []; for (const r of ['guia', 'procedimentos', 'nao-conformidades', 'indicadores']) { await ir(r); if (await p.locator('#btn-ajuda').isVisible()) sobrando.push(r); }
+    ok(!sobrando.length, '«?» não aparece no próprio guia nem nas telas futuras ' + sobrando); await p.evaluate(() => { UIState.guiaBusca = ''; });
+
     // Busca: sem acento, em qualquer parte do texto, com a resposta já aberta
     await ir('guia'); await p.fill('#gu-q', 'GLOSA'); ok((await lista()).some(t => t === 'Glossário') && (await lista()).length < 13, 'busca reduz o índice');
     await p.fill('#gu-q', 'duas pessoas'); ok((await lista()).join() === 'Instalar, backup e outro computador' && await p.locator('.gu-faq[open]').count() === 1, 'busca acha a pergunta e abre a resposta');
