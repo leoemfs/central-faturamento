@@ -17,6 +17,7 @@ Mesma linha visual do Repasse Médico, com os aplicativos independentes: o padr�
 - **Janela com formulário:** Esc e ✕ perguntam antes de descartar o que foi digitado; «Cancelar» fecha direto.
 - **Topo:** título à esquerda; operador e ações à direita; guias logo abaixo, presas no alto ao rolar.
 - **Guias:** Início fixo, no máximo 8; a aberta há mais tempo fecha sozinha.
+- **Guia de uso:** índice com busca à esquerda e seção à direita (resumo, passo a passo, abas, situações, perguntas, cuidados). Os rótulos coloridos e as colunas da planilha vêm do próprio código, não são reescritos.
 - **Menu:** recolhe no ☰ ou com Ctrl+B; em janela estreita começa recolhido. Contagem de críticos em vermelho.
 
 ## Fidelidade à família
