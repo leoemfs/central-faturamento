@@ -13,6 +13,7 @@ Mesma linha visual do Repasse Médico, com os aplicativos independentes: o padr�
 - **Botões:** um principal cheio (`btn-primary`) por tela; os outros contornados. Apagar sempre em vermelho e com confirmação.
 - **Tabelas:** cabeçalho na cor de destaque. **Cartões:** borda e sombra leves.
 - **Tabela longa:** rola dentro da tela, com o cabeçalho preso. **Números:** com ponto de milhar (`U.fmtInt`).
+- **Marcar várias linhas:** opção `marcar` da tabela, faixa `.lote` acima dela, janela única (`Shared.janelaLote`) com resumo e aviso com «Desfazer».
 - **Janela com formulário:** Esc e ✕ perguntam antes de descartar o que foi digitado; «Cancelar» fecha direto.
 - **Topo:** título à esquerda; operador e ações à direita; guias logo abaixo, presas no alto ao rolar.
 - **Guias:** Início fixo, no máximo 8; a aberta há mais tempo fecha sozinha.

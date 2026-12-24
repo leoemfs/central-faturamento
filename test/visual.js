@@ -64,7 +64,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     for (const tema of ['light', 'dark']) {
       await p.evaluate(t => { Aparencia.gravar('tema', t); Aparencia.aplicar(); }, tema); const x = [];
       for (const r of ['inicio', 'cronogramas/calendario', 'cronogramas/lista', 'cronogramas/regras', 'previsoes/lista', 'previsoes/conferencia', 'previsoes/regras', 'sincronizacao', 'convenios', 'configuracoes/geral', 'configuracoes/unidades', 'configuracoes/faturistas', 'configuracoes/feriados', 'configuracoes/leitura', 'configuracoes/backup', 'configuracoes/auditoria', 'procedimentos', 'nao-conformidades', 'indicadores']) {
-        await ir(r); (await ruins()).forEach(v => x.push(r + ' → ' + v));
+        await ir(r); if (/lista$/.test(r)) await p.locator('[data-marca]:not(:disabled)').first().check(); (await ruins()).forEach(v => x.push(r + ' → ' + v));
         if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], `${tema}-${r.replace('/', '-')}.png`) });
       }
       await ir('convenios'); await p.click('#cv-new'); (await ruins()).forEach(v => x.push('janela → ' + v));
