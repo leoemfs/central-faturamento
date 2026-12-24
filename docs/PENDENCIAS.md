@@ -66,10 +66,11 @@ Medido com 12 mil remessas fictícias:
 - Remessa nova não entra sozinha em convênio inativo; escolhido na prévia, agora fica valendo (antes se perdia).
 - Vínculo perdido antes desta versão não volta sozinho: escolher o convênio na prévia da próxima importação.
 
-## Sugestões (não aprovadas)
-Levantadas ao escrever o guia (24/12/2026):
-- **«?» em cada tela** (P): abrir o guia direto na seção daquela tela.
+## v0.8.2 — «?» em cada tela (pedido em 24/12/2026)
+- Ao lado do título, abre o Guia de uso na seção daquela tela; em Backup e restauração, na seção de backup. Não aparece no próprio guia nem nas telas futuras.
+- Tela nova ganha o «?» sozinha quando tiver seção no guia com o mesmo nome interno.
 
+## Sugestões (não aprovadas)
 Levantadas em 24/12/2026, na ordem recomendada:
 - **Quadro por unidade** (M): uma linha por unidade com fechamento, NF e previsão pendentes, vencidas em R$ e data da última planilha; clicar aplica o filtro. Usa as mesmas contas do item 3 da fila: fazer juntos.
 - **Busca Ctrl+K** (M): já prevista no item 6, parte 2; achar também remessa, NF e convênio.
