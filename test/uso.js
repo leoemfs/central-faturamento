@@ -23,13 +23,16 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     ok((await p.textContent('#pv-tot')).replace(/\s/g, ' ').includes('8.000 remessas · R$ 800.000,00'), 'soma da lista em R$');
     await p.fill('#pv-q', '10001'); ok((await p.textContent('#pv-tot')).replace(/\s/g, ' ').startsWith('1 remessa · R$ 100,00'), 'a soma acompanha a pesquisa'); await p.fill('#pv-q', '');
 
-    await p.click('th[data-k=convenio]'); await p.click('th[data-k=convenio]'); ok((await p.locator('#pv-tbl tbody td:nth-child(2)').first().textContent()) === 'Convênio 10', 'ordem numérica: 10 vem depois de 2');
+    await p.click('th[data-k=convenio]'); await p.click('th[data-k=convenio]'); ok((await p.locator('#pv-tbl tbody td:nth-child(3)').first().textContent()) === 'Convênio 10', 'ordem numérica: 10 vem depois de 2');
     await p.click('th[data-k=remessa]'); await p.click('[data-more]');
-    const lista = () => p.evaluate(() => [document.querySelector('#pv-tbl tbody td:nth-child(5)').textContent, document.querySelectorAll('#pv-tbl tbody tr').length].join());
+    const lista = () => p.evaluate(() => [document.querySelector('#pv-tbl tbody td:nth-child(4)').firstChild.textContent, document.querySelectorAll('#pv-tbl tbody tr').length].join());
     ok((await lista()) === '10000,400', 'ordenado por remessa, com 400 na tela');
     const abrir = () => p.locator('#pv-tbl tr.click').first().click(), n = () => p.locator('.modal').count();
     await abrir(); await p.fill('.modal [name=obsCoordenacao]', 'teste'); await p.locator('.modal-f .btn-primary').click(); await p.waitForSelector('.toast-ok');
     ok((await lista()) === '10000,400', 'salvar mantém a ordem e a quantidade na tela');
+    const pos = () => p.evaluate(() => Math.round(document.querySelector('#pv-tbl .table-wrap').scrollTop)), rolar = async () => { await p.evaluate(() => { document.querySelector('#pv-tbl .table-wrap').scrollTop = 4000; }); await p.waitForTimeout(80); };
+    await rolar(); await p.click('[data-more]'); ok(await pos() === 4000, '«Mostrar mais» não volta ao topo'); await p.evaluate(() => Router.render()); ok(await pos() === 4000, 'salvar não volta ao topo');
+    await p.click('[data-st=vencido]'); ok(await pos() === 0, 'trocar o filtro volta ao topo'); await p.click('[data-st=""]'); await p.click('[data-more]');
     const barra = await p.evaluate(() => { const t = document.querySelector('#pv-tbl .table-wrap'); t.scrollIntoView({ block: 'end' }); t.scrollTop = 3000; const c = t.getBoundingClientRect(), h = t.querySelector('th').getBoundingClientRect(), g = document.querySelector('.guia').getBoundingClientRect(); return { cab: Math.abs(h.top - c.top) < 3, livre: h.top >= g.bottom, dentro: c.bottom <= innerHeight + 1 }; });
     ok(barra.cab && barra.livre && barra.dentro, 'lista longa: cabeçalho preso e barra de rolagem na tela ' + JSON.stringify(barra));
 

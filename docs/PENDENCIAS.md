@@ -9,6 +9,7 @@
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
 | 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 2 a aprovar |
+| 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -48,13 +49,17 @@ Medido com 12 mil remessas fictícias:
 - Tabelas longas: cabeçalho preso e barra de rolagem à vista. Números com ponto de milhar.
 - Janelas: Esc ou ✕ com algo digitado pergunta antes de descartar.
 
+## v0.7.0 — baixa em lote (prévia aprovada em 24/12/2026)
+- Previsões: caixa em cada linha, faixa com quantidade e soma em R$, «Marcar as … da lista» e uma data de recebimento para todas. As marcadas continuam ao trocar pesquisa ou filtro, com aviso de quantas estão fora da lista atual.
+- Lista de entregas: igual, com a data da entrega; o protocolo é preenchido depois, em cada uma.
+- Colunas de Previsões: faturista embaixo da unidade e competência embaixo da remessa («est.» = estimada), para a coluna Pagamento caber em 1366 px. Não dá mais para ordenar por essas duas; os filtros continuam.
+- Corrigido da v0.6.2: «Mostrar mais» e salvar uma remessa jogavam a lista de volta ao topo.
+
 ## Sugestões (não aprovadas)
 Levantadas em 24/12/2026, na ordem recomendada:
-- **Baixa em lote** (M): marcar várias remessas em Previsões e confirmar o recebimento de uma vez; o mesmo para entregas. Hoje é uma por uma. A decidir: o valor recebido fica vazio ou repete o da NF?
 - **Quadro por unidade** (M): uma linha por unidade com fechamento, NF e previsão pendentes, vencidas em R$ e data da última planilha; clicar aplica o filtro. Usa as mesmas contas do item 3 da fila: fazer juntos.
 - **Busca Ctrl+K** (M): já prevista no item 6, parte 2; achar também remessa, NF e convênio.
 - **Indicadores, parte 1** (G): onde as remessas param (fechamento → NF → pagamento, em dias e R$), pagas até a previsão, glosa e faturado × recebido por competência. As datas já vêm das planilhas; regras de cada conta a confirmar.
-- **Previsões caber na tela** (P, com prévia): em tela de 1366 px a coluna Pagamento ainda fica cortada; juntar ou esconder colunas.
 
 Anteriores:
 - Não conformidades (G): item «futuro» do menu
@@ -67,8 +72,9 @@ Anteriores:
 - Mostrar «Produção 10/2026 · Competência 11/2026»? Hoje a ferramenta usa o mês de atendimento.
 
 ## Decidido
+- Baixa em lote: o valor recebido fica **vazio**; remessa já paga não pode ser marcada; data no futuro não é aceita; observações antigas são mantidas; uma linha de histórico por registro; «Desfazer» por 12 segundos, sem mexer no que foi mudado depois.
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js` e `node test/uso.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js` e `node test/lote.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.
