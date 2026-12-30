@@ -70,6 +70,13 @@ Uma sessão por etapa, cada uma com prévia antes:
   - Limites: sem servidor, a remoção só vale depois de sincronizar; quem guardou cópia de um arquivo antigo e tem o link antigo ainda abre aquela cópia; quem recebe o link de outra pessoa e tem acesso à pasta também entra. Ao desligar alguém, tirar também o acesso à pasta. A Central não sabe quem abriu nem quando.
 - A confirmar: se todos acessam **e podem gravar** na pasta da unidade; se um passo a passo pode ser compartilhado com os colegas.
 
+### Não conformidades do Repasse Médico na Central (pedido em 30/12/2026, só registrado; tamanho G)
+- Pedido: a Central lê as NCs da pasta do Repasse Médico, mostra ao coordenador os indicadores e a lista, e distribui por unidade (e daí ao painel do faturista, item 9). Ocupa o item «Não conformidades», hoje «futuro».
+- Esperar a tela de NCs do Repasse ficar pronta: os campos ainda estão mudando.
+- Como é hoje no Repasse: um arquivo por competência, `02 - Não conformidades/nao_conformidades.json` na pasta do mês, com unidade, convênio, natureza e situação de cada NC. A Central só leria esse arquivo, nunca gravaria nele.
+- Depende do item 5 (ler pastas).
+- A confirmar: abrir exceção na regra de independência só para essa leitura (código continua separado); nome do paciente, que existe no arquivo (proposta: não importar, mostrar só o ID do atendimento); quais NCs vão para o faturista (convênio, particular, correção de prestador) e se ele responde ou só consulta.
+
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
 - Parte 1, aparência (**feita na v0.6.0**; regras em `docs/padrao-de-telas.md`): cores, menu lateral (grupos com título, recolher para só ícones), topo, botões, cartões, abas, tabelas, avisos e janelas, mais as **guias** no topo (telas abertas em abas, pedido de 23/12/2026), tema escuro e cor de destaque.
