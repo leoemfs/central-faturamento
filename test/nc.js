@@ -2,7 +2,7 @@
 const path = require('path'); const { chromium } = require('playwright'); let falhas = 0;
 const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t); };
 const nc = (id, x) => ({ id, competencia: '2026-12', categoria: 'convenio', natureza: 'nao-lancado', situacao: 'aberta', unidade: 'CENTRO', unidadeCod: '1', paciente: 'PACIENTE FICTICIO', idAtendimento: '100' + id.slice(-1),
-  convenio: 'CONVENIO A', modalidade: 'US', responsavel: 'Faturista A', valor: 100, impactaPagamento: true, obs: 'OBSERVACAO LIVRE', detalhe: 'DETALHE', criadaEm: '2026-12-10T10:00:00.000Z',
+  titulo: 'TITULO ' + id, data: '2026-12-05', convenio: 'CONVENIO A', modalidade: 'US', responsavel: 'Faturista A', valor: 100, impactaPagamento: true, obs: 'OBSERVACAO LIVRE', detalhe: 'DETALHE', criadaEm: '2026-12-10T10:00:00.000Z',
   historico: [{ em: '2026-12-10T10:00:00.000Z', por: 'Op', acao: 'registrada (manual)' }, { em: '2026-12-11T10:00:00.000Z', por: 'Op', acao: 'alterou obs', mudancas: [{ campo: 'obs', de: '', para: 'SEGREDO' }] }], ...x });
 const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-medico/nao-conformidades-sync', versaoSchema: 1, motor: '3.0.0', atualizadoEm: '2026-12-30T14:10:00.000Z', atualizadoPor: 'Op', competencia: comp, itens, dispensados: [], ...extra });
 (async () => {
@@ -54,6 +54,17 @@ const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-m
     await p.locator('[data-t="lista"] tbody tr', { hasText: '1001' }).click(); await p.waitForTimeout(80);
     ok((await p.textContent('.modal')).includes('registrada (manual)') && !(await p.textContent('.modal')).includes('PACIENTE'), 'detalhe mostra o histórico, sem paciente');
     await p.keyboard.press('Escape');
+
+    // Planilha no esquema do Repasse (dez/2026): sem paciente, com as abas e colunas do Repasse
+    await p.selectOption('[data-f="comp"]', ''); await p.waitForTimeout(80);
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('[data-nc="xlsx"]').click()]);
+    const x = await p.evaluate(async b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); const w = await XL.read(u.buffer); return w.sheets.map(s => ({ nome: s.name, rows: s.rows.map(r => r.c.map(v => v instanceof Date ? { d: v.toISOString() } : v)) })); },
+      require('fs').readFileSync(await dl.path()).toString('base64'));
+    ok(/^NAO_CONFORMIDADES_12-2026_/.test(dl.suggestedFilename()), 'nome do arquivo com a competência, como no Repasse ' + dl.suggestedFilename());
+    ok(JSON.stringify(x.map(s => s.nome)) === JSON.stringify(['PARTICULAR', 'CONVENIOS (FAT)', 'Correção de prestadores', 'Indicadores']), 'abas do Repasse');
+    const conv = x[1].rows; ok(conv[0][2] === 'NOME DO PACIENTE' && conv[0][3] === 'ID-ATENDIMENTO' && conv[0][10] === 'SITUAÇÃO', 'colunas do Repasse');
+    ok(conv.length === 4 && !JSON.stringify(x).includes('PACIENTE FICTICIO') && !JSON.stringify(x).includes('OBSERVACAO'), 'sem ressalva, sem paciente e sem observação');
+    ok(conv.some(r => r[6] === 'TITULO ' + 'nc1' && r[1] === 'PROCEDIMENTO NÃO LANÇADO NA CONTA' && r[5] && typeof r[5] === "object"), 'título do laudo, natureza e data como no Repasse');
 
     // Nova leitura: troca as NCs da competência lida; a outra continua
     await p.evaluate(async dez => { await NC.aplicar([NC.lerArquivo(dez, 'R\\2026-12\\nao_conformidades.json')], 'R'); }, arquivo('2026-12', [nc('nc1', { situacao: 'regularizada' })]));
