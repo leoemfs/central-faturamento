@@ -39,7 +39,8 @@
 - Parte 1: só leitura (pendências, prazos de entrega, notas e pagamentos das unidades dele, orientações do coordenador e guia próprio). A planilha continua sendo o lugar de preencher.
 - Parte 2: o faturista responde («ciente», «resolvido», observação) em arquivo separado na pasta, e a Central lê ao sincronizar.
 - Descartado, salvo decisão do Leonardo: servidor com login, que muda a regra «nada é enviado para fora do navegador».
-- A confirmar: quais indicadores o faturista pode ver (valores em R$, glosa?); se vê a unidade inteira ou só as remessas dele; se os faturistas usam Edge ou Chrome e acessam a pasta da unidade.
+- Decidido em 30/12/2026: o faturista pode ver valores em R$ e glosas da unidade dele.
+- A confirmar: se vê a unidade inteira ou só as remessas dele; se os faturistas usam Edge ou Chrome e acessam a pasta da unidade.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
