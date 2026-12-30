@@ -27,6 +27,7 @@ Várias mudanças P/M na mesma versão. Uma sessão por vez mexendo no repositó
 
 ## Regras do projeto
 - **Independente** do Repasse Médico e do Central Pessoal: sem código, dados ou arquivos em comum. Eles servem só de referência de método e visual.
+  - Única exceção (autorizada em 30/12/2026): a tela Não conformidades **só lê** o `nao_conformidades.json` do Repasse Médico, nunca grava na pasta dele. O código continua separado.
 - Funciona sem internet, sem servidor e sem CDN. Nada é enviado para fora do navegador.
 - **Dados reais nunca vão para o GitHub** (planilhas, exportação do Power BI, backups): ficam em `dados/`, fora do Git. Testes versionados usam dados fictícios.
 - Da exportação do Power BI guardam-se só totais; nunca nome ou CPF de paciente.
