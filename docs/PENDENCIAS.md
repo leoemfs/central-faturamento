@@ -13,6 +13,13 @@
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
 | 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; depende do item 5; sessão própria, prévia antes |
 
+### Ordem recomendada dos pedidos de 30/12/2026 (a aprovar)
+Uma sessão por etapa, cada uma com prévia antes:
+1. Item 5: uma pasta por unidade, «Sincronizar» e indicar o arquivo, com a faixa de avisos do item 8.
+2. Quadro por unidade (situação de cada pasta e planilha), junto com o item 3.
+3. Item 9, parte 1: painel do faturista só para consulta.
+4. Item 9, parte 2: respostas do faturista.
+
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
 - Parte 2: base compartilhada entre duas pessoas, com escolha nos conflitos.
@@ -21,6 +28,9 @@
   - Objetivo (Leonardo, 30/12/2026): apertar «Sincronizar» e a ferramenta achar sozinha o .xlsx na pasta indicada e trazer os dados mais recentes, com menos trabalho manual.
   - Proposta, a aprovar: planilha sem dúvida grava direto e mostra um resumo; a prévia abre só quando houver dúvida (unidade ou convênio não reconhecido, coluna faltando, remessa que sumiu, dois arquivos possíveis).
   - Nome do arquivo diferente do esperado (pedido em 30/12/2026): a pessoa indica o arquivo da unidade e a ferramenta passa a procurar aquele. Se ele sumir ou mudar de nome, avisa e pede para indicar de novo; nunca escolhe no palpite.
+  - Tela proposta: lista das unidades com a pasta de cada uma e «Indicar pasta» ou «Trocar»; um «Sincronizar» para todas e outro só para uma unidade. No fim, resumo (atualizadas, sem mudança, precisam de atenção).
+  - A pasta já diz a unidade. Se o código dentro da planilha for de outra, avisar antes de gravar.
+  - Só sincroniza com a ferramenta aberta e ao apertar o botão.
   - Quadro por unidade: pasta ligada ou não, data da última planilha e situação (em dia, sem atualização há X dias, falta ligar). Fazer depois das pastas; juntar com o «Quadro por unidade» das Sugestões.
   - A confirmar com o Leonardo: ele acessa as pastas de todas as unidades pelo computador dele, ou alguma planilha chega por e-mail ou Teams? De quanto em quanto tempo cada unidade deve atualizar (define o atraso)?
 - Nunca apagar, mover ou alterar as planilhas dos faturistas. Continua possível importar escolhendo arquivos.
@@ -30,6 +40,7 @@
 - Referência (imagem do Leonardo): faixa arredondada no topo, entre o título e o operador, com bolinha e cor da situação, texto curto («Equivalências sincronizadas»), o caminho da pasta ou arquivo, um botão de ação («Sincronizar agora») e uma seta que abre mais. Refazer aqui, sem código em comum.
 - Serve para avisos pequenos e rápidos do sistema. Um aviso por vez, o mais importante; a seta mostra os outros.
 - Proposta de conteúdo, a aprovar: alertas críticos, planilha não encontrada na pasta da unidade, unidade sem atualização e backup atrasado. Clicar leva à tela certa.
+- Exemplos: verde «Planilhas sincronizadas» (Sincronizar agora); amarelo «planilha não encontrada» (Indicar arquivo); vermelho «3 alertas críticos» (Ver).
 - Os avisos de planilha e pasta dependem do item 5.
 
 ### Item 9 — Painel do faturista (pedido em 30/12/2026, nada aprovado)
@@ -40,6 +51,10 @@
 - Parte 2: o faturista responde («ciente», «resolvido», observação) em arquivo separado na pasta, e a Central lê ao sincronizar.
 - Descartado, salvo decisão do Leonardo: servidor com login, que muda a regra «nada é enviado para fora do navegador».
 - Decidido em 30/12/2026: o faturista pode ver valores em R$ e glosas da unidade dele.
+- Conteúdo possível: faturado, recebido, glosado e a receber por unidade e convênio (contas a confirmar). As orientações são escritas pelo coordenador na Central.
+- Mostra os dados da última sincronização do coordenador, com a data à vista.
+- Recomendação: ver a unidade inteira, com filtro «só as minhas», para um cobrir o outro nas férias.
+- Cuidado: quem acessa a pasta da unidade também vê os valores; conferir os acessos antes de ligar o painel.
 - A confirmar: se vê a unidade inteira ou só as remessas dele; se os faturistas usam Edge ou Chrome e acessam a pasta da unidade.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
