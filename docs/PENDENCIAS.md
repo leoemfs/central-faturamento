@@ -10,6 +10,7 @@
 | 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
 | 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 3 (Guia de uso) feita na v0.8.0; parte 2 a aprovar |
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
+| 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -18,10 +19,17 @@
   - Ligar a pasta de cada unidade uma vez; «Atualizar das pastas» procura planilhas novas ou alteradas em todas e abre a prévia de sempre.
   - Objetivo (Leonardo, 30/12/2026): apertar «Sincronizar» e a ferramenta achar sozinha o .xlsx na pasta indicada e trazer os dados mais recentes, com menos trabalho manual.
   - Proposta, a aprovar: planilha sem dúvida grava direto e mostra um resumo; a prévia abre só quando houver dúvida (unidade ou convênio não reconhecido, coluna faltando, remessa que sumiu, dois arquivos possíveis).
+  - Nome do arquivo diferente do esperado (pedido em 30/12/2026): a pessoa indica o arquivo da unidade e a ferramenta passa a procurar aquele. Se ele sumir ou mudar de nome, avisa e pede para indicar de novo; nunca escolhe no palpite.
   - Quadro por unidade: pasta ligada ou não, data da última planilha e situação (em dia, sem atualização há X dias, falta ligar). Fazer depois das pastas; juntar com o «Quadro por unidade» das Sugestões.
   - A confirmar com o Leonardo: ele acessa as pastas de todas as unidades pelo computador dele, ou alguma planilha chega por e-mail ou Teams? De quanto em quanto tempo cada unidade deve atualizar (define o atraso)?
 - Nunca apagar, mover ou alterar as planilhas dos faturistas. Continua possível importar escolhendo arquivos.
 - O navegador pode pedir para liberar o acesso de novo ao reabrir.
+
+### Item 8 — Avisos no topo (pedido em 30/12/2026, prévia antes)
+- Referência (imagem do Leonardo): faixa arredondada no topo, entre o título e o operador, com bolinha e cor da situação, texto curto («Equivalências sincronizadas»), o caminho da pasta ou arquivo, um botão de ação («Sincronizar agora») e uma seta que abre mais. Refazer aqui, sem código em comum.
+- Serve para avisos pequenos e rápidos do sistema. Um aviso por vez, o mais importante; a seta mostra os outros.
+- Proposta de conteúdo, a aprovar: alertas críticos, planilha não encontrada na pasta da unidade, unidade sem atualização e backup atrasado. Clicar leva à tela certa.
+- Os avisos de planilha e pasta dependem do item 5.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
@@ -35,7 +43,7 @@ Reaproveitar o **método**, refeito aqui; sem código, arquivo ou pasta em comum
 
 | Ideia | Como é no Repasse | Onde entra aqui | Tamanho |
 |---|---|---|---|
-| Aparência em Configurações | tema automático, claro ou escuro; 5 cores de destaque; topo que some ou fica preso ao rolar; «Voltar ao padrão»; vale só no navegador da pessoa | tema e cor feitos na v0.6.0; falta decidir o topo ao rolar | P |
+| Aparência em Configurações | tema automático, claro ou escuro; 5 cores de destaque; topo que some ou fica preso ao rolar; «Voltar ao padrão»; vale só no navegador da pessoa | tema e cor feitos na v0.6.0; topo ao rolar feito na v0.8.3 | P |
 | Selo «só sua» / «da equipe» | mostra se a configuração é da pessoa ou compartilhada | item 5, parte 2 | P |
 | Backup diário na pasta | um por dia ao abrir, relido depois de gravar, mantém os últimos 30 e lista para restaurar | item 5, parte 1 | M |
 | Restaurar por partes | mostra o que há no arquivo e a pessoa escolhe; guarda antes uma cópia do estado atual | item 5, parte 1 | M |
@@ -75,6 +83,9 @@ Medido com 12 mil remessas fictícias:
 ## v0.8.2 — «?» em cada tela (pedido em 24/12/2026)
 - Ao lado do título, abre o Guia de uso na seção daquela tela; em Backup e restauração, na seção de backup. Não aparece no próprio guia nem nas telas futuras.
 - Tela nova ganha o «?» sozinha quando tiver seção no guia com o mesmo nome interno.
+
+## v0.8.3 — topo preso ao rolar (pedido em 30/12/2026)
+- Configurações › Geral › Aparência: «Mais tela» (só as guias presas, como era; continua o padrão) ou «Mais botões» (título, operador e botões também presos). Em janela com menos de 600 px de altura, só as guias.
 
 ## Sugestões (não aprovadas)
 Levantadas em 24/12/2026, na ordem recomendada:
