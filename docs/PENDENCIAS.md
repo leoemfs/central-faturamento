@@ -11,6 +11,7 @@
 | 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 3 (Guia de uso) feita na v0.8.0; parte 2 a aprovar |
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
+| 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; depende do item 5; sessão própria, prévia antes |
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -30,6 +31,15 @@
 - Serve para avisos pequenos e rápidos do sistema. Um aviso por vez, o mais importante; a seta mostra os outros.
 - Proposta de conteúdo, a aprovar: alertas críticos, planilha não encontrada na pasta da unidade, unidade sem atualização e backup atrasado. Clicar leva à tela certa.
 - Os avisos de planilha e pasta dependem do item 5.
+
+### Item 9 — Painel do faturista (pedido em 30/12/2026, nada aprovado)
+- Pedido: a Central continua sendo o painel do coordenador; o faturista abre um link com telas mais simples, escolhe a unidade dele (às vezes mais de uma, com vários convênios) e vê controle, indicadores, guia de uso, recomendações e orientações do coordenador.
+- Limite: o link sozinho abre vazio, porque os dados ficam só no navegador do coordenador.
+- Proposta: ao sincronizar, a Central grava um arquivo pequeno de dados na pasta de cada unidade (sem mexer nas planilhas); o faturista abre o link, indica a pasta de cada unidade dele uma vez e o painel junta tudo. Quem não acessa a pasta não vê os dados. Sem servidor.
+- Parte 1: só leitura (pendências, prazos de entrega, notas e pagamentos das unidades dele, orientações do coordenador e guia próprio). A planilha continua sendo o lugar de preencher.
+- Parte 2: o faturista responde («ciente», «resolvido», observação) em arquivo separado na pasta, e a Central lê ao sincronizar.
+- Descartado, salvo decisão do Leonardo: servidor com login, que muda a regra «nada é enviado para fora do navegador».
+- A confirmar: quais indicadores o faturista pode ver (valores em R$, glosa?); se vê a unidade inteira ou só as remessas dele; se os faturistas usam Edge ou Chrome e acessam a pasta da unidade.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
