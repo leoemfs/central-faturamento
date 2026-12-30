@@ -496,7 +496,7 @@ const Aparencia = (() => {
    ============================================================================= */
 
 const APP_ID = 'central-gestao-faturamento';
-const APP_VERSION = '0.9.1';
+const APP_VERSION = '0.10.0';
 /* Modelo padrão da planilha de controle (gerado a partir de Leitura.PADRAO), embutido para funcionar offline */
 const MODELO_XLSX_B64 = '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';
 
@@ -2663,7 +2663,7 @@ const Views = {
       <p class="muted small">Os status são independentes: uma remessa pode ter fechamento registrado e NF pendente. Alertas de pagamento: ${cfg.marcosPagamento.map(m => m ? 'D-' + m : 'D0').join(', ')} (dias úteis).${cfg.pagamentoCorte ? ` Previsões anteriores a ${U.fmtDate(cfg.pagamentoCorte)} sem confirmação não geram alerta.` : ''}</p></div></div>`;
   },
   _conferencia(body) {
-    if (!Data.count('mvRemessas')) { body.innerHTML = `<div class="card">${UI.empty('chart', 'Nenhuma exportação do Power BI importada', 'A conferência compara as remessas geradas no MV (exportação do Power BI) com as remessas registradas nas planilhas de faturamento das unidades.', '<a class="btn btn-primary" href="#/sincronizacao">Ir para Sincronização de dados</a>')}</div>`; return; }
+    if (!Data.count('mvRemessas')) { body.innerHTML = `<div class="card">${UI.empty('chart', 'Nenhuma exportação do Power BI importada', 'A conferência compara as remessas geradas no MV (exportação do Power BI) com as remessas registradas nas planilhas de faturamento das unidades.', '<a class="btn btn-primary" href="#/sincronizacao/arquivos">Ir para Sincronização de dados</a>')}</div>`; return; }
     const d = Conferencia.dados(); const sub = UIState.confTab || 'sem';
     body.innerHTML = `${d.semUnidadePlanilha.length ? UI.banner('info', 'info', 'Unidades com dados no MV, mas sem planilha importada (não conferidas):', ' ' + U.esc(d.semUnidadePlanilha.map(L.nomeUnidade).join(', '))) : ''}
       <div class="card"><div class="card-b"><div class="toolbar"><div class="chips">
@@ -2752,14 +2752,19 @@ const Views = {
   },
 
   /* ---------------------------------------------------------------- SINCRONIZAÇÃO */
-  sincronizacao(el, act) {
+  sincronizacao(el, act, tab) {
     act.innerHTML = '';
+    tab = ['pastas', 'arquivos', 'planilha', 'importacoes'].includes(tab) ? tab : 'pastas';
+    const topo = Pastas.faixa() + UI.tabs('sincronizacao', [['pastas', 'Pastas das unidades'], ['arquivos', 'Importar arquivos'], ['planilha', 'Planilha padrão'], ['importacoes', 'Importações realizadas']], tab);
+    if (!el.dataset.puOuvinte) { el.dataset.puOuvinte = '1'; Pastas.ligarCliques(el); }
+    if (tab === 'pastas') { el.innerHTML = topo + '<div id="pu-body" style="display:flex;flex-direction:column;gap:14px"></div>'; Pastas.tela(el.querySelector('#pu-body')); return; }
     const imps = Data.all('importacoes').sort((a, b) => b.ts - a.ts);
     const lastF = imps.find(i => i.tipo === 'faturamento' && !i.removida), lastP = imps.find(i => i.tipo === 'powerbi');
     const remPl = Data.all('remessas').filter(r => r.origem?.tipo === 'planilha');
     const mvAll = Data.all('mvRemessas');
     const mvComps = [...new Set(mvAll.flatMap(m => Object.keys(m.porCompetencia || {})))].sort();
-    el.innerHTML = `${UI.banner('info', 'lock', 'Os arquivos são processados somente neste navegador.', ' Nada é enviado a servidores e as planilhas originais não são alteradas. Cada importação é incremental: preserva confirmações, observações e histórico, e não apaga remessas anteriores.')}
+    const htm = {
+      arquivos: `${UI.banner('info', 'lock', 'Os arquivos são processados somente neste navegador.', ' Nada é enviado a servidores e as planilhas originais não são alteradas. Cada importação é incremental: preserva confirmações, observações e histórico, e não apaga remessas anteriores.')}
       ${!Data.count('unidades') ? UI.banner('warn', 'info', 'Sugestão de ordem:', ' importe primeiro a exportação do Power BI — ela cadastra unidades, convênios e faturistas e permite vincular as remessas das planilhas pelo número da remessa.') : ''}
       <div class="grid-3">
         <div class="card sync-card"><div class="card-h">${icon('sheet')}<h3>Planilhas de faturamento</h3></div><div class="card-b">
@@ -2782,16 +2787,21 @@ const Views = {
           <div class="stat"><span>Cadastros</span><b>${Data.count('unidades')} unidades · ${Data.count('convenios')} convênios · ${Data.count('faturistas')} faturistas</b></div>
           <p class="muted small" style="margin:0">As regras de leitura ficam em <a href="#/configuracoes/leitura">Configurações › Leitura das planilhas</a>.</p></div></div>
       </div>
-      <div class="card"><div class="card-h">${icon('sheet')}<h3>Planilha padrão de controle de faturamento</h3><div class="right"><button class="btn btn-primary btn-sm" id="dl-modelo" ${MODELO_XLSX_B64 ? '' : 'disabled'}>${icon('download')} Baixar planilha padrão (.xlsx)</button></div></div><div class="card-b">
+      <div class="card"><div class="card-h"><h3>Situação por unidade</h3></div><div class="card-b" id="un-tbl"></div></div>`,
+      planilha: `      <div class="card"><div class="card-h">${icon('sheet')}<h3>Planilha padrão de controle de faturamento</h3><div class="right"><button class="btn btn-primary btn-sm" id="dl-modelo" ${MODELO_XLSX_B64 ? '' : 'disabled'}>${icon('download')} Baixar planilha padrão (.xlsx)</button></div></div><div class="card-b">
         <p style="margin-top:0">Todas as unidades devem usar o mesmo modelo: aba <b>Remessas</b> com um único cabeçalho e uma linha por remessa, nas colunas abaixo (na mesma ordem). Datas e valores como números, sem símbolos (**, #) e sem texto nas colunas de NF e valores. Código da unidade e ano ficam na aba <b>Instruções</b>; convênios com controle e responsáveis, na aba <b>Listas</b> (gerada por unidade ao baixar). <b>Obrigatório a partir de 2027</b> — até lá, as planilhas atuais continuam sendo lidas normalmente. Uma planilha por ano, com o nome <b>Controle Faturamento - [código] - [unidade] - [ano].xlsx</b> (ex.: Controle Faturamento - 17 - Alphasonic Londrina - 2026.xlsx).</p>
         <div class="chips">${Leitura.PADRAO.map(([, h], i) => UI.chip(`${i + 1}. ${h}`, 'neutral')).join('')}</div>
-        <p class="muted small" style="margin-bottom:0">Detalhes de cada coluna em <a href="#/previsoes/regras">Previsões › Regras de identificação</a>. Arquivos no padrão são reconhecidos automaticamente; arquivos antigos continuam sendo lidos, com os pontos fora do padrão apontados.</p></div></div>
-      <div class="card"><div class="card-h"><h3>Situação por unidade</h3></div><div class="card-b" id="un-tbl"></div></div>
-      <div class="card"><div class="card-h"><h3>Importações realizadas</h3></div><div class="card-b" id="imp-tbl"></div></div>`;
+        <p class="muted small" style="margin-bottom:0">Detalhes de cada coluna em <a href="#/previsoes/regras">Previsões › Regras de identificação</a>. Arquivos no padrão são reconhecidos automaticamente; arquivos antigos continuam sendo lidos, com os pontos fora do padrão apontados.</p></div></div>`,
+      importacoes: `      <div class="card"><div class="card-h"><h3>Importações realizadas</h3></div><div class="card-b" id="imp-tbl"></div></div>`,
+    };
+    el.innerHTML = topo + `<div style="display:flex;flex-direction:column;gap:14px">${htm[tab]}</div>`;
+    if (tab === 'arquivos') {
     el.querySelector('#in-fat').onchange = ev => { const fs = [...ev.target.files]; ev.target.value = ''; Views.importarFat(fs); };
     el.querySelector('#in-dir').onchange = ev => { const fs = [...ev.target.files]; ev.target.value = ''; Views.importarFat(fs); };
-    const dl = el.querySelector('#dl-modelo'); if (dl) dl.onclick = () => Modelo.abrir();
     el.querySelector('#in-pbi').onchange = ev => { const fl = ev.target.files[0]; ev.target.value = ''; if (fl) Views.importarPBI(fl); };
+    }
+    const dl = el.querySelector('#dl-modelo'); if (dl) dl.onclick = () => Modelo.abrir();
+    if (tab === 'arquivos') {
     const cs = Conferencia.dados(false);
     const semPorUn = new Map(); cs.semPlanilha.forEach(m => semPorUn.set(m.unidadeId, (semPorUn.get(m.unidadeId) || 0) + 1));
     const unRows = L.sorted('unidades').map(u => { const li = imps.find(i => i.tipo === 'faturamento' && i.unidadeId === u.id && !i.removida); const rs = remPl.filter(r => r.unidadeId === u.id);
@@ -2805,6 +2815,8 @@ const Views = {
       { key: 'mv', label: 'Remessas no MV', align: 'right', value: x => x.mv, sort: x => x.mv }, { key: 'sem', label: 'MV sem registro na planilha', align: 'right', sort: x => x.sem, html: x => x.li ? (x.sem ? UI.chip(String(x.sem), 'warn') : '0') : '<span class="muted">—</span>' },
       { key: 'rm', label: '', nosort: true, cls: 'actions', html: x => x.ativas + x.aus ? `<button class="btn btn-sm btn-ghost" data-rmun="${x.u.id}" title="Remover da base todas as remessas de planilhas desta unidade">${icon('trash')} Remover</button>` : '' }] });
     el.querySelector('#un-tbl').addEventListener('click', ev => { const b = ev.target.closest('[data-rmun]'); if (b) Views.removerPlanilha({ unidadeId: b.dataset.rmun }); });
+    }
+    if (tab !== 'importacoes') return;
     const it = el.querySelector('#imp-tbl');
     UI.table(it, { rows: imps, sort: { key: 'ts', dir: -1 }, empty: 'Nenhuma importação realizada.', columns: [
       { key: 'ts', label: 'Data e horário', value: i => U.fmtDateTime(i.ts), sort: i => i.ts }, { key: 'tipo', label: 'Tipo', value: i => i.tipo === 'powerbi' ? 'Power BI' : 'Faturamento' },
@@ -2836,6 +2848,10 @@ const Views = {
   async importarFat(files) {
     const xl = files.filter(f => /\.(xlsx|xlsm)$/i.test(f.name) && !f.name.startsWith('~$'));
     if (!xl.length) { UI.toast(files.length ? 'Nenhum arquivo .xlsx encontrado na seleção. Arquivos .xls antigos devem ser salvos como .xlsx.' : 'Nenhum arquivo selecionado.', 'warn', 6000); return; }
+    Views._previaFat(await Views.lerPlanilhas(xl));
+  },
+  /** Lê as planilhas e identifica a unidade de cada uma (sem gravar). Usado pela importação manual e pelas pastas das unidades. */
+  async lerPlanilhas(xl) {
     const prog = UI.progress('Lendo planilhas…'); const lote = [];
     try {
       for (const [i, file] of xl.entries()) {
@@ -2857,9 +2873,9 @@ const Views = {
         lote.push(f);
       }
     } finally { prog.close(); }
-    Views._previaFat(lote);
+    return lote;
   },
-  _previaFat(lote) {
+  _previaFat(lote, aoConfirmar) {
     const o = UI.opt, es = U.esc;
     const m = UI.modal({ title: 'Prévia da importação — planilhas de faturamento', size: 'xl', body: '<div id="pf-sum"></div><div id="pf-files" style="display:flex;flex-direction:column;gap:14px;margin-top:12px"></div>',
       actions: [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Confirmar importação', cls: 'btn-primary', onClick: async () => {
@@ -2870,6 +2886,7 @@ const Views = {
         let r; try { r = await ImportFat.confirmar(lote); } finally { p.close(); }
         const n = r.arquivos.reduce((s, i) => s + i.novos, 0), a = r.arquivos.reduce((s, i) => s + i.atualizados, 0);
         UI.toast(`Importação concluída: ${n} remessas novas, ${a} atualizadas${r.ausentes ? `, ${r.ausentes} marcadas como fora da planilha` : ''}.`, 'ok', 7000);
+        if (aoConfirmar) await aoConfirmar(r);
         Router.render(); App.refreshChrome();
       } }] });
     const sumEl = m.el.querySelector('#pf-sum'), filesEl = m.el.querySelector('#pf-files');
@@ -3276,6 +3293,190 @@ const Views = {
   },
 };
 
+/* ============================== Pastas: PASTAS DAS UNIDADES ==============================
+   Cada unidade tem a sua pasta. A Central lembra da pasta (o navegador guarda a permissão), acha a planilha
+   e importa: sem dúvida grava direto; com dúvida abre a prévia de sempre. Só lê: nunca altera, move ou apaga. */
+const Pastas = (() => {
+  const DIAS_SEM_ATUALIZACAO = 15; // a confirmar com o Leonardo (PENDENCIAS, item 5)
+  const BANCO = 'central-faturamento-pastas'; // o mesmo banco da pasta do Repasse; fica fora do backup
+  const abrir = () => new Promise((res, rej) => { const r = indexedDB.open(BANCO, 1); r.onupgradeneeded = () => r.result.createObjectStore('pastas'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const io = {
+    async obter(unidadeId) { try { const d = await abrir(); return await new Promise(res => { const q = d.transaction('pastas').objectStore('pastas').get('un:' + unidadeId); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (_) { return null; } },
+    async guardar(unidadeId, h) { const d = await abrir(); await new Promise((res, rej) => { const t = d.transaction('pastas', 'readwrite'); t.objectStore('pastas').put(h, 'un:' + unidadeId); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+    escolher: id => window.showDirectoryPicker({ id: 'unidade-' + String(id).replace(/[^\w-]/g, '').slice(0, 20), mode: 'read' }),
+  };
+  const pode = () => typeof window.showDirectoryPicker === 'function';
+  const cfg = () => Config.get().pastasUn || {};
+  const nomeUn = u => `${u.codigo ? u.codigo + ' · ' : ''}${u.nome}`;
+  const ehPlanilha = n => /\.(xlsx|xlsm)$/i.test(n) && !n.startsWith('~$');
+  async function salvar(patch) { const atual = cfg(), novo = { ...atual }; for (const [k, v] of Object.entries(patch)) novo[k] = v === null ? undefined : { ...(atual[k] || {}), ...v }; Object.keys(novo).forEach(k => novo[k] === undefined && delete novo[k]); await Config.set({ pastasUn: novo }, { audit: false }); }
+
+  async function liberar(h) {
+    let p = await h.queryPermission?.({ mode: 'read' });
+    if (p !== 'granted' && h.requestPermission) { try { p = await h.requestPermission({ mode: 'read' }); } catch (_) { p = 'prompt'; } }
+    return !p || p === 'granted';
+  }
+  async function listar(h) { const fs = []; for await (const [nome, x] of h.entries()) if (x.kind === 'file' && ehPlanilha(nome)) fs.push(x); return fs.sort((a, b) => a.name.localeCompare(b.name)); }
+  /** Quais arquivos ler: o indicado; senão os do nome padrão com o código da unidade; senão o único .xlsx da pasta. Nunca no palpite. */
+  function escolherArquivos(u, arquivos, indicado) {
+    if (indicado) { const a = arquivos.find(x => x.name.toLowerCase() === indicado.toLowerCase()); return a ? { arquivos: [a] } : { situacao: 'nao-encontrada', detalhe: `O arquivo indicado («${indicado}») não está mais na pasta. Indique de novo.` }; }
+    const padrao = arquivos.filter(a => { const m = Leitura.hkey(a.name.replace(/\.[^.]+$/, '')).match(/^CONTROLE FATURAMENTO (\d+)\b/); return m && u.codigo && +m[1] === +u.codigo; });
+    if (padrao.length) return { arquivos: padrao };
+    if (arquivos.length === 1) return { arquivos };
+    if (!arquivos.length) return { situacao: 'nao-encontrada', detalhe: 'Nenhuma planilha .xlsx na pasta.' };
+    return { situacao: 'escolher', detalhe: `${arquivos.length} planilhas possíveis e nenhuma no nome padrão. Indique qual é a da unidade.` };
+  }
+  const jaImportado = (unidadeId, file) => Data.all('importacoes').some(i => i.tipo === 'faturamento' && !i.removida && i.unidadeId === unidadeId && i.modificado === file.lastModified && String(i.arquivo).split(/[\\/]/).pop() === file.name);
+  /** Pontos que impedem gravar direto. Vazio = sem dúvida. */
+  function duvidas(f, unidadeId, ausentes) {
+    const m = [];
+    if (f.erro) m.push(`${f.nomeArquivo}: ${f.erro}`);
+    else {
+      if (f.unidadeId !== unidadeId) m.push(`${f.nomeArquivo}: o código dentro da planilha${f.codigoDetectado ? ` (${f.codigoDetectado})` : ''} é de outra unidade.`);
+      const falta = Leitura.CAMPOS.filter(c => c.req && !f.parsed.campos[c.k]).map(c => c.label); if (falta.length) m.push(`${f.nomeArquivo}: faltam as colunas ${falta.join(', ')}.`);
+      [...(f.res?.conv.values() || [])].filter(c => c.vinculados < c.qtd).forEach(c => m.push(`Convênio «${c.texto || '(vazio)'}» não reconhecido: vincular a um convênio cadastrado.`));
+    }
+    if (ausentes) m.push(`${U.plural(ausentes, 'remessa estava', 'remessas estavam')} na planilha anterior e ${ausentes === 1 ? 'sumiu' : 'sumiram'} desta.`);
+    return m;
+  }
+
+  /** Sincroniza as unidades pedidas (todas as ligadas, se nenhuma). */
+  async function sincronizar(ids) {
+    const unids = L.sorted('unidades').filter(u => ids ? ids.includes(u.id) : cfg()[u.id]?.pasta);
+    if (!unids.length) { UI.toast('Nenhuma pasta ligada. Clique em «Indicar pasta» na unidade.', 'warn', 6000); return null; }
+    const st = {}, leitura = [], agora = Date.now(), c0 = cfg();
+    const prog = UI.progress('Procurando as planilhas nas pastas…');
+    try {
+      for (const u of unids) {
+        prog.set(`Procurando na pasta de ${nomeUn(u)}…`); await UI.tick();
+        const h = await io.obter(u.id);
+        if (!h) { st[u.id] = { situacao: 'falta-ligar', ts: agora }; continue; }
+        try {
+          if (!await liberar(h)) { st[u.id] = { situacao: 'permissao', detalhe: 'O navegador não liberou a leitura da pasta. Clique em «Sincronizar» na unidade e escolha «Permitir».', ts: agora }; continue; }
+          const esc = escolherArquivos(u, await listar(h), c0[u.id]?.arquivo);
+          if (!esc.arquivos) { st[u.id] = { situacao: esc.situacao, detalhe: esc.detalhe, ts: agora }; continue; }
+          const files = await Promise.all(esc.arquivos.map(a => a.getFile()));
+          const ultimaMod = Math.max(...files.map(f => f.lastModified || 0));
+          const mudou = files.filter(f => !jaImportado(u.id, f));
+          st[u.id] = { situacao: 'sem-mudanca', ts: agora, ultimaMod, arquivos: files.map(f => f.name) };
+          mudou.forEach(f => leitura.push({ u, file: { name: f.name, lastModified: f.lastModified, webkitRelativePath: `${h.name}/${f.name}`, arrayBuffer: () => f.arrayBuffer() } }));
+        } catch (e) { console.error(e); st[u.id] = { situacao: 'erro', detalhe: 'Não foi possível ler a pasta: ' + (e.message || e), ts: agora }; }
+      }
+    } finally { prog.close(); }
+    let duvidosas = [];
+    if (leitura.length) {
+      const lote = await Views.lerPlanilhas(leitura.map(l => l.file));
+      lote.forEach((f, i) => { f._un = leitura[i].u.id; if (!f.unidadeId) f.unidadeId = f._un; });
+      const limpos = [];
+      for (const u of unids) {
+        const lu = lote.filter(f => f._un === u.id); if (!lu.length) continue;
+        const { ausentes } = ImportFat.analisar(lu);
+        const m = lu.flatMap((f, i) => duvidas(f, u.id, i === 0 ? ausentes.get(u.id) || 0 : 0));
+        if (m.length) { st[u.id] = { ...st[u.id], situacao: 'atencao', detalhe: U.plural(m.length, 'dúvida'), motivos: m }; duvidosas.push(...lu); }
+        else limpos.push(...lu);
+      }
+      if (limpos.length) {
+        const p = UI.progress('Gravando remessas…'); await UI.tick(); let r;
+        try { r = await ImportFat.confirmar(limpos); } finally { p.close(); }
+        for (const imp of r.arquivos) { const s = st[imp.unidadeId]; if (!s) continue; s.situacao = 'atualizada'; s.novos = (s.novos || 0) + imp.novos; s.alterados = (s.alterados || 0) + imp.atualizados; }
+      }
+    }
+    await salvar(Object.fromEntries(Object.entries(st).map(([id, s]) => [id, { sinc: s }])));
+    await Config.set({ pastasUnSinc: { ts: agora, unidades: Object.keys(st) } }, { audit: false });
+    const n = k => Object.values(st).filter(s => s.situacao === k).length;
+    await Audit.log({ entidade: 'importação', chave: 'pastas', acao: 'importação', descricao: `Pastas das unidades sincronizadas: ${n('atualizada')} atualizadas, ${n('sem-mudanca')} sem mudança, ${Object.keys(st).length - n('atualizada') - n('sem-mudanca')} precisam de atenção` });
+    if (duvidosas.length) {
+      UI.toast(`${n('atualizada') ? U.plural(n('atualizada'), 'unidade atualizada', 'unidades atualizadas') + '. ' : ''}Há dúvidas: confira na prévia antes de gravar.`, 'warn', 7000);
+      Views._previaFat(duvidosas, async r => { await salvar(Object.fromEntries(r.arquivos.map(i => [i.unidadeId, { sinc: { ...(cfg()[i.unidadeId]?.sinc || {}), situacao: 'atualizada', motivos: [], detalhe: '', novos: i.novos, alterados: i.atualizados } }]))); });
+    } else UI.toast(`Sincronização concluída: ${U.plural(n('atualizada'), 'unidade atualizada', 'unidades atualizadas')}, ${n('sem-mudanca')} sem mudança.`, Object.keys(st).length > n('atualizada') + n('sem-mudanca') ? 'warn' : 'ok', 7000);
+    Router.render(); App.refreshChrome();
+    return st;
+  }
+  async function ligar(unidadeId) {
+    if (!pode()) { UI.toast('Este navegador não deixa ligar pastas. Use o Edge ou o Chrome, ou a aba «Importar arquivos».', 'warn', 7000); return; }
+    const u = L.unidade(unidadeId); let h;
+    try { h = await io.escolher(u.codigo || u.id); } catch (e) { if (e.name !== 'AbortError') UI.toast(e.message, 'erro'); return; }
+    const outra = Object.entries(cfg()).find(([id, x]) => id !== unidadeId && x.pasta === h.name && L.unidade(id));
+    await io.guardar(unidadeId, h); await salvar({ [unidadeId]: { pasta: h.name, arquivo: '', sinc: null } });
+    await Audit.log({ entidade: 'unidade', chave: unidadeId, acao: 'alteração', descricao: `${nomeUn(u)}: pasta «${h.name}» ligada` });
+    if (outra) UI.toast(`Atenção: a pasta «${h.name}» também está ligada a ${nomeUn(L.unidade(outra[0]))}. Confira.`, 'warn', 8000);
+    return sincronizar([unidadeId]);
+  }
+  async function indicarArquivo(unidadeId) {
+    const u = L.unidade(unidadeId), h = await io.obter(unidadeId), es = U.esc;
+    if (!h) return ligar(unidadeId);
+    if (!await liberar(h)) { UI.toast('O navegador não liberou a leitura da pasta. Tente de novo e escolha «Permitir».', 'warn', 7000); return; }
+    const fs = await listar(h), atual = cfg()[unidadeId]?.arquivo || '';
+    UI.modal({ title: `Indicar arquivo · ${nomeUn(u)}`, size: 'md', body: fs.length ? `<p style="margin-top:0">Escolha a planilha desta unidade na pasta <b>${es(h.name)}</b>. A Central passa a procurar sempre este nome.</p>
+      <div style="display:flex;flex-direction:column;gap:6px">${fs.map((f, i) => `<label class="switch"><input type="radio" name="pu-arq" value="${i}" ${f.name === atual ? 'checked' : ''}> ${es(f.name)}</label>`).join('')}
+      <label class="switch"><input type="radio" name="pu-arq" value="" ${atual ? '' : 'checked'}> Procurar pelo nome padrão (Controle Faturamento - ${es(u.codigo || 'código')} - …)</label></div>`
+      : `<p style="margin-top:0">Não há planilha .xlsx na pasta <b>${es(h.name)}</b>. Confira a pasta ou clique em «Trocar pasta».</p>`,
+      actions: fs.length ? [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Usar este arquivo', cls: 'btn-primary', onClick: async api => {
+        const v = api.el.querySelector('[name="pu-arq"]:checked')?.value ?? '', nome = v === '' ? '' : fs[+v].name;
+        await salvar({ [unidadeId]: { arquivo: nome } });
+        await Audit.log({ entidade: 'unidade', chave: unidadeId, acao: 'alteração', descricao: nome ? `${nomeUn(u)}: arquivo indicado «${nome}»` : `${nomeUn(u)}: volta a procurar pelo nome padrão` });
+        setTimeout(() => sincronizar([unidadeId]), 0);
+      } }] : [{ label: 'Fechar' }] });
+  }
+
+  /** Situação para a tela, já com a regra de dias sem atualização. */
+  function situacao(u) {
+    const c = cfg()[u.id], s = c?.sinc;
+    if (!c?.pasta) return { k: 'falta-ligar', chip: UI.chip('Falta ligar', 'neutral'), grupo: 'ligar' };
+    if (!s) return { k: 'nunca', chip: UI.chip('Ainda não sincronizada', 'neutral'), grupo: 'atencao' };
+    const dias = s.ultimaMod ? Math.floor((Date.now() - s.ultimaMod) / 864e5) : 0;
+    if (s.situacao === 'atencao') return { k: 'atencao', chip: UI.chip('Precisa de atenção', 'warn'), grupo: 'atencao' };
+    if (s.situacao === 'nao-encontrada') return { k: s.situacao, chip: UI.chip('Planilha não encontrada', 'warn'), grupo: 'atencao' };
+    if (s.situacao === 'escolher') return { k: s.situacao, chip: UI.chip('Indicar o arquivo', 'warn'), grupo: 'atencao' };
+    if (s.situacao === 'permissao') return { k: s.situacao, chip: UI.chip('Acesso não liberado', 'warn'), grupo: 'atencao' };
+    if (s.situacao === 'erro' || s.situacao === 'falta-ligar') return { k: 'erro', chip: UI.chip('Erro ao ler a pasta', 'crit'), grupo: 'atencao' };
+    if (dias > DIAS_SEM_ATUALIZACAO) return { k: 'velha', chip: UI.chip(`Sem atualização há ${dias} dias`, 'crit'), grupo: 'velha' };
+    return s.situacao === 'atualizada' ? { k: 'atualizada', chip: UI.chip('Atualizada', 'ok'), grupo: 'atualizada' } : { k: 'sem-mudanca', chip: UI.chip('Sem mudança', 'neutral'), grupo: 'sem-mudanca' };
+  }
+  function faixa() {
+    const us = L.ativos('unidades'), ligadas = us.filter(u => cfg()[u.id]?.pasta), sinc = Config.get().pastasUnSinc, aten = ligadas.filter(u => situacao(u).grupo === 'atencao').length, velhas = ligadas.filter(u => situacao(u).grupo === 'velha').length;
+    if (!ligadas.length) return `<div class="card nc-faixa"><span class="nc-bola off"></span><div style="flex:1;min-width:0"><b>Nenhuma pasta de unidade ligada</b><div class="muted small">Clique em «Indicar pasta» em cada unidade, uma vez. Depois, «Sincronizar todas» acha as planilhas sozinha. As planilhas dos faturistas nunca são alteradas, movidas ou apagadas.</div></div></div>`;
+    return `<div class="card nc-faixa"><span class="nc-bola ${aten || velhas ? 'warn' : ''}"></span><div style="flex:1;min-width:0"><b>Pastas das unidades</b> · ${sinc?.ts ? 'última sincronização ' + U.fmtDateTime(sinc.ts) : 'ainda não sincronizadas'} · ${ligadas.length} de ${U.plural(us.length, 'unidade ligada', 'unidades ligadas')}${aten ? ` · <b>${aten} ${aten === 1 ? 'precisa' : 'precisam'} de atenção</b>` : ''}${velhas ? ` · ${velhas} sem atualização` : ''}
+      <div class="muted small">Só sincroniza com a Central aberta e ao clicar. As planilhas dos faturistas nunca são alteradas, movidas ou apagadas.</div></div><button class="btn btn-primary btn-sm" data-pu="todas" ${pode() ? '' : 'disabled'}>${icon('sync')} Sincronizar todas</button></div>`;
+  }
+  function tela(el) {
+    const es = U.esc, us = L.ativos('unidades').sort((a, b) => (+a.codigo || 1e9) - (+b.codigo || 1e9) || U.byNome(a, b)), c = cfg();
+    const linhas = us.map(u => ({ u, c: c[u.id] || {}, s: situacao(u) }));
+    const n = g => linhas.filter(l => l.s.grupo === g).length;
+    const cards = [['Atualizadas', n('atualizada'), 'gravadas direto, sem dúvida', 'var(--ok)'], ['Sem mudança', n('sem-mudanca'), 'planilha igual à anterior', ''], ['Precisam de atenção', n('atencao'), 'dúvida, arquivo ou acesso', 'var(--warn)'],
+      ['Sem atualização', n('velha'), `há mais de ${DIAS_SEM_ATUALIZACAO} dias`, 'var(--crit)'], ['Falta ligar', n('ligar'), 'indicar a pasta uma vez', 'var(--mut)']];
+    const acao = l => { const k = l.s.k, b = (a, t, cls = '') => `<button class="btn btn-sm ${cls}" data-pu="${a}" data-un="${l.u.id}" ${pode() ? '' : 'disabled'}>${t}</button>`;
+      return k === 'falta-ligar' ? b('ligar', 'Indicar pasta', 'btn-primary') : k === 'atencao' ? b('sinc', `Ver dúvidas (${(l.c.sinc?.motivos || []).length})`) : k === 'nao-encontrada' || k === 'escolher' ? b('arquivo', 'Indicar arquivo') : k === 'permissao' ? b('sinc', 'Liberar acesso') : ''; };
+    const det = l => { const s = l.c.sinc || {}; return l.s.k === 'atualizada' ? [s.novos ? U.plural(s.novos, 'remessa nova', 'remessas novas') : '', s.alterados ? U.plural(s.alterados, 'alterada', 'alteradas') : ''].filter(Boolean).join(', ') || 'gravada' : ['nao-encontrada', 'escolher', 'permissao', 'erro'].includes(l.s.k) ? es(s.detalhe || '') : ''; };
+    const duv = linhas.filter(l => l.s.k === 'atencao' && l.c.sinc?.motivos?.length);
+    el.innerHTML = `${pode() ? '' : UI.banner('warn', 'info', 'Este navegador não deixa ligar pastas.', ' Use o Edge ou o Chrome. Enquanto isso, importe pela aba <a href="#/sincronizacao/arquivos">Importar arquivos</a>.')}
+      <div class="card"><div class="card-h"><h3>Resultado da última sincronização</h3><div class="right"><span class="muted small">${Config.get().pastasUnSinc?.ts ? U.fmtDateTime(Config.get().pastasUnSinc.ts) : 'ainda não sincronizadas'}</span></div></div><div class="card-b">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">${cards.map(([t, v, d, cor]) => `<div class="card pu-card" style="padding:12px 16px;min-width:180px"><div class="muted small">${t}</div><div style="font-size:26px;font-weight:700${cor ? ';color:' + cor : ''}">${v}</div><div class="small muted">${d}</div></div>`).join('')}</div></div></div>
+      <div class="card"><div class="card-h"><h3>Unidades e suas pastas</h3></div><div class="card-b">
+        ${us.length ? `<div class="table-wrap"><table class="tbl" id="pu-tbl"><thead><tr><th>Unidade</th><th>Pasta</th><th>Arquivo que a Central procura</th><th>Última planilha</th><th>Situação</th><th>O que fazer</th><th></th></tr></thead><tbody>
+        ${linhas.map(l => `<tr data-un="${l.u.id}"><td style="white-space:nowrap"><b>${es(nomeUn(l.u))}</b></td><td class="small">${l.c.pasta ? es(l.c.pasta) : '<span class="muted">Falta ligar</span>'}</td>
+          <td class="small">${l.c.arquivo ? `${es(l.c.arquivo)} <span class="muted">(indicado)</span>` : l.c.sinc?.arquivos?.length ? l.c.sinc.arquivos.map(es).join('<br>') : l.c.pasta ? `<span class="muted">nome padrão (Controle Faturamento - ${es(l.u.codigo || '?')} - …)</span>` : '—'}</td>
+          <td>${l.c.sinc?.ultimaMod > 864e5 ? U.fmtDateTime(l.c.sinc.ultimaMod) : '—'}</td><td>${l.s.chip}</td><td class="small">${acao(l) || det(l)}</td>
+          <td class="actions" style="white-space:nowrap">${l.c.pasta ? `<button class="btn btn-sm" data-pu="sinc" data-un="${l.u.id}" ${pode() ? '' : 'disabled'}>Sincronizar</button> <button class="btn btn-sm btn-ghost" data-pu="ligar" data-un="${l.u.id}" ${pode() ? '' : 'disabled'}>Trocar pasta</button>` : ''}</td></tr>`).join('')}
+        </tbody></table></div>` : UI.empty('building', 'Nenhuma unidade cadastrada', 'As unidades são cadastradas pela exportação do Power BI ou em Configurações › Unidades.', '<a class="btn btn-primary" href="#/sincronizacao/arquivos">Ir para Importar arquivos</a>')}
+        <p class="muted small" style="margin:10px 0 0">A pasta já diz a unidade: se o código dentro da planilha for de outra, a Central avisa antes de gravar. Nome de arquivo diferente do padrão? Clique em «Indicar arquivo» e a Central passa a procurar aquele. Se ele sumir ou mudar de nome, ela avisa e pede de novo; nunca escolhe no palpite. ${linhas.some(l => l.c.pasta) ? '<a href="#" data-pu="arquivo-qualquer">Indicar o arquivo de outra unidade</a>' : ''}</p>
+      </div></div>
+      ${duv.map(l => `<div class="card"><div class="card-h"><h3>Dúvidas da ${es(nomeUn(l.u))}</h3><div class="right"><button class="btn btn-sm btn-primary" data-pu="sinc" data-un="${l.u.id}">Abrir prévia de importação</button></div></div><div class="card-b">
+        <ul style="margin:0;padding-left:18px;line-height:1.8">${l.c.sinc.motivos.map(m => `<li>${es(m)}</li>`).join('')}</ul></div></div>`).join('')}`;
+  }
+  /** Cliques da aba (a faixa fica fora do el da aba, por isso o ouvinte é na tela). */
+  function ligarCliques(raiz) {
+    raiz.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-pu]'); if (!b) return; ev.preventDefault();
+      const a = b.dataset.pu, un = b.dataset.un;
+      if (a === 'todas') sincronizar(); else if (a === 'sinc') sincronizar([un]); else if (a === 'ligar') ligar(un); else if (a === 'arquivo') indicarArquivo(un);
+      else if (a === 'arquivo-qualquer') { const us = L.ativos('unidades').filter(u => cfg()[u.id]?.pasta);
+        const m = UI.modal({ title: 'Indicar arquivo', size: 'md', body: `<label class="fld"><span>Unidade</span><select id="pu-un">${us.map(u => UI.opt(u.id, nomeUn(u), '')).join('')}</select></label>`, actions: [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Continuar', cls: 'btn-primary', onClick: api => { const id = api.el.querySelector('#pu-un').value; setTimeout(() => indicarArquivo(id), 0); } }] }); }
+    });
+  }
+  return { tela, faixa, ligarCliques, sincronizar, ligar, indicarArquivo, escolherArquivos, situacao, io, DIAS_SEM_ATUALIZACAO };
+})();
+
 /* ============================== NC: NÃO CONFORMIDADES (lidas do Repasse Médico) ==============================
    Item 10 de docs/PENDENCIAS.md (prévia aprovada em 30/12/2026). Só leitura: a Central nunca grava na pasta do Repasse.
    Arquivo de cada competência: «AAAA-MM - Mês › 02 - Não conformidades › nao_conformidades.json»
@@ -3541,14 +3742,14 @@ const NC = (() => {
      perguntas  [[pergunta, resposta]]                   cuidados   [texto]
    No texto: **negrito** e [nome](#/tela/aba) para link. */
 const Guia = (() => {
-  const ATUALIZADO = '0.9.1';
+  const ATUALIZADO = '0.10.0';
   const GRUPOS = [['comece', 'Comece aqui'], ['mes', 'Trabalho do mês'], ['config', 'Configurações'], ['consulta', 'Consulta']];
   const SECOES = [
     /* ---------- Comece aqui ---------- */
     { id: 'mes', grupo: 'comece', titulo: 'O mês em 6 passos', rota: 'inicio',
       resumo: 'A Central junta num lugar só as **planilhas das unidades** e os dados do **MV** (exportação do Power BI), mostra o que está pendente e guarda o que você confirma.',
       passos: [
-        ['Traga os dados do MV', 'Em [Sincronização de dados](#/sincronizacao), clique em «Selecionar exportação» e escolha o arquivo do Power BI. Confira a prévia e confirme.'],
+        ['Traga os dados do MV', 'Em [Importar arquivos](#/sincronizacao/arquivos), clique em «Selecionar exportação» e escolha o arquivo do Power BI. Confira a prévia e confirme.'],
         ['Traga as planilhas das unidades', 'Na mesma tela, use «Selecionar planilhas» ou «Selecionar pasta». A prévia mostra o que é novo, o que mudou e o que está fora do padrão, antes de gravar.'],
         ['Veja o que pede atenção', 'No [Início](#/inicio), comece pelos alertas **críticos**. Clicar num alerta abre a remessa ou a entrega.'],
         ['Registre as entregas aos convênios', 'Em [Lista de entregas](#/cronogramas/lista), marque o que já foi entregue e informe a data.'],
@@ -3565,7 +3766,7 @@ const Guia = (() => {
       resumo: 'O que deixar pronto uma vez só. Depois disso, são apenas ajustes.',
       passos: [
         ['Informe o seu nome', 'Em [Configurações › Geral](#/configuracoes/geral), preencha «Operador». O nome fica registrado em cada confirmação e alteração.'],
-        ['Importe a exportação do Power BI', 'Em [Sincronização de dados](#/sincronizacao). Ela cadastra sozinha as unidades, os convênios e os faturistas.'],
+        ['Importe a exportação do Power BI', 'Em [Importar arquivos](#/sincronizacao/arquivos). Ela cadastra sozinha as unidades, os convênios e os faturistas.'],
         ['Confira o código das unidades', 'Em [Configurações › Unidades](#/configuracoes/unidades). É pelo código que a Central reconhece de quem é cada planilha.'],
         ['Complete os feriados', 'Os nacionais deste ano e do próximo já vêm prontos. Inclua os estaduais e municipais em [Feriados e dias não úteis](#/configuracoes/feriados).'],
         ['Importe as planilhas das unidades', 'Na prévia, ligue os nomes de convênio que a Central não reconheceu. Ela aprende e não pergunta de novo.'],
@@ -3720,15 +3921,22 @@ const Guia = (() => {
       cuidados: ['O que você confirma aqui fica só na Central: a planilha do faturista e o MV **não mudam**.', 'NF errada ou fora do padrão se corrige na planilha da unidade; depois, importe de novo em [Sincronização de dados](#/sincronizacao).'] },
 
     { id: 'sincronizacao', grupo: 'mes', titulo: 'Sincronização de dados', rota: 'sincronizacao',
-      resumo: 'A porta de entrada: as **planilhas das unidades** e a **exportação do Power BI**. Tudo é lido no seu navegador; nada vai para a internet.',
+      resumo: 'A porta de entrada: as **pastas das unidades**, as **planilhas** e a **exportação do Power BI**. Tudo é lido no seu navegador; nada vai para a internet.',
       roteiros: [
+        ['Ligar e sincronizar as pastas das unidades', [
+          ['Ligue a pasta de cada unidade, uma vez', 'Na aba [Pastas das unidades](#/sincronizacao/pastas), clique em «Indicar pasta» e escolha a pasta da unidade. O navegador lembra dela; ao reabrir, pode pedir para «Permitir» de novo.'],
+          ['Clique em «Sincronizar todas»', 'A Central acha sozinha a planilha de cada pasta (o nome padrão, Controle Faturamento - código - unidade - ano) e lê só as que mudaram.'],
+          ['Sem dúvida, grava direto', 'O quadro «Resultado da última sincronização» mostra as atualizadas, as sem mudança e as que precisam de atenção.'],
+          ['Com dúvida, abre a prévia de sempre', 'Convênio não reconhecido, coluna faltando, remessa que sumiu ou código de outra unidade. Clique em «Ver dúvidas» ou «Abrir prévia de importação», resolva e confirme.'],
+          ['Nome de arquivo fora do padrão?', 'Clique em «Indicar arquivo» e escolha a planilha da unidade. A Central passa a procurar aquele nome; se ele sumir, avisa e pede de novo.'],
+        ]],
         ['Importar a exportação do Power BI', [
           ['Clique em «Selecionar exportação»', 'Escolha o arquivo .xlsx baixado do Power BI.'],
           ['Confira a prévia', 'Ela mostra os meses, o valor total e as unidades, convênios e faturistas novos.'],
           ['Clique em «Confirmar importação»', 'Os cadastros novos entram e as remessas das planilhas são ligadas ao convênio certo pelo número.'],
         ]],
         ['Importar as planilhas das unidades', [
-          ['Escolha os arquivos', '«Selecionar planilhas» aceita um ou vários arquivos .xlsx. «Selecionar pasta» lê todos os da pasta e das subpastas.'],
+          ['Escolha os arquivos', 'Na aba [Importar arquivos](#/sincronizacao/arquivos), «Selecionar planilhas» aceita um ou vários arquivos .xlsx. «Selecionar pasta» lê todos os da pasta e das subpastas.'],
           ['Confira a unidade de cada arquivo', 'Ela é reconhecida pelo código dentro da planilha ou no nome do arquivo. Se aparecer «Unidade não definida», escolha na lista.'],
           ['Ligue os convênios sem vínculo', 'Escolha o convênio do cadastro, ou «+ Criar convênio com este nome». A escolha vale para as próximas importações.'],
           ['Veja os pontos fora do padrão', 'A lista traz a aba, a linha e o problema. É o que o faturista precisa corrigir na planilha.'],
@@ -3741,11 +3949,20 @@ const Guia = (() => {
         ['nome', 'o nome é igual ou parecido com o do cadastro. Vale conferir.'],
         ['', 'não achou, ou achou mais de um. Escolha na prévia.'],
       ]]],
+      abas: [
+        ['pastas', 'Pastas das unidades', 'a pasta de cada unidade, a planilha que a Central procura, a última leitura e o que fazer. «Sincronizar todas» lê todas de uma vez.'],
+        ['arquivos', 'Importar arquivos', 'importação escolhendo os arquivos: planilhas das unidades e exportação do Power BI. Traz também a Situação por unidade.'],
+        ['planilha', 'Planilha padrão', 'gera o modelo de cada unidade. Veja [Planilha padrão dos faturistas](#/guia/planilha).'],
+        ['importacoes', 'Importações realizadas', 'tudo o que já foi importado, por quem e quando. «Detalhes» mostra os avisos de novo.'],
+      ],
       blocos: [
-        ['O resto da tela', [
-          ['Planilha padrão', 'gera o modelo de cada unidade. Veja [Planilha padrão dos faturistas](#/guia/planilha).'],
-          ['Situação por unidade', 'a data da última planilha, se está no modelo padrão, quantas remessas estão fora do padrão e quantas do MV faltam na planilha.'],
-          ['Importações realizadas', 'tudo o que já foi importado, por quem e quando. «Detalhes» mostra os avisos de novo.'],
+        ['Situação de cada pasta', [
+          ['Atualizada', 'a planilha mudou e foi gravada, sem dúvida.'],
+          ['Sem mudança', 'a planilha é a mesma da última leitura.'],
+          ['Precisa de atenção', 'há dúvida; nada foi gravado até você confirmar na prévia.'],
+          ['Planilha não encontrada', 'não há planilha na pasta, ou o arquivo indicado sumiu. Use «Indicar arquivo».'],
+          ['Sem atualização há X dias', `a planilha não muda há mais de ${Pastas.DIAS_SEM_ATUALIZACAO} dias. Fale com o faturista da unidade.`],
+          ['Situação por unidade', 'na aba Importar arquivos: a data da última planilha, se está no modelo padrão, quantas remessas estão fora do padrão e quantas do MV faltam na planilha.'],
         ]],
         ['Colunas que a exportação do Power BI precisa ter', [
           ['Obrigatórias', 'Nome Empresa, Cod Convenio, Nome Convenio, Cod Remessa, Nr Id Nota Fiscal, Valor Total Conta, Conta Fechada e Data Atendimento.'],
@@ -3759,7 +3976,7 @@ const Guia = (() => {
         ['O arquivo é .xls antigo.', 'Abra no Excel e salve como .xlsx.'],
         ['Os dados dos pacientes ficam guardados?', 'Não. Da exportação ficam só totais por remessa, unidade e convênio, e o login de quem fechou as contas. Nome, CPF e procedimento são descartados depois da leitura.'],
       ],
-      cuidados: ['A Central não busca os arquivos sozinha: se a planilha mudou na rede, importe de novo.', 'Se a unidade de um arquivo estiver errada na prévia, corrija **antes** de confirmar. As remessas entram na unidade escolhida.'] },
+      cuidados: ['A Central só lê as pastas com ela aberta e quando você clica em «Sincronizar todas» ou «Sincronizar». Nunca altera, move ou apaga as planilhas dos faturistas.', 'Ligar pastas funciona no Edge e no Chrome. Em outro navegador, use a aba Importar arquivos.', 'Se a unidade de um arquivo estiver errada na prévia, corrija **antes** de confirmar. As remessas entram na unidade escolhida.'] },
 
     { id: 'nao-conformidades', grupo: 'mes', titulo: 'Não conformidades', rota: 'nao-conformidades',
       resumo: 'Mostra as **não conformidades (NCs) do Repasse Médico**, lidas da pasta do Repasse. Aqui é **só leitura**: para mudar uma NC, use o Repasse Médico.',
@@ -3863,7 +4080,7 @@ const Guia = (() => {
     { id: 'planilha', grupo: 'consulta', titulo: 'Planilha padrão dos faturistas', rota: 'sincronizacao',
       resumo: 'Um modelo só para todas as unidades, com **uma linha por remessa**. Obrigatório a partir de 2027; até lá, as planilhas atuais continuam sendo lidas.',
       passos: [
-        ['Baixe o modelo da unidade', 'Em [Sincronização de dados](#/sincronizacao), clique em «Baixar planilha padrão (.xlsx)» e escolha a unidade e o ano.'],
+        ['Baixe o modelo da unidade', 'Em [Planilha padrão](#/sincronizacao/planilha), clique em «Baixar planilha padrão (.xlsx)» e escolha a unidade e o ano.'],
         ['Marque os convênios e os responsáveis', 'Só os convênios que têm este controle. Eles viram as listas de escolha da planilha, e a seleção fica guardada para a próxima vez.'],
         ['Entregue ao faturista', 'O nome do arquivo e os títulos das colunas devem ficar como estão, para a Central reconhecer a planilha.'],
         ['O faturista preenche a aba Remessas', 'Uma linha por remessa, seguindo as colunas abaixo.'],
@@ -3996,7 +4213,7 @@ const ROUTES = [ // «grupo» abre um título no menu
   { id: 'inicio', title: 'Início', sub: 'Painel gerencial do faturamento', icon: 'home', view: 'inicio', filters: true, grupo: 'Trabalho do mês' },
   { id: 'cronogramas', title: 'Cronogramas de entrega', sub: 'Prazos de encaminhamento das remessas aos convênios', icon: 'calendar', view: 'cronogramas', filters: true },
   { id: 'previsoes', title: 'Previsões de pagamento', sub: 'Fechamentos, notas fiscais e recebimentos por remessa', icon: 'money', view: 'previsoes', filters: true },
-  { id: 'sincronizacao', title: 'Sincronização de dados', sub: 'Importação manual das planilhas e do Power BI', icon: 'sync', view: 'sincronizacao' },
+  { id: 'sincronizacao', title: 'Sincronização de dados', sub: 'Pastas das unidades, planilhas e exportação do Power BI', icon: 'sync', view: 'sincronizacao' },
   { id: 'nao-conformidades', title: 'Não conformidades', sub: 'Não conformidades lidas do Repasse Médico (só leitura)', icon: 'alert', view: 'naoConformidades' },
   { id: 'convenios', title: 'Convênios', sub: 'Cadastro e regras operacionais', icon: 'building', view: 'convenios', grupo: 'Configurações' },
   { id: 'configuracoes', title: 'Configurações', sub: 'Cadastros básicos, feriados, alertas, backup e histórico', icon: 'gear', view: 'configuracoes' },

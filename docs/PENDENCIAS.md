@@ -7,7 +7,7 @@
 | 2 | Tela de vínculos de convênio | M | pronto para começar |
 | 3 | Relatório de pendências por unidade, para o gestor (Excel) | M | pronto para começar |
 | 4 | Publicar a ferramenta no GitHub Pages (repositório público) | M | v0.4.0 guardada em `index.html`; site: https://leoemfs.github.io/central-faturamento/ |
-| 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | sessão própria, prévia antes |
+| 5 | Conectar pastas do computador ou da rede pelo navegador (Edge/Chrome) | G | uma pasta por unidade feita na v0.10.0 (30/12/2026); falta conferir com as pastas reais; backup na pasta e parte 2 a fazer |
 | 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 3 (Guia de uso) feita na v0.8.0; parte 2 a aprovar |
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
@@ -21,6 +21,12 @@ Uma sessão por etapa, cada uma com prévia antes:
 3. Item 9, partes 1 a 4, uma por sessão.
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
+- **Feito na v0.10.0 (30/12/2026)**: aba «Pastas das unidades» em Sincronização de dados (a tela ganhou as abas Pastas das unidades, Importar arquivos, Planilha padrão e Importações realizadas). Prévia simples aprovada pelo Leonardo: `previas/pastas-unidades/1-pastas-v1.png` nos arquivos do projeto. Teste: `node test/pastas.js`.
+  - Como ficou: «Indicar pasta» uma vez por unidade; «Sincronizar todas» ou «Sincronizar» na linha. Acha os arquivos com o nome padrão e o código da unidade (todos os anos); sem nome padrão, lê só se houver uma única planilha na pasta; com mais de uma, pede «Indicar arquivo». Só lê as planilhas que mudaram (data de alteração diferente da última importação).
+  - Grava direto quando não há dúvida. Dúvida (erro de leitura, código de outra unidade, coluna obrigatória faltando, convênio sem vínculo, remessa que sumiu) não grava: abre a prévia de sempre só com essas planilhas e deixa a lista em «Dúvidas da unidade».
+  - Ficou para depois: backup do dia gravado na pasta (precisa de permissão de gravação) e o aviso no topo (item 8).
+  - Convênio deixado «sem vínculo» de propósito volta como dúvida a cada sincronização. Se incomodar, criar uma opção «manter sem vínculo».
+  - **A confirmar:** «sem atualização» depois de **15 dias** sem mudança na planilha (valor provisório, em `Pastas.DIAS_SEM_ATUALIZACAO`).
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
 - Parte 2: base compartilhada entre duas pessoas, com escolha nos conflitos.
 - **Uma pasta por unidade** (pedido em 30/12/2026; amplia a parte 1): não existe pasta central, cada unidade tem a sua.
@@ -176,7 +182,7 @@ Anteriores:
 ## Decidido
 - Baixa em lote: o valor recebido fica **vazio**; remessa já paga não pode ser marcada; data no futuro não é aceita; observações antigas são mantidas; uma linha de histórico por registro; «Desfazer» por 12 segundos, sem mexer no que foi mudado depois.
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js`, `node test/guia.js`, `node test/vinculo.js` e `node test/nc.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js`, `node test/guia.js`, `node test/vinculo.js`, `node test/nc.js` e `node test/pastas.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.
