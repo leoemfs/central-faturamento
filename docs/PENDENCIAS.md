@@ -16,6 +16,8 @@
 - Parte 2: base compartilhada entre duas pessoas, com escolha nos conflitos.
 - **Uma pasta por unidade** (pedido em 30/12/2026; amplia a parte 1): não existe pasta central, cada unidade tem a sua.
   - Ligar a pasta de cada unidade uma vez; «Atualizar das pastas» procura planilhas novas ou alteradas em todas e abre a prévia de sempre.
+  - Objetivo (Leonardo, 30/12/2026): apertar «Sincronizar» e a ferramenta achar sozinha o .xlsx na pasta indicada e trazer os dados mais recentes, com menos trabalho manual.
+  - Proposta, a aprovar: planilha sem dúvida grava direto e mostra um resumo; a prévia abre só quando houver dúvida (unidade ou convênio não reconhecido, coluna faltando, remessa que sumiu, dois arquivos possíveis).
   - Quadro por unidade: pasta ligada ou não, data da última planilha e situação (em dia, sem atualização há X dias, falta ligar). Fazer depois das pastas; juntar com o «Quadro por unidade» das Sugestões.
   - A confirmar com o Leonardo: ele acessa as pastas de todas as unidades pelo computador dele, ou alguma planilha chega por e-mail ou Teams? De quanto em quanto tempo cada unidade deve atualizar (define o atraso)?
 - Nunca apagar, mover ou alterar as planilhas dos faturistas. Continua possível importar escolhendo arquivos.
