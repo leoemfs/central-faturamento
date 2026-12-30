@@ -75,7 +75,8 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Esperar a tela de NCs do Repasse ficar pronta: os campos ainda estão mudando.
 - Como é hoje no Repasse: um arquivo por competência, `02 - Não conformidades/nao_conformidades.json` na pasta do mês, com unidade, convênio, natureza e situação de cada NC. A Central só leria esse arquivo, nunca gravaria nele.
 - Depende do item 5 (ler pastas).
-- A confirmar: abrir exceção na regra de independência só para essa leitura (código continua separado); nome do paciente, que existe no arquivo (proposta: não importar, mostrar só o ID do atendimento); quais NCs vão para o faturista (convênio, particular, correção de prestador) e se ele responde ou só consulta.
+- Decidido em 30/12/2026: o nome do paciente, que existe no arquivo, **fica de fora** da Central e do painel do faturista; mostrar só o ID do atendimento. Cuidar também dos textos livres (detalhe e observações), que podem trazer o nome.
+- A confirmar: abrir exceção na regra de independência só para essa leitura (código continua separado); quais NCs vão para o faturista (convênio, particular, correção de prestador) e se ele responde ou só consulta.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
