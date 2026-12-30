@@ -19,7 +19,8 @@ const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-m
 
     // Arquivos: dez/2026 com três NCs (uma em situação nova, com nome vindo do arquivo), nov/2026 com uma, e dois com problema
     const dez = arquivo('2026-12', [nc('nc1'), nc('nc2', { situacao: 'encaminhada', unidade: 'NORTE', unidadeCod: '2', responsavel: 'Faturista B', valor: 50.5 }), nc('nc3', { situacao: 'regularizada', natureza: 'nova-natureza', valor: 30 }),
-      nc('nc4', { situacao: 'ressalva', natureza: 'duplicidade', valor: 70 })], { situacoes: [{ id: 'encaminhada', nome: 'Encaminhada para tratativa' }], naturezas: { 'nova-natureza': 'Natureza cadastrada' } });
+      nc('nc4', { situacao: 'ressalva', natureza: 'duplicidade', valor: 70 }), nc('nc5', { situacao: 'sit-ressalva', valor: 20 })],
+      { situacoes: [{ id: 'encaminhada', nome: 'Encaminhada para tratativa' }, { id: 'sit-ressalva', nome: 'Ressalva cadastrada', base: 'ressalva' }], naturezas: [{ id: 'nova-natureza', nome: 'Natureza cadastrada' }] });
     const nov = arquivo('2026-11', [nc('nc9', { competencia: '2026-11', situacao: 'nao-procede' })]);
     const r = await p.evaluate(async ([dez, nov]) => {
       const lidos = [NC.lerArquivo(dez, 'R\\02 - Repasse 2026\\2026-12 - Dezembro\\02 - Não conformidades\\nao_conformidades.json'), NC.lerArquivo(nov, 'R\\2026-11\\nao_conformidades.json'),
@@ -27,7 +28,7 @@ const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-m
       await NC.aplicar(lidos, 'R');
       return { n: Data.count('ncs'), txt: JSON.stringify(Data.all('ncs')), avisos: Config.get().ncSync.avisos, erros: lidos.filter(l => !l.ok).map(l => l.erro) };
     }, [dez, nov]);
-    ok(r.n === 5, 'cinco NCs lidas de duas competências');
+    ok(r.n === 6, 'seis NCs lidas de duas competências');
     ok(!/PACIENTE FICTICIO|OBSERVACAO LIVRE|DETALHE|SEGREDO|"paciente"|"obs"/.test(r.txt), 'nome do paciente, observação e detalhe das alterações não são guardados');
     ok(r.txt.includes('"idAtendimento":"1001"'), 'número do atendimento é guardado');
     ok(r.avisos.length === 2 && /JSON/.test(r.erros[0]) && /formato novo/.test(r.erros[1]), 'arquivo inválido e formato novo viram aviso, sem ler errado');
@@ -35,9 +36,10 @@ const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-m
 
     // Resumo
     await ir('nao-conformidades/resumo'); const cards = await p.locator('.nc-card b').allTextContents();
-    ok(JSON.stringify(cards.slice(0, 5)) === JSON.stringify(['1', '1', '1', '1', '0']), 'totais da competência mais recente: aberta, ressalva, tratativa, regularizada, não procede ' + cards);
+    ok(JSON.stringify(cards.slice(0, 5)) === JSON.stringify(['1', '2', '1', '1', '0']), 'totais da competência mais recente, situação cadastrada pela base (ressalva) ' + cards);
     ok(cards[5].replace(/\s/g, ' ') === 'R$ 150,50', 'valor retido só das abertas e em tratativa que impactam o pagamento ' + cards[5]);
     ok((await p.textContent('#view')).includes('Natureza cadastrada'), 'nome de natureza nova vem do arquivo');
+    ok(await p.evaluate(() => NC.nomeSit('sit-ressalva') === 'Ressalva cadastrada' && NC.grupo('sit-ressalva') === 'ressalva' && NC.nomeSit('enviada') === 'Encaminhada para tratativa'), 'situação cadastrada: nome do arquivo e totais pela base');
     ok((await p.locator('[data-t="unid"] tbody tr').count()) === 2 && (await p.locator('[data-t="resp"] tbody tr').count()) === 2, 'quadros por unidade e por responsável');
     ok((await p.textContent('.nc-faixa')).includes('só leitura'), 'faixa avisa que é só leitura');
 
@@ -46,7 +48,7 @@ const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-m
     ok(await p.evaluate(() => location.hash) === '#/nao-conformidades/lista' && (await p.locator('[data-t="lista"] tbody tr').count()) === 1, 'clicar na unidade abre a lista filtrada');
     ok((await p.textContent('[data-t="lista"]')).includes('Encaminhada para tratativa'), 'situação nova com o nome do arquivo');
     await p.selectOption('[data-f="unid"]', ''); await p.waitForTimeout(80); await p.selectOption('[data-f="comp"]', '*'); await p.waitForTimeout(80);
-    ok((await p.locator('[data-t="lista"] tbody tr').count()) === 5, 'todas as competências');
+    ok((await p.locator('[data-t="lista"] tbody tr').count()) === 6, 'todas as competências');
     await p.fill('[data-f="q"]', '1009'); await p.waitForTimeout(400); ok((await p.locator('[data-t="lista"] tbody tr').count()) === 1, 'busca pelo atendimento');
     await p.fill('[data-f="q"]', ''); await p.waitForTimeout(400);
     await p.locator('[data-t="lista"] tbody tr', { hasText: '1001' }).click(); await p.waitForTimeout(80);

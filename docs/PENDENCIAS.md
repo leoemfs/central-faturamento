@@ -47,7 +47,7 @@ Uma sessão por etapa, cada uma com prévia antes:
 - **Feito na v0.9.0**: tela com Resumo, Lista de NCs e Pasta do Repasse; «Ligar pasta do Repasse» (o navegador lembra) e «Selecionar pasta» (lê uma vez). Teste: `node test/nc.js`.
 - Valor retido = NCs abertas ou em tratativa que impactam o pagamento (regularizadas, em ressalva e não procede ficam fora).
 - Situação nova cadastrada no Repasse que não seja aberta, ressalva, regularizada ou não procede conta como «em tratativa».
-- Pedido ao Repasse: gravar no arquivo os nomes das situações e naturezas (`situacoes` e `naturezas`, lista de `{id, nome}`). Sem eles, a Central usa os nomes de hoje ou o código.
+- **v0.9.1**: lê `situacoes` [{id, nome, base}] e `naturezas` [{id, nome}] do arquivo; os totais seguem a `base`. Sem esses campos, nomes padrão.
 - Pedido (Leonardo, 30/12/2026): criar a tela de Não conformidades (hoje «futuro» no menu) para receber as NCs do Repasse Médico. A pasta de NCs do Repasse é mais estável que as pastas das unidades.
 - Prévia simples aprovada («ficou bom»): `previas/nc-central/1-resumo-v1.png` e `2-lista-v1.png` nos arquivos do projeto. Abas **Resumo** (totais por situação, valor retido, quadros por unidade, natureza e faturista), **Lista de NCs** e **Pasta do Repasse**. Faixa no topo com a origem, a data da leitura e «Sincronizar agora».
 - Como funciona: a pessoa indica uma vez a pasta raiz do Repasse; no «Sincronizar», a Central acha «AAAA-MM - Mês › 02 - Não conformidades › nao_conformidades.json» de cada competência e **só lê** (nunca grava nessa pasta). Conferir o `schema` do arquivo (`repasse-medico/nao-conformidades-sync`) e avisar se o formato mudar, em vez de ler errado.
