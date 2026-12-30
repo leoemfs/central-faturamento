@@ -132,6 +132,10 @@ Levantadas em 24/12/2026, na ordem recomendada:
 - **Busca Ctrl+K** (M): já prevista no item 6, parte 2; achar também remessa, NF e convênio.
 - **Indicadores, parte 1** (G): onde as remessas param (fechamento → NF → pagamento, em dias e R$), pagas até a previsão, glosa e faturado × recebido por competência. As datas já vêm das planilhas; regras de cada conta a confirmar.
 
+Futuro (pergunta do Leonardo em 30/12/2026):
+- **Hospedar no servidor da empresa**, sem depender do GitHub. Etapa A (P/M, com a TI): publicar os mesmos arquivos em um endereço interno **com https** (sem ele o navegador não libera pastas, instalação nem os links cifrados). Migrar com backup e restauração; indicar as pastas de novo e refazer os links dos faturistas. Etapa B (G, projeto à parte): servidor com login e banco de dados, para sincronizar na hora; muda a regra «sem servidor».
+- Cuidado desde já: não escrever o endereço do site fixo no código; o link do faturista deve usar o endereço em que a Central está aberta.
+
 Anteriores:
 - Não conformidades (G): item «futuro» do menu
 - Convênio agrupador (UNIMED de todas as unidades) (M)
