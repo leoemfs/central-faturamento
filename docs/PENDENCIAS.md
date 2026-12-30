@@ -12,6 +12,7 @@
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
 | 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; prévia aprovada em 30/12/2026; depende do item 5; construir em sessão própria |
+| 10 | Tela de Não conformidades, lendo as NCs do Repasse Médico | G | pedido em 30/12/2026; prévia simples aprovada em 30/12/2026; construir em sessão própria |
 
 ### Ordem recomendada dos pedidos de 30/12/2026 (a aprovar)
 Uma sessão por etapa, cada uma com prévia antes:
@@ -41,6 +42,17 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Proposta de conteúdo, a aprovar: alertas críticos, planilha não encontrada na pasta da unidade, unidade sem atualização e backup atrasado. Clicar leva à tela certa.
 - Exemplos: verde «Planilhas sincronizadas» (Sincronizar agora); amarelo «planilha não encontrada» (Indicar arquivo); vermelho «3 alertas críticos» (Ver).
 - Os avisos de planilha e pasta dependem do item 5.
+
+### Item 10 — Não conformidades vindas do Repasse Médico (prévia aprovada em 30/12/2026)
+- Pedido (Leonardo, 30/12/2026): criar a tela de Não conformidades (hoje «futuro» no menu) para receber as NCs do Repasse Médico. A pasta de NCs do Repasse é mais estável que as pastas das unidades.
+- Prévia simples aprovada («ficou bom»): `previas/nc-central/1-resumo-v1.png` e `2-lista-v1.png` nos arquivos do projeto. Abas **Resumo** (totais por situação, valor retido, quadros por unidade, natureza e faturista), **Lista de NCs** e **Pasta do Repasse**. Faixa no topo com a origem, a data da leitura e «Sincronizar agora».
+- Como funciona: a pessoa indica uma vez a pasta raiz do Repasse; no «Sincronizar», a Central acha «AAAA-MM - Mês › 02 - Não conformidades › nao_conformidades.json» de cada competência e **só lê** (nunca grava nessa pasta). Conferir o `schema` do arquivo (`repasse-medico/nao-conformidades-sync`) e avisar se o formato mudar, em vez de ler errado.
+- Guardar só: competência, unidade, convênio, responsável, natureza, situação, valor, datas, histórico e **número do atendimento**. **Nunca o nome do paciente** (escolha do coordenador na prévia; o Leonardo pode mudar). Observação livre: a confirmar, porque pode ter dado de paciente.
+- Mudanças nas NCs continuam só no Repasse; aqui é leitura.
+- Situações e naturezas vêm com o nome do arquivo (o cadastro delas está mudando no Repasse); não fixar a lista no código.
+- **Futuro** (Leonardo, 30/12/2026): NCs vindas da **conciliação**. Já prever o campo «Origem» (Repasse, Conciliação) na lista e no filtro, e uma faixa por origem.
+- Depois: levar as NCs de cada unidade ao painel do faturista (item 9).
+- **Falta o Leonardo autorizar** a exceção à regra «independente» do `CLAUDE.md` (só a leitura desse arquivo).
 
 ### Item 9 — Painel do faturista (prévia aprovada em 30/12/2026)
 - Pedido: a Central continua sendo o painel do coordenador; o faturista abre um link com telas mais simples, escolhe a unidade dele (às vezes mais de uma, com vários convênios) e vê controle, indicadores, guia de uso, recomendações e orientações do coordenador.
