@@ -11,7 +11,7 @@
 | 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 3 (Guia de uso) feita na v0.8.0; parte 2 a aprovar |
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
-| 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; depende do item 5; sessão própria, prévia antes |
+| 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; prévia simples feita, a aprovar; depende do item 5; construir em sessão própria |
 
 ### Ordem recomendada dos pedidos de 30/12/2026 (a aprovar)
 Uma sessão por etapa, cada uma com prévia antes:
@@ -55,7 +55,12 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Mostra os dados da última sincronização do coordenador, com a data à vista.
 - Recomendação: ver a unidade inteira, com filtro «só as minhas», para um cobrir o outro nas férias.
 - Cuidado: quem acessa a pasta da unidade também vê os valores; conferir os acessos antes de ligar o painel.
-- A confirmar: se vê a unidade inteira ou só as remessas dele; se os faturistas usam Edge ou Chrome e acessam a pasta da unidade.
+- Decidido em 30/12/2026: todos os faturistas usam Edge ou Chrome. Mesma identidade visual da Central, com menu próprio; o faturista indica quem está usando.
+- **Prévia simples feita em 30/12/2026, a aprovar** (dados fictícios): imagens em `docs/previas/painel-faturista/`. Menu do faturista: Início, Minhas pendências, Prazos de entrega, Notas e pagamentos, Indicadores, Unidades e convênios, Orientações, Guia de uso.
+- **Acessos dos faturistas** (pedido em 30/12/2026): tela nova na Central em que o coordenador libera, remove e cria link novo para encaminhar, um link por pessoa.
+  - Proposta técnica, a testar antes: o arquivo da pasta vai cifrado e cada link traz a chave da pessoa. Remover ou criar link novo troca a chave na próxima sincronização.
+  - Limites: sem servidor, a remoção só vale depois de sincronizar; quem guardou cópia de um arquivo antigo e tem o link antigo ainda abre aquela cópia; quem recebe o link de outra pessoa e tem acesso à pasta também entra. Ao desligar alguém, tirar também o acesso à pasta. A Central não sabe quem abriu nem quando.
+- A confirmar: se vê a unidade inteira ou só as remessas dele; se todos acessam a pasta da unidade pelo computador.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
