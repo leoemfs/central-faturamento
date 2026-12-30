@@ -53,7 +53,7 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Como funciona: a pessoa indica uma vez a pasta raiz do Repasse; no «Sincronizar», a Central acha «AAAA-MM - Mês › 02 - Não conformidades › nao_conformidades.json» de cada competência e **só lê** (nunca grava nessa pasta). Conferir o `schema` do arquivo (`repasse-medico/nao-conformidades-sync`) e avisar se o formato mudar, em vez de ler errado.
 - Guardar só: competência, unidade, convênio, responsável, natureza, situação, valor, datas, histórico e **número do atendimento**. **Nunca o nome do paciente** (escolha do coordenador na prévia; o Leonardo pode mudar). Observação livre: a confirmar, porque pode ter dado de paciente.
 - Mudanças nas NCs continuam só no Repasse; aqui é leitura.
-- Situações e naturezas vêm com o nome do arquivo (o cadastro delas está mudando no Repasse); não fixar a lista no código.
+- Situações e naturezas vêm no próprio arquivo, a partir do Repasse v3.0.0-alpha.121 (PR 174 do repasse-medico): `"situacoes": [{"id","nome","base"}]` e `"naturezas": [{"id","nome"}]`. `base` é a situação de origem (aberta, enviada, tratativa, regularizada, nao-procede ou ressalva): **agrupar os totais pela base**. Ids cadastrados começam com `sit-` e `nat-`. O nome de «enviada» passou a ser «Encaminhada para tratativa». Arquivo gravado por versão anterior não traz esses campos: usar os nomes padrão. Não fixar a lista no código.
 - **Futuro** (Leonardo, 30/12/2026): NCs vindas da **conciliação**. Já prever o campo «Origem» (Repasse, Conciliação) na lista e no filtro, e uma faixa por origem.
 - Depois: levar as NCs de cada unidade ao painel do faturista (item 9).
 - Exceção à regra «independente» do `CLAUDE.md` autorizada pelo Leonardo em 30/12/2026 (só a leitura desse arquivo).
