@@ -17,8 +17,7 @@
 Uma sessão por etapa, cada uma com prévia antes:
 1. Item 5: uma pasta por unidade, «Sincronizar» e indicar o arquivo, com a faixa de avisos do item 8.
 2. Quadro por unidade (situação de cada pasta e planilha), junto com o item 3.
-3. Item 9, parte 1: painel do faturista só para consulta.
-4. Item 9, parte 2: respostas do faturista.
+3. Item 9, partes 1 a 4, uma por sessão.
 
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
@@ -47,20 +46,29 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Pedido: a Central continua sendo o painel do coordenador; o faturista abre um link com telas mais simples, escolhe a unidade dele (às vezes mais de uma, com vários convênios) e vê controle, indicadores, guia de uso, recomendações e orientações do coordenador.
 - Limite: o link sozinho abre vazio, porque os dados ficam só no navegador do coordenador.
 - Proposta: ao sincronizar, a Central grava um arquivo pequeno de dados na pasta de cada unidade (sem mexer nas planilhas); o faturista abre o link, indica a pasta de cada unidade dele uma vez e o painel junta tudo. Quem não acessa a pasta não vê os dados. Sem servidor.
-- Parte 1: só leitura (pendências, prazos de entrega, notas e pagamentos das unidades dele, orientações do coordenador e guia próprio). A planilha continua sendo o lugar de preencher.
-- Parte 2: o faturista responde («ciente», «resolvido», observação) em arquivo separado na pasta, e a Central lê ao sincronizar.
+- Parte 1: link, acessos, Início, pendências, cronograma, indicadores, orientações, planilha padrão e guia. A planilha continua sendo o lugar de preencher.
+- Parte 2: Meu fluxo do mês e Andamento na Central (o painel passa a gravar o arquivo do faturista).
+- Parte 3: Passo a passo com PDF.
+- Parte 4: respostas do faturista («ciente», «resolvido», observação).
 - Descartado, salvo decisão do Leonardo: servidor com login, que muda a regra «nada é enviado para fora do navegador».
 - Decidido em 30/12/2026: o faturista pode ver valores em R$ e glosas da unidade dele.
 - Conteúdo possível: faturado, recebido, glosado e a receber por unidade e convênio (contas a confirmar). As orientações são escritas pelo coordenador na Central.
 - Mostra os dados da última sincronização do coordenador, com a data à vista.
-- Recomendação: ver a unidade inteira, com filtro «só as minhas», para um cobrir o outro nas férias.
 - Cuidado: quem acessa a pasta da unidade também vê os valores; conferir os acessos antes de ligar o painel.
 - Decidido em 30/12/2026: todos os faturistas usam Edge ou Chrome. Mesma identidade visual da Central, com menu próprio; o faturista indica quem está usando.
-- **Prévia simples feita em 30/12/2026, a aprovar** (dados fictícios): imagens em `docs/previas/painel-faturista/`. Menu do faturista: Início, Minhas pendências, Prazos de entrega, Notas e pagamentos, Indicadores, Unidades e convênios, Orientações, Guia de uso.
+- **Prévia simples feita em 30/12/2026, a aprovar** (dados fictícios): imagens em `docs/previas/painel-faturista/`. Ampliada no mesmo dia com fluxo, planilha, passo a passo, guia e andamento. Menu do faturista: Início, Minhas pendências, Meu fluxo do mês, Cronograma, Notas e pagamentos, Indicadores, Unidades e convênios, Planilha padrão, Passo a passo, Orientações, Guia de uso.
+- **Pedidos de 30/12/2026 para o painel:**
+  - Cada faturista vê **só o seu**; o coordenador vê o de todos (aba Andamento). Proposta: opção por pessoa para ver também as remessas dos colegas, para cobrir férias.
+  - Início com indicadores, afazeres e cronograma em calendário.
+  - Meu fluxo do mês: o faturista monta as etapas uma vez (dia útil, dia fixo, dia da semana ou antes do prazo do convênio), com lembrete; repete todo mês, pulando fins de semana e feriados. Prazos dos convênios vêm do coordenador.
+  - Planilha padrão: baixar por unidade e ano, com nome, código e listas certos. Proposta: «Conferir minha planilha» aponta erros antes da sincronização.
+  - Passo a passo: páginas criadas pelo faturista (índice, títulos, passos, avisos, imagens), por exemplo para a entrega de cada convênio, com exportação em PDF pelo próprio navegador. Avisar para não colocar dado de paciente nem senha. Pode alimentar a tela futura «Procedimentos» da Central (a decidir).
+  - Guia de uso próprio, passo a passo.
+  - Tudo que o faturista cria é gravado em arquivo separado dele na pasta da unidade; a planilha nunca é alterada. A Central lê ao sincronizar, e o painel lê a Central ao «Atualizar»: não é na hora.
 - **Acessos dos faturistas** (pedido em 30/12/2026): tela nova na Central em que o coordenador libera, remove e cria link novo para encaminhar, um link por pessoa.
   - Proposta técnica, a testar antes: o arquivo da pasta vai cifrado e cada link traz a chave da pessoa. Remover ou criar link novo troca a chave na próxima sincronização.
   - Limites: sem servidor, a remoção só vale depois de sincronizar; quem guardou cópia de um arquivo antigo e tem o link antigo ainda abre aquela cópia; quem recebe o link de outra pessoa e tem acesso à pasta também entra. Ao desligar alguém, tirar também o acesso à pasta. A Central não sabe quem abriu nem quando.
-- A confirmar: se vê a unidade inteira ou só as remessas dele; se todos acessam a pasta da unidade pelo computador.
+- A confirmar: se todos acessam **e podem gravar** na pasta da unidade; se um passo a passo pode ser compartilhado com os colegas.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
 Referência: `docs/padrao-de-telas.md` e `src/styles.css` do repositório `repasse-medico` (vistos na v3.0.0-alpha.115). O padrão é **refeito aqui**, sem arquivo ou código em comum; dados e regras não mudam.
