@@ -3482,7 +3482,7 @@ const Pastas = (() => {
    Arquivo de cada competência: «AAAA-MM - Mês › 02 - Não conformidades › nao_conformidades.json»
    (schema «repasse-medico/nao-conformidades-sync», gravado pelo Repasse Médico).
    Guardado aqui: competência, unidade, convênio, responsável, natureza, situação, valor, datas, histórico (sem os
-   detalhes das alterações) e número do atendimento. **Nunca** o nome do paciente; a observação livre também fica de fora.
+   detalhes das alterações), número do atendimento e, desde a v0.9.2, título do laudo/estudo, médico e prestadores. **Nunca** o nome do paciente; a observação livre também fica de fora.
    Situações e naturezas: valem os nomes que vierem no arquivo («situacoes» [{id, nome, base}] / «naturezas» [{id, nome}], Repasse
    v3.0.0-alpha.121); os totais seguem a «base» da situação. Sem esses campos (arquivo antigo), os nomes padrão.
    «origem» prevê as NCs da Conciliação (futuro). */
@@ -3527,6 +3527,8 @@ const NC = (() => {
       categoria: texto(x.categoria), natureza: texto(x.natureza), situacao: texto(x.situacao),
       unidade: texto(x.unidade), unidadeCod: texto(x.unidadeCod), idAtendimento: texto(x.idAtendimento), data: texto(x.data),
       convenio: texto(x.convenio), modalidade: texto(x.modalidade), responsavel: texto(x.responsavel),
+      // v0.9.2: para a planilha exportada ser reconhecida na importação do Repasse (mesma NC, sem repetir). Não são dados do paciente.
+      titulo: texto(x.titulo), tituloEstudo: texto(x.tituloEstudo), medico: texto(x.medico), prestadorIncorreto: texto(x.prestadorIncorreto), prestadorCorrigido: texto(x.prestadorCorrigido),
       valor: +x.valor || 0, impactaPagamento: !!x.impactaPagamento,
       criadaEm: texto(x.criadaEm), enviadaEm: texto(x.enviadaEm), regularizadaEm: texto(x.regularizadaEm), deCompetencia: texto(x.deCompetencia),
       historico: (Array.isArray(x.historico) ? x.historico : []).map(h => ({ em: texto(h?.em), por: texto(h?.por), acao: texto(h?.acao) })),
@@ -3676,10 +3678,11 @@ const NC = (() => {
     { key: 'origem', label: 'Origem', value: n => ORIGENS[n.origem] || n.origem },
   ];
   function lista(b, l) {
-    b.innerHTML = `<div class="card"><div class="card-h"><h3>${U.plural(l.length, 'NC')} · ${U.fmtMoney(somar(l))} retidos</h3><span class="right"><button class="btn btn-sm" data-nc="csv">${icon('download')} CSV</button></span></div><div data-t="lista"></div>
+    b.innerHTML = `<div class="card"><div class="card-h"><h3>${U.plural(l.length, 'NC')} · ${U.fmtMoney(somar(l))} retidos</h3><span class="right" style="display:flex;gap:8px"><button class="btn btn-sm" data-nc="xlsx" title="Mesmo esquema da planilha do Repasse Médico; pode ser importada lá">${icon('sheet')} Exportar planilha</button><button class="btn btn-sm" data-nc="csv">${icon('download')} CSV</button></span></div><div data-t="lista"></div>
       <p class="muted small" style="padding:10px 18px">Clicar numa linha mostra o histórico da NC (situações e datas). Para mudar algo, é no Repasse Médico; aqui é só leitura.</p></div>`;
     UI.table(b.querySelector('[data-t="lista"]'), { columns: COLS, rows: l, estado: F().tbl, sort: { key: 'dias', dir: -1 }, empty: todas().length ? 'Nenhuma NC para os filtros atuais.' : 'Nenhuma NC lida ainda. Use «Sincronizar NCs».', rowAttrs: n => `class="click" data-nc-id="${U.esc(n.id)}"` });
     b.addEventListener('click', e => { const tr = e.target.closest('[data-nc-id]'); if (tr) detalhe(Data.get('ncs', tr.dataset.ncId)); });
+    b.querySelector('[data-nc="xlsx"]').onclick = exportar;
     b.querySelector('[data-nc="csv"]').onclick = () => {
       const cols = COLS.filter(c => c.key !== 'sit');
       U.download(`nao_conformidades_${U.stamp()}.csv`, U.csv([...cols.map(c => c.label), 'Situação', 'Tipo', 'Impacta pagamento'], l.map(n => [...cols.map(c => c.value(n)), nomeSit(n.situacao), CATEGORIAS[n.categoria] || n.categoria, n.impactaPagamento ? 'sim' : 'não'])), 'text/csv;charset=utf-8');
@@ -3726,7 +3729,98 @@ const NC = (() => {
       x.addEventListener(ev, () => { F()[x.dataset.f] = x.value; F().tbl = {}; if (ev === 'input') { clearTimeout(F()._t); F()._t = setTimeout(() => { Router.render(); const q = document.querySelector('[data-f="q"]'); q?.focus(); q?.setSelectionRange(q.value.length, q.value.length); }, 250); } else Router.render(); });
     });
   }
-  return { SCHEMA, ARQ, SIT, NAT, lerArquivo, aplicar, lerArquivos, ligar, sincronizar, tela, grupo, retido, nomeSit, nomeNat, pastaDoCaminho };
+  /* ---------- Planilha no esquema do Repasse Médico (pedido de 30/12/2026) ----------
+     Mesmas abas, colunas e cores da planilha de NCs que o Repasse exporta, para poder ser importada lá («Importar planilha»).
+     Nome do paciente e observação saem vazios: a Central não guarda esses dados. Na importação, o Repasse reconhece a NC que
+     já tem (pelo atendimento, data e título) e não repete nem sobrescreve nada. Em ressalva e Não procede ficam fora das abas. */
+  const ABAS = { particular: 'PARTICULAR', convenio: 'CONVENIOS (FAT)', prestador: 'Correção de prestadores' };
+  const COLUNAS = {
+    particular: ['UNIDADE', 'NATUREZA DA NÃO CONFORMIDADE', 'NOME DO PACIENTE', 'ID ou atendimento', 'RESPONSAVEL PELO FAT. DA CONTA', 'DATA', 'TITULO DO LAUDO', 'CONVE.', 'MOD.', 'NOME DO MEDICO'],
+    convenio: ['UNIDADE', 'NATUREZA DA NÃO CONFORMIDADE', 'NOME DO PACIENTE', 'ID-ATENDIMENTO', 'RESPONSAVEL PELO FECHA. DA CONTA', 'DATA', 'TITULO DO LAUDO', 'CONVE.', 'MOD.', 'NOME DO MEDICO'],
+    prestador: ['UNIDADE', 'PRESTADOR INCORRETO', 'NOME DO PACIENTE', 'ID', 'TITULO DO ESTUDO', 'DATA', 'TITULO DO LAUDO', 'CONVE.', 'MOD.', 'PRESTADOR CORRIGIDO'],
+  };
+  const EXTRA = ['SITUAÇÃO', 'IMPACTA PAGAMENTO', 'OBSERVAÇÕES', 'ENCAMINHADA EM'];
+  // Estilos: 1 cabeçalho azul · 2 cabeçalho cinza · 3 data · 4 texto · 5 título · 6 cabeçalho dos blocos · 7 % · 8+ situação (ordem de COR)
+  const COR = { ressalva: 'FFEB9C', aberta: 'FFC7CE', tratativa: 'E4DFEC', regularizada: 'C6EFCE', naoprocede: 'EDEDED' };
+  const corSit = id => (rotulos().bases?.[id] || id) === 'enviada' ? 'DDEBF7' : COR[grupo(id)];
+  const FILLS = ['1F4E78', '5B5B5B', 'D9E1F2', 'DDEBF7', ...Object.values(COR)];
+  const estiloSit = id => 8 + FILLS.slice(3).indexOf(corSit(id));
+  const xmlEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const serial = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 86400000) : null; };
+  // célula: texto, número ou { v, s, data: true }
+  function folha(linhas, { larguras = [], filtro = false, congelar = false } = {}) {
+    const ncol = Math.max(1, ...linhas.map(l => l.length));
+    const rows = linhas.map((l, r) => `<row r="${r + 1}">${l.map((c, i) => {
+      const o = c && typeof c === 'object' ? c : { v: c }, ref = col(i) + (r + 1), s = o.s ? ` s="${o.s}"` : '';
+      if (o.v === '' || o.v == null) return o.s ? `<c r="${ref}"${s}/>` : '';
+      if (o.data) { const n = serial(o.v); return n == null ? '' : `<c r="${ref}" s="3"><v>${n}</v></c>`; }
+      if (typeof o.v === 'number') return `<c r="${ref}"${s}><v>${o.v}</v></c>`;
+      return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEsc(o.v)}</t></is></c>`; }).join('')}</row>`).join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+      + (congelar ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '')
+      + (larguras.length ? `<cols>${larguras.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>` : '')
+      + `<sheetData>${rows}</sheetData>${filtro && linhas.length ? `<autoFilter ref="A1:${col(ncol - 1)}${linhas.length}"/>` : ''}</worksheet>`;
+  }
+  function estilos() {
+    const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+    const xf = (f, fill, extra = '', fmt = 0) => `<xf numFmtId="${fmt}" fontId="${f}" fillId="${fill}" borderId="0" xfId="0"${fmt ? ' applyNumberFormat="1"' : ''}${fill ? ' applyFill="1"' : ''}${f ? ' applyFont="1"' : ''}${extra ? ' applyAlignment="1"' : ''}>${extra}</xf>`;
+    const centro = '<alignment horizontal="center" vertical="center" wrapText="1"/>';
+    const xfs = [xf(0, 0), xf(1, 2, centro), xf(1, 3, centro), xf(0, 0, '', 14), xf(0, 0, '', 49), xf(2, 0), xf(2, 4, '<alignment horizontal="left"/>'), xf(0, 0, '', 9), ...FILLS.slice(3).map((_, i) => xf(0, 5 + i))];
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+      + '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+      + `<fills count="${FILLS.length + 2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${FILLS.map(fill).join('')}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  }
+  // Natureza como o Repasse escreve: nome em maiúsculas («Outras» sai como OUTRAS).
+  const textoNat = n => U.norm(nomeNat(n.natureza)) === 'OUTRAS' ? 'OUTRAS' : nomeNat(n.natureza).toUpperCase();
+  function linhaNC(n) {
+    const T = v => ({ v, s: 4 }), base = n.categoria === 'prestador'
+      ? [n.unidade, T(n.prestadorIncorreto), '', T(n.idAtendimento), n.tituloEstudo, { v: n.data, data: true }, n.titulo, n.convenio, n.modalidade, n.prestadorCorrigido || n.medico]
+      : [n.unidade, textoNat(n), '', T(n.idAtendimento), n.responsavel, { v: n.data, data: true }, n.titulo, n.convenio, n.modalidade, n.medico];
+    return [...base, { v: nomeSit(n.situacao), s: estiloSit(n.situacao) }, n.impactaPagamento ? 'SIM' : 'NÃO', '', { v: n.enviadaEm, data: true }];
+  }
+  function indicadores(l, comp) {
+    const tot = Math.max(1, l.length), cnt = f => [...agrupar(l, f)].map(([k, xs]) => [k, xs.length]).filter(([k]) => k).sort((a, b) => b[1] - a[1] || U.cmpTexto(String(a[0]), String(b[0])));
+    const bloco = (t, pares) => [[{ v: t, s: 6 }, { v: 'NCs', s: 6 }, { v: '%', s: 6 }], ...pares.map(([k, n]) => [k, n, { v: n / tot, s: 7 }]), []];
+    const imp = l.filter(n => n.impactaPagamento);
+    return [[{ v: `Não conformidades — competência ${U.fmtComp(comp)}`, s: 5 }], [],
+      ['Gerado em', new Date().toLocaleString('pt-BR')], ['Operador', Config.get().operador || ''], ['Gerada por', 'Central do Faturamento (dados lidos do Repasse Médico)'], ['Total de NCs', l.length],
+      ['Impactam o pagamento', `${imp.length} (${U.fmtMoney(imp.reduce((s, n) => s + (+n.valor || 0), 0))})`], ['Valor retido (abertas e em tratativa)', U.fmtMoney(somar(l))],
+      ['Privacidade', 'Sem nome do paciente nem observações. Contém o número do atendimento: guarde e compartilhe conforme a política da empresa.'], [],
+      ...bloco('Situação', cnt(n => nomeSit(n.situacao))), ...bloco('Categoria', cnt(n => CATEGORIAS[n.categoria] || n.categoria)), ...bloco('Natureza', cnt(n => nomeNat(n.natureza))),
+      ...bloco('Responsável pelo fechamento da conta', cnt(n => n.categoria === 'prestador' ? '' : (n.responsavel || '(sem responsável)'))), ...bloco('Unidade', cnt(n => n.unidade || '(sem unidade)')), ...bloco('Médico', cnt(n => n.medico))];
+  }
+  /** Devolve { blob, nome } da planilha da competência, ou null se não houver NC. */
+  function planilha(l, comp) {
+    const ordem = (a, b) => U.cmpTexto(a.unidade || '', b.unidade || '') || String(a.data || '').localeCompare(String(b.data || ''));
+    const itens = l.filter(n => grupo(n.situacao) !== 'ressalva'); if (!itens.length) return null;
+    const cab = (cols, s) => cols.map(v => ({ v, s }));
+    const abas = Object.keys(ABAS).map(cat => ({ nome: ABAS[cat], xml: folha([[...cab(COLUNAS[cat], 1), ...cab(EXTRA, 2)], ...itens.filter(n => n.categoria === cat && grupo(n.situacao) !== 'naoprocede').sort(ordem).map(linhaNC)],
+      { filtro: true, congelar: true, larguras: cat === 'prestador' ? [22, 12, 34, 12, 40, 11, 40, 30, 7, 30, 18, 10, 40, 12] : [22, 50, 34, 12, 28, 11, 40, 30, 7, 30, 18, 10, 40, 12] }) }));
+    abas.push({ nome: 'Indicadores', xml: folha(indicadores(itens, comp), { larguras: [52, 40, 10] }) });
+    const te = new TextEncoder(), f = (name, x) => ({ name, data: te.encode(x) }), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    const blob = Zip.build([
+      f('[Content_Types].xml', `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${abas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`),
+      f('_rels/.rels', `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+      f('xl/workbook.xml', `${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${abas.map((a, i) => `<sheet name="${xmlEsc(a.nome)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`),
+      f('xl/_rels/workbook.xml.rels', `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${abas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${abas.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+      f('xl/styles.xml', estilos()),
+      ...abas.map((a, i) => f(`xl/worksheets/sheet${i + 1}.xml`, a.xml)),
+    ]);
+    return { blob, nome: `NAO_CONFORMIDADES_${comp.slice(5)}-${comp.slice(0, 4)}_${U.stamp()}.xlsx`, n: itens.length };
+  }
+  // Exporta a competência escolhida no filtro, com os filtros da tela.
+  function exportar() {
+    const f = F(), { comp, lista: l } = filtradas();
+    if (f.comp === '*') return UI.toast('Escolha uma competência no filtro: a planilha do Repasse é de uma competência por vez.', 'warn', 7000);
+    if (l.some(n => n.titulo === undefined)) return UI.toast('Clique em «Sincronizar NCs» antes: as NCs lidas antes da v0.9.2 não têm o título do laudo, e o Repasse repetiria essas NCs na importação.', 'warn', 9000);
+    const p = planilha(l, comp); if (!p) return UI.toast('Nenhuma NC para exportar nesta competência (Em ressalva não entra).', 'warn');
+    const semId = l.filter(n => grupo(n.situacao) !== 'ressalva' && !n.idAtendimento).length;
+    U.download(p.nome, p.blob); UI.toast(`Planilha com ${U.plural(p.n, 'NC')} baixada.${semId ? ` ${U.plural(semId, 'NC', 'NCs')} sem número do atendimento: se importar no Repasse, ${semId === 1 ? 'ela pode aparecer repetida' : 'elas podem aparecer repetidas'}.` : ''}`, semId ? 'warn' : 'ok', semId ? 9000 : 4200);
+  }
+  return { SCHEMA, ARQ, SIT, NAT, lerArquivo, aplicar, lerArquivos, ligar, sincronizar, tela, grupo, retido, nomeSit, nomeNat, pastaDoCaminho, planilha, exportar };
 })();
 
 /* ============================== Guia: GUIA DE USO ==============================
@@ -3985,6 +4079,7 @@ const Guia = (() => {
         ['Traga as NCs', 'Clique em «Sincronizar NCs». A Central procura o arquivo de NCs de cada competência e mostra quantas leu. Se o navegador perguntar, escolha «Permitir».'],
         ['Veja o resumo', 'Em [Resumo](#/nao-conformidades/resumo), os totais por situação, o valor retido e os quadros por unidade, natureza e responsável. Clicar numa linha abre a lista filtrada.'],
         ['Consulte a lista', 'Em [Lista de NCs](#/nao-conformidades/lista), clique numa NC para ver o histórico. O botão «CSV» baixa a lista dos filtros atuais.'],
+        ['Exporte a planilha, se precisar', '«Exportar planilha» baixa as NCs da competência no mesmo esquema do Repasse Médico (abas PARTICULAR, CONVENIOS (FAT), Correção de prestadores e Indicadores). Ela pode ser importada no Repasse: as NCs que ele já tem não se repetem nem mudam, só entram as que faltam. Nome do paciente e observação saem vazios.'],
       ],
       abas: [
         ['resumo', 'Resumo', 'totais da competência (abertas, em ressalva, em tratativa, regularizadas, não procede), valor retido e quadros por unidade, natureza e responsável.'],
@@ -4001,6 +4096,7 @@ const Guia = (() => {
         ['A Central altera alguma coisa na pasta do Repasse?', 'Não. Ela só lê o arquivo de NCs de cada competência.'],
         ['O nome do paciente fica guardado?', 'Não. Fica só o número do atendimento. A observação livre da NC também não vem.'],
         ['Mudei uma NC no Repasse e aqui não mudou.', 'Clique em «Sincronizar agora». A Central só enxerga o que estava no arquivo na hora da leitura.'],
+        ['A planilha exportada apaga algo no Repasse?', 'Não. A importação do Repasse só acrescenta: reconhece a NC que já existe pelo atendimento, data e título e não mexe nela. A NC **sem número do atendimento** pode aparecer repetida; a Central avisa quando houver.'],
         ['Meu navegador não deixa ligar a pasta.', 'Na aba [Pasta do Repasse](#/nao-conformidades/pasta), use «Selecionar pasta». Ela lê uma vez, sem ligar.'],
       ],
       cuidados: ['Se aparecer aviso de **formato novo**, a Central não lê aquele arquivo, para não mostrar dado errado. Atualize a Central.'] },
