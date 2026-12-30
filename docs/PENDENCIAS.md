@@ -11,7 +11,7 @@
 | 6 | Mesmo visual do Repasse Médico, com os aplicativos independentes | G | parte 1 publicada na v0.6.0; ajuste de fidelidade e ícones publicado na v0.6.1, falta conferir com os dados reais; parte 3 (Guia de uso) feita na v0.8.0; parte 2 a aprovar |
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
-| 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; prévia simples feita, a aprovar; depende do item 5; construir em sessão própria |
+| 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; prévia aprovada em 30/12/2026; depende do item 5; construir em sessão própria |
 
 ### Ordem recomendada dos pedidos de 30/12/2026 (a aprovar)
 Uma sessão por etapa, cada uma com prévia antes:
@@ -42,7 +42,7 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Exemplos: verde «Planilhas sincronizadas» (Sincronizar agora); amarelo «planilha não encontrada» (Indicar arquivo); vermelho «3 alertas críticos» (Ver).
 - Os avisos de planilha e pasta dependem do item 5.
 
-### Item 9 — Painel do faturista (pedido em 30/12/2026, nada aprovado)
+### Item 9 — Painel do faturista (prévia aprovada em 30/12/2026)
 - Pedido: a Central continua sendo o painel do coordenador; o faturista abre um link com telas mais simples, escolhe a unidade dele (às vezes mais de uma, com vários convênios) e vê controle, indicadores, guia de uso, recomendações e orientações do coordenador.
 - Limite: o link sozinho abre vazio, porque os dados ficam só no navegador do coordenador.
 - Proposta: ao sincronizar, a Central grava um arquivo pequeno de dados na pasta de cada unidade (sem mexer nas planilhas); o faturista abre o link, indica a pasta de cada unidade dele uma vez e o painel junta tudo. Quem não acessa a pasta não vê os dados. Sem servidor.
@@ -56,7 +56,7 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Mostra os dados da última sincronização do coordenador, com a data à vista.
 - Cuidado: quem acessa a pasta da unidade também vê os valores; conferir os acessos antes de ligar o painel.
 - Decidido em 30/12/2026: todos os faturistas usam Edge ou Chrome. Mesma identidade visual da Central, com menu próprio; o faturista indica quem está usando.
-- **Prévia simples feita em 30/12/2026, a aprovar** (dados fictícios): imagens em `docs/previas/painel-faturista/`. Ampliada no mesmo dia com fluxo, planilha, passo a passo, guia e andamento. Menu do faturista: Início, Minhas pendências, Meu fluxo do mês, Cronograma, Notas e pagamentos, Indicadores, Unidades e convênios, Planilha padrão, Passo a passo, Orientações, Guia de uso.
+- **Prévia aprovada em 30/12/2026** (dados fictícios): imagens em `docs/previas/painel-faturista/`. Ampliada no mesmo dia com fluxo, planilha, passo a passo, guia e andamento. Menu do faturista: Início, Minhas pendências, Meu fluxo do mês, Cronograma, Notas e pagamentos, Indicadores, Unidades e convênios, Planilha padrão, Passo a passo, Orientações, Guia de uso.
 - **Pedidos de 30/12/2026 para o painel:**
   - Cada faturista vê **só o seu**; o coordenador vê o de todos (aba Andamento). Proposta: opção por pessoa para ver também as remessas dos colegas, para cobrir férias.
   - Início com indicadores, afazeres e cronograma em calendário.
