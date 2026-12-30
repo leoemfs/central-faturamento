@@ -26,7 +26,8 @@
 - O navegador pode pedir para liberar o acesso de novo ao reabrir.
 
 ### Item 8 — Avisos no topo (pedido em 30/12/2026, prévia antes)
-- Ver no Repasse Médico como é o aviso de lá (só referência) e refazer aqui, ao lado do operador.
+- Referência (imagem do Leonardo): faixa arredondada no topo, entre o título e o operador, com bolinha e cor da situação, texto curto («Equivalências sincronizadas»), o caminho da pasta ou arquivo, um botão de ação («Sincronizar agora») e uma seta que abre mais. Refazer aqui, sem código em comum.
+- Serve para avisos pequenos e rápidos do sistema. Um aviso por vez, o mais importante; a seta mostra os outros.
 - Proposta de conteúdo, a aprovar: alertas críticos, planilha não encontrada na pasta da unidade, unidade sem atualização e backup atrasado. Clicar leva à tela certa.
 - Os avisos de planilha e pasta dependem do item 5.
 
