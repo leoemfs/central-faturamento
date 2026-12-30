@@ -395,6 +395,7 @@ input:not([type=checkbox],[type=radio],[type=file]),select,textarea{border-radiu
 @media print{ .sidebar,#filters,.guias,.topo-dir,.ajuda{display:none} }
 /* ---------- Não conformidades (v0.9.0) ---------- */
 .nc-faixa{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.fat-faixa{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border:1px solid var(--ok);background:var(--okb);border-radius:10px;font-size:13px}.fat-faixa.warn{border-color:var(--warn);background:var(--warnb)}
 .nc-bola{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}.nc-bola.warn{background:var(--warn)}.nc-bola.off{background:var(--mut2)}
 .nc-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .nc-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;text-align:left;font:inherit;color:inherit;border-left:4px solid var(--bd);cursor:default}
@@ -496,7 +497,8 @@ const Aparencia = (() => {
    ============================================================================= */
 
 const APP_ID = 'central-gestao-faturamento';
-const APP_VERSION = '0.10.1';
+const APP_VERSION = '0.11.0';
+const MODO_FAT = new URLSearchParams(location.search).has('faturista'); // painel do faturista: só consulta, dados das pastas das unidades
 /* Modelo padrão da planilha de controle (gerado a partir de Leitura.PADRAO), embutido para funcionar offline */
 const MODELO_XLSX_B64 = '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';
 
@@ -2267,9 +2269,9 @@ const Views = {
       return `<button class="kpi ${tone}" data-kpi="${id}" title="${nd ? 'Sem dados de origem' : 'Ver registros'}"><span class="lbl">${k.label}${k.sub ? `<small>${U.esc(k.sub)}</small>` : ''}</span>${val}</button>`;
     };
     const groups = [['Fechamento', 'receipt', ['rem_total', 'rem_fech', 'rem_prev']], ['Notas fiscais', 'file', ['nf_ok', 'nf_pend']], ['Pagamentos', 'money', ['pag_prox', 'pag_venc', 'pag_total']], ['Entregas', 'truck', ['ent_prox', 'ent_pend', 'ent_venc']]];
-    let banners = '';
+    let banners = MODO_FAT ? (Config.get().orientacoes || []).map(o => UI.banner('warn', 'info', `Orientação do coordenador${o.data ? ' · ' + U.fmtDate(o.data) : ''}.`, ' ' + U.esc(o.texto))).join('') : '';
     if (!hasRem) banners += UI.banner('info', 'info', 'Nenhuma planilha de faturamento importada.', ` Os indicadores de fechamento, notas fiscais e pagamentos aparecerão como “—” até a primeira sincronização. <a href="#/sincronizacao">Importar planilhas</a>`);
-    if (!hasCron) banners += UI.banner('info', 'calendar', 'Nenhum cronograma de entrega cadastrado.', ` Cadastre os convênios e seus cronogramas para gerar o calendário e os alertas de entrega. <a href="#/convenios">Ir para Convênios</a>`);
+    if (!hasCron && !MODO_FAT) banners += UI.banner('info', 'calendar', 'Nenhum cronograma de entrega cadastrado.', ` Cadastre os convênios e seus cronogramas para gerar o calendário e os alertas de entrega. <a href="#/convenios">Ir para Convênios</a>`);
     if (!cfg.operador) banners += UI.banner('warn', 'alert', 'Operador não identificado.', ` Informe seu nome em <a href="#/configuracoes/geral">Configurações</a> para registrar a autoria no histórico.`);
     el.innerHTML = `${banners}
       <div class="kpi-groups">${groups.map(([t, ic, ids]) => `<div class="card kpi-group"><div class="kpi-group-h">${icon(ic)} ${t}</div>${ids.map(kpi).join('')}</div>`).join('')}</div>
@@ -2756,7 +2758,7 @@ const Views = {
     act.innerHTML = '';
     tab = ['pastas', 'arquivos', 'planilha', 'importacoes'].includes(tab) ? tab : 'pastas';
     const topo = Pastas.faixa() + UI.tabs('sincronizacao', [['pastas', 'Pastas das unidades'], ['arquivos', 'Importar arquivos'], ['planilha', 'Planilha padrão'], ['importacoes', 'Importações realizadas']], tab);
-    if (!el.dataset.puOuvinte) { el.dataset.puOuvinte = '1'; Pastas.ligarCliques(el); }
+    if (!el.dataset.puOuvinte) { el.dataset.puOuvinte = '1'; Pastas.ligarCliques(el); Painel.ligarCartao(el); }
     if (tab === 'pastas') { el.innerHTML = topo + '<div id="pu-body" style="display:flex;flex-direction:column;gap:14px"></div>'; Pastas.tela(el.querySelector('#pu-body')); return; }
     const imps = Data.all('importacoes').sort((a, b) => b.ts - a.ts);
     const lastF = imps.find(i => i.tipo === 'faturamento' && !i.removida), lastP = imps.find(i => i.tipo === 'powerbi');
@@ -3032,6 +3034,8 @@ const Views = {
 
   /* ---------------------------------------------------------------- PROCEDIMENTOS */
   naoConformidades(el, act, tab) { NC.tela(el, act, tab); },
+  fatEntrada(el) { Painel.entrada(el); },
+  fatOrientacoes(el) { Painel.orientacoes(el); },
   indicadores(el, act) {
     act.innerHTML = '';
     el.innerHTML = `<div class="card">${UI.empty('chart', 'Indicadores — módulo futuro', 'Este módulo vai reunir os indicadores gerenciais do faturamento ao longo do tempo (por exemplo: prazos de entrega cumpridos, tempo entre fechamento e emissão da NF, pagamentos recebidos no prazo e aderência ao padrão de preenchimento por unidade). Ainda não faz parte desta versão.')}</div>`;
@@ -3389,6 +3393,7 @@ const Pastas = (() => {
       UI.toast(`${n('atualizada') ? U.plural(n('atualizada'), 'unidade atualizada', 'unidades atualizadas') + '. ' : ''}Há dúvidas: confira na prévia antes de gravar.`, 'warn', 7000);
       Views._previaFat(duvidosas, async r => { await salvar(Object.fromEntries(r.arquivos.map(i => [i.unidadeId, { sinc: { ...(cfg()[i.unidadeId]?.sinc || {}), situacao: 'atualizada', motivos: [], detalhe: '', novos: i.novos, alterados: i.atualizados } }]))); });
     } else UI.toast(`Sincronização concluída: ${U.plural(n('atualizada'), 'unidade atualizada', 'unidades atualizadas')}, ${n('sem-mudanca')} sem mudança.`, Object.keys(st).length > n('atualizada') + n('sem-mudanca') ? 'warn' : 'ok', 7000);
+    if (Config.get().painelFaturista?.ativo) await Painel.gravar(Object.keys(st).filter(id => st[id].situacao !== 'falta-ligar'));
     Router.render(); App.refreshChrome();
     return st;
   }
@@ -3454,13 +3459,14 @@ const Pastas = (() => {
         <div style="display:flex;gap:10px;flex-wrap:wrap">${cards.map(([t, v, d, cor]) => `<div class="card pu-card" style="padding:12px 16px;min-width:180px"><div class="muted small">${t}</div><div style="font-size:26px;font-weight:700${cor ? ';color:' + cor : ''}">${v}</div><div class="small muted">${d}</div></div>`).join('')}</div></div></div>
       <div class="card"><div class="card-h"><h3>Unidades e suas pastas</h3></div><div class="card-b">
         ${us.length ? `<div class="table-wrap"><table class="tbl" id="pu-tbl"><thead><tr><th>Unidade</th><th>Pasta</th><th>Arquivo que a Central procura</th><th>Última planilha</th><th>Situação</th><th>O que fazer</th><th></th></tr></thead><tbody>
-        ${linhas.map(l => `<tr data-un="${l.u.id}"><td style="white-space:nowrap"><b>${es(nomeUn(l.u))}</b></td><td class="small">${l.c.pasta ? es(l.c.pasta) : '<span class="muted">Falta ligar</span>'}</td>
+        ${linhas.map(l => `<tr data-un="${l.u.id}"><td style="white-space:nowrap"><b>${es(nomeUn(l.u))}</b></td><td class="small">${l.c.pasta ? es(l.c.pasta) : '<span class="muted">Falta ligar</span>'}${l.c.pasta && Config.get().painelFaturista?.ativo ? `<br><span class="muted" ${l.c.painel?.erro ? 'style="color:var(--warn)"' : ''}>painel: ${l.c.painel?.erro ? 'gravação não liberada' : l.c.painel?.ts ? 'gravado ' + U.fmtDateTime(l.c.painel.ts) : 'ainda não gravado'}</span>` : ''}</td>
           <td class="small">${l.c.arquivo ? `${es(l.c.arquivo)} <span class="muted">(indicado)</span>` : l.c.sinc?.arquivos?.length ? l.c.sinc.arquivos.map(es).join('<br>') : l.c.pasta ? `<span class="muted">nome padrão (Controle Faturamento - ${es(l.u.codigo || '?')} - …)</span>` : '—'}</td>
           <td>${l.c.sinc?.ultimaMod > 864e5 ? U.fmtDateTime(l.c.sinc.ultimaMod) : '—'}</td><td>${l.s.chip}</td><td class="small">${acao(l) || det(l)}</td>
           <td class="actions" style="white-space:nowrap">${l.c.pasta ? `<button class="btn btn-sm" data-pu="sinc" data-un="${l.u.id}" ${pode() ? '' : 'disabled'}>Sincronizar</button> <button class="btn btn-sm btn-ghost" data-pu="ligar" data-un="${l.u.id}" ${pode() ? '' : 'disabled'}>Trocar pasta</button>` : ''}</td></tr>`).join('')}
         </tbody></table></div>` : UI.empty('building', 'Nenhuma unidade cadastrada', 'As unidades são cadastradas pela exportação do Power BI ou em Configurações › Unidades.', '<a class="btn btn-primary" href="#/sincronizacao/arquivos">Ir para Importar arquivos</a>')}
         <p class="muted small" style="margin:10px 0 0">A pasta já diz a unidade: se o código dentro da planilha for de outra, a Central avisa antes de gravar. Nome de arquivo diferente do padrão? Clique em «Indicar arquivo» e a Central passa a procurar aquele. Se ele sumir ou mudar de nome, ela avisa e pede de novo; nunca escolhe no palpite. ${linhas.some(l => l.c.pasta) ? '<a href="#" data-pu="arquivo-qualquer">Indicar o arquivo de outra unidade</a>' : ''}</p>
       </div></div>
+      ${Painel.cartao()}
       ${duv.map(l => `<div class="card"><div class="card-h"><h3>Dúvidas da ${es(nomeUn(l.u))}</h3><div class="right"><button class="btn btn-sm btn-primary" data-pu="sinc" data-un="${l.u.id}">Abrir prévia de importação</button></div></div><div class="card-b">
         <ul style="margin:0;padding-left:18px;line-height:1.8">${l.c.sinc.motivos.map(m => `<li>${es(m)}</li>`).join('')}</ul></div></div>`).join('')}`;
   }
@@ -3475,6 +3481,177 @@ const Pastas = (() => {
     });
   }
   return { tela, faixa, ligarCliques, sincronizar, ligar, indicarArquivo, escolherArquivos, situacao, io, DIAS_SEM_ATUALIZACAO };
+})();
+
+/* ============================== Painel: PAINEL DO FATURISTA ==============================
+   Central (coordenador): ao sincronizar, grava «central-faturista.json» na pasta de cada unidade, com os dados só daquela unidade.
+   Nunca vai nome de paciente (a Central não guarda), observação livre da NC, histórico de alterações nem backup.
+   Painel (index.html?faturista): o faturista indica a pasta de cada unidade dele; o painel junta os arquivos e só consulta. */
+const Painel = (() => {
+  const ARQ = 'central-faturista.json', SCHEMA = 'central-faturamento/painel-faturista', VERSAO = 1;
+  const SO_CONSULTA = 'O painel do faturista só consulta. O que muda é corrigido na planilha da unidade; o coordenador sincroniza.';
+  const cfgP = () => Config.get().painelFaturista || {};
+  const link = () => location.href.split('#')[0].split('?')[0] + '?faturista';
+
+  /* ---------- Lado da Central ---------- */
+  function dadosUnidade(u) {
+    const cfg = Config.get(), cod = +u.codigo || null;
+    const rem = Data.all('remessas').filter(r => r.unidadeId === u.id), chaves = new Set(rem.map(r => r.chave));
+    const mv = Data.all('mvRemessas').filter(m => m.unidadeId === u.id);
+    const convIds = new Set([...rem, ...mv].map(r => r.convenioId).filter(Boolean));
+    const convenios = Data.all('convenios').filter(c => convIds.has(c.id) || c.unidadeIds?.includes(u.id)); convenios.forEach(c => convIds.add(c.id));
+    const fatIds = new Set([...rem, ...mv].map(r => r.faturistaId).filter(Boolean));
+    const so = (s, f) => Data.all(s).filter(f);
+    return {
+      schema: SCHEMA, versao: VERSAO, app: APP_VERSION, geradoEm: Date.now(), geradoPor: cfg.operador || '', unidadeId: u.id, unidade: `${u.codigo ? u.codigo + ' · ' : ''}${u.nome}`,
+      orientacao: cfgP().orientacao || null,
+      config: { valorReferencia: cfg.valorReferencia, pagamentoCorte: cfg.pagamentoCorte, marcosEntrega: cfg.marcosEntrega, marcosPagamento: cfg.marcosPagamento, diasProximosPagamento: cfg.diasProximosPagamento,
+        janelaAtrasoDias: cfg.janelaAtrasoDias, leituraSinonimos: cfg.leituraSinonimos, marcadoresNF: cfg.marcadoresNF, ncSync: cfg.ncSync ? { lidoEm: cfg.ncSync.lidoEm, rotulos: cfg.ncSync.rotulos, arquivos: {}, avisos: [] } : undefined },
+      stores: {
+        unidades: [u], convenios, faturistas: so('faturistas', f => fatIds.has(f.id) || f.unidadeIds?.includes(u.id)), feriados: Data.all('feriados'),
+        cronogramas: so('cronogramas', c => convIds.has(c.convenioId)), entregas: so('entregas', e => convIds.has(e.convenioId)),
+        remessas: rem.map(r => r.origem?.arquivo ? { ...r, origem: { ...r.origem, arquivo: String(r.origem.arquivo).split(/[\\/]/).pop() } } : r), acompanhamento: so('acompanhamento', a => chaves.has(a.chave)), mvRemessas: mv, mvPendencias: so('mvPendencias', p => p.unidadeId === u.id),
+        importacoes: so('importacoes', i => i.unidadeId === u.id && i.tipo === 'faturamento').map(i => ({ id: i.id, tipo: i.tipo, arquivo: String(i.arquivo).split(/[\\/]/).pop(), ts: i.ts, unidadeId: i.unidadeId, modeloPadrao: i.modeloPadrao, removida: i.removida, modificado: i.modificado })),
+        ncs: cod ? so('ncs', n => +n.unidadeCod === cod) : [],
+      },
+    };
+  }
+  /** Grava o arquivo do painel nas pastas pedidas (as ligadas, se nenhuma). Precisa que o navegador libere a gravação. */
+  async function gravar(ids) {
+    const pu = Config.get().pastasUn || {}, us = L.ativos('unidades').filter(u => pu[u.id]?.pasta && (!ids || ids.includes(u.id))), res = {};
+    for (const u of us) {
+      const h = await Pastas.io.obter(u.id); if (!h) continue;
+      try {
+        let p = await h.queryPermission?.({ mode: 'readwrite' });
+        if (p !== 'granted' && h.requestPermission) { try { p = await h.requestPermission({ mode: 'readwrite' }); } catch (_) { p = 'prompt'; } }
+        if (p && p !== 'granted') { res[u.id] = { erro: 'gravação não liberada', ts: Date.now() }; continue; }
+        const fh = await h.getFileHandle(ARQ, { create: true }), w = await fh.createWritable();
+        await w.write(JSON.stringify(dadosUnidade(u))); await w.close();
+        res[u.id] = { ts: Date.now() };
+      } catch (e) { console.error(e); res[u.id] = { erro: e.message || String(e), ts: Date.now() }; }
+    }
+    const novo = { ...pu }; for (const [id, r] of Object.entries(res)) novo[id] = { ...(novo[id] || {}), painel: r };
+    await Config.set({ pastasUn: novo }, { audit: false });
+    const ok = Object.values(res).filter(r => !r.erro).length, err = Object.keys(res).length - ok;
+    if (ok || err) await Audit.log({ entidade: 'painel do faturista', chave: 'painel', acao: 'alteração', descricao: `Arquivo do painel gravado em ${U.plural(ok, 'pasta')}${err ? `; ${err} sem gravação` : ''}` });
+    return res;
+  }
+  function cartao() {
+    const c = cfgP(), es = U.esc, pu = Config.get().pastasUn || {}, us = L.ativos('unidades').filter(u => pu[u.id]?.pasta);
+    const gravadas = us.filter(u => pu[u.id]?.painel?.ts && !pu[u.id].painel.erro).length, erros = us.filter(u => pu[u.id]?.painel?.erro);
+    return `<div class="card" id="pf-card"><div class="card-h">${icon('eye')}<h3>Painel do faturista</h3><div class="right">${c.ativo ? UI.chip(`gravado em ${gravadas} de ${U.plural(us.length, 'pasta')}`, gravadas === us.length && us.length ? 'ok' : 'warn') : UI.chip('desligado', 'neutral')}</div></div><div class="card-b" style="display:flex;flex-direction:column;gap:10px">
+      <label class="switch"><input type="checkbox" data-pf="ativo" ${c.ativo ? 'checked' : ''}> Gravar o arquivo do painel (${ARQ}) na pasta de cada unidade, ao sincronizar</label>
+      <p class="muted small" style="margin:0">Vão só os dados da unidade: remessas, convênios, cronogramas, valores, glosas e as NCs (sem nome do paciente e sem observação livre). Quem acessa a pasta da unidade vê esses dados: confira os acessos antes de ligar. A planilha do faturista não é alterada.</p>
+      ${erros.length ? UI.banner('warn', 'alert', 'Gravação não liberada em ' + U.plural(erros.length, 'pasta') + '.', ' ' + erros.map(u => es(u.nome)).join(', ') + '. Clique em «Gravar agora» e escolha «Permitir» (ou «Permitir sempre»).') : ''}
+      <label class="fld"><span>Orientação do coordenador <em class="hint">aparece no Início do painel de todas as unidades</em></span><textarea data-pf="orientacao" rows="2" placeholder="Ex.: priorizem as entregas do convênio X antes do feriado.">${es(c.orientacao?.texto || '')}</textarea></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn btn-sm" data-pf="salvar">Salvar orientação</button><button class="btn btn-sm btn-primary" data-pf="gravar" ${c.ativo && us.length ? '' : 'disabled'}>Gravar agora</button>
+        <span class="grow"></span><span class="small muted">Link do painel:</span><code class="small" style="user-select:all">${es(link())}</code><button class="btn btn-sm" data-pf="copiar">${icon('copy')} Copiar link</button></div>
+    </div></div>`;
+  }
+  function ligarCartao(raiz) {
+    raiz.addEventListener('click', async ev => {
+      const b = ev.target.closest('[data-pf]'); if (!b || b.tagName === 'TEXTAREA' || b.type === 'checkbox') return;
+      const a = b.dataset.pf;
+      if (a === 'copiar') { try { await navigator.clipboard.writeText(link()); UI.toast('Link copiado. Envie ao faturista.', 'ok'); } catch (_) { UI.toast('Copie o link na tela.', 'warn'); } }
+      else if (a === 'salvar') { const t = raiz.querySelector('[data-pf="orientacao"]').value.trim(); await Config.set({ painelFaturista: { ...cfgP(), orientacao: t ? { texto: t, data: U.today(), por: Config.get().operador || '' } : null } }, { entidade: 'painel do faturista', descricao: 'Orientação do coordenador alterada' }); UI.toast(cfgP().ativo ? 'Orientação salva. Vai para o painel na próxima gravação.' : 'Orientação salva.', 'ok'); }
+      else if (a === 'gravar') { const r = await gravar(); const ok = Object.values(r).filter(x => !x.erro).length; UI.toast(`Arquivo do painel gravado em ${U.plural(ok, 'pasta')}${ok < Object.keys(r).length ? `; ${Object.keys(r).length - ok} sem gravação` : ''}.`, ok < Object.keys(r).length ? 'warn' : 'ok', 6000); Router.render(); }
+    });
+    raiz.addEventListener('change', async ev => {
+      const b = ev.target.closest('[data-pf="ativo"]'); if (!b) return;
+      await Config.set({ painelFaturista: { ...cfgP(), ativo: b.checked } }, { entidade: 'painel do faturista', descricao: b.checked ? 'Gravação do painel do faturista ligada' : 'Gravação do painel do faturista desligada' });
+      UI.toast(b.checked ? 'Ligado. Clique em «Gravar agora» ou sincronize as pastas.' : 'Desligado. Os arquivos já gravados continuam nas pastas.', 'info', 6000); Router.render();
+    });
+  }
+
+  /* ---------- Lado do faturista (index.html?faturista) ---------- */
+  const QUEM = 'central-faturista-quem';
+  const mem = {}; let lidas = []; // [{ n, nome, unidade, geradoEm, erro }]
+  const quem = () => { try { return localStorage.getItem(QUEM) || ''; } catch (_) { return ''; } };
+  const abrirBanco = () => new Promise((res, rej) => { const r = indexedDB.open('central-faturamento-pastas', 1); r.onupgradeneeded = () => r.result.createObjectStore('pastas'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const fio = {
+    async todas() { try { const d = await abrirBanco(); return await new Promise(res => { const t = d.transaction('pastas').objectStore('pastas'), out = []; const q = t.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return res(out); if (String(c.key).startsWith('fat:')) out.push({ n: c.key, h: c.value }); c.continue(); }; q.onerror = () => res(out); }); } catch (_) { return []; } },
+    async guardar(n, h) { const d = await abrirBanco(); await new Promise((res, rej) => { const t = d.transaction('pastas', 'readwrite'); h ? t.objectStore('pastas').put(h, n) : t.objectStore('pastas').delete(n); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+    escolher: () => window.showDirectoryPicker({ id: 'painel-faturista', mode: 'read' }),
+  };
+  /** Troca o banco por memória: os dados vêm dos arquivos das pastas, e só config, ciente e histórico mudam (sem guardar). */
+  function instalarMemoria() {
+    const livres = new Set(['config', 'alertasEstado', 'notificacoes', 'auditoria']), nega = async () => { throw new Error(SO_CONSULTA); };
+    Object.assign(DB, {
+      open: async () => {}, getAll: async s => [...(mem[s] || new Map()).values()],
+      put: async (s, o) => { if (!livres.has(s)) throw new Error(SO_CONSULTA); }, del: async s => { if (!livres.has(s)) throw new Error(SO_CONSULTA); }, delMany: async s => { if (!livres.has(s)) throw new Error(SO_CONSULTA); },
+      trocar: nega, replaceAll: nega,
+    });
+  }
+  /** Lê o arquivo de cada pasta indicada e junta. pedir=true pode abrir o pedido de permissão do navegador (precisa de clique). */
+  async function carregar(pedir = false) {
+    const pastas = await fio.todas(); lidas = []; Object.keys(DB.STORES).forEach(s => { mem[s] = new Map(); });
+    let cfg = null, orient = [];
+    for (const { n, h } of pastas) {
+      const l = { n, nome: h.name, unidade: '', geradoEm: null, erro: '' }; lidas.push(l);
+      try {
+        let p = await h.queryPermission?.({ mode: 'read' }); if (p !== 'granted' && pedir && h.requestPermission) { try { p = await h.requestPermission({ mode: 'read' }); } catch (_) {} }
+        if (p && p !== 'granted') { l.erro = 'permissao'; continue; }
+        let txt; try { txt = await (await (await h.getFileHandle(ARQ)).getFile()).text(); } catch (_) { l.erro = 'sem-arquivo'; continue; }
+        let d; try { d = JSON.parse(txt); } catch (_) { l.erro = 'invalido'; continue; }
+        if (d.schema !== SCHEMA || !d.stores) { l.erro = 'invalido'; continue; } if (d.versao > VERSAO) { l.erro = 'versao'; continue; }
+        l.unidade = d.unidade; l.geradoEm = d.geradoEm;
+        for (const [s, lista] of Object.entries(d.stores)) if (mem[s]) for (const o of lista || []) mem[s].set(o[DB.STORES[s]], o);
+        if (!cfg || d.geradoEm > cfg.geradoEm) cfg = { ...d.config, geradoEm: d.geradoEm };
+        if (d.orientacao?.texto && !orient.some(o => o.texto === d.orientacao.texto)) orient.push(d.orientacao);
+      } catch (e) { console.error(e); l.erro = e.message || 'erro'; }
+    }
+    const { geradoEm, ...c } = cfg || {};
+    mem.config.set('app', { ...c, chave: 'app', operador: quem(), inicializadoEm: Date.now(), ultimoBackup: Date.now(), lembreteBackupDias: 99999, notificacoesNavegador: false, orientacoes: orient, painelLido: Date.now(), painelDados: cfg?.geradoEm || null });
+    await Data.loadAll(); Cal.setHolidays(Data.all('feriados'));
+    return lidas;
+  }
+  const situacaoPasta = l => l.erro === 'permissao' ? UI.chip('Liberar acesso', 'warn') : l.erro === 'sem-arquivo' ? UI.chip('Sem dados do coordenador', 'warn') : l.erro === 'versao' ? UI.chip('Atualize o painel', 'warn') : l.erro ? UI.chip('Arquivo com problema', 'crit') : UI.chip('Dados lidos', 'ok');
+  function entrada(el) {
+    const es = U.esc, fats = L.ativos('faturistas'), q = quem(), ok = lidas.filter(l => !l.erro).length;
+    el.innerHTML = `${UI.banner('info', 'lock', 'Os dados ficam na pasta da sua unidade.', ' Nada é enviado para a internet, e a sua planilha não é alterada. O painel só consulta: o que precisar mudar, corrija na planilha.')}
+      ${typeof window.showDirectoryPicker === 'function' ? '' : UI.banner('warn', 'info', 'Este navegador não deixa ler pastas.', ' Abra este link no Edge ou no Chrome.')}
+      <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card"><div class="card-h">${icon('eye')}<h3>1. Quem está usando?</h3></div><div class="card-b">
+          <label class="fld"><span>Faturista</span>${fats.length ? `<select data-fp="quem">${UI.opt('', '— escolha o seu nome —', q)}${fats.map(f => UI.opt(f.nome, f.nome, q)).join('')}${q && !fats.some(f => f.nome === q) ? UI.opt(q, q, q) : ''}</select>` : `<input data-fp="quem-txt" value="${es(q)}" placeholder="Seu nome">`}</label>
+          <p class="muted small" style="margin-bottom:0">Os nomes vêm dos dados do coordenador. Dá para trocar depois, no alto da tela.</p></div></div>
+        <div class="card"><div class="card-h">${icon('info')}<h3>Como funciona</h3></div><div class="card-b">
+          <p style="margin-top:0"><b>Uma vez só:</b> escolha o seu nome e indique a pasta de cada unidade sua.</p><p style="margin-bottom:0"><b>No dia a dia:</b> abra o painel e clique em «Atualizar». Ele mostra o que o coordenador sincronizou por último.</p></div></div>
+      </div>
+      <div class="card"><div class="card-h">${icon('building')}<h3>2. Minhas unidades</h3><div class="right"><button class="btn btn-sm" data-fp="atualizar">${icon('sync')} Atualizar</button><button class="btn btn-sm btn-primary" data-fp="indicar">Indicar pasta</button></div></div><div class="card-b">
+        ${lidas.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Unidade</th><th>Pasta</th><th>Dados de</th><th>Situação</th><th></th></tr></thead><tbody>${lidas.map(l => `<tr><td><b>${es(l.unidade || '—')}</b></td><td>${es(l.nome)}</td><td>${l.geradoEm ? U.fmtDateTime(l.geradoEm) : '—'}</td><td>${situacaoPasta(l)}</td>
+          <td class="actions" style="white-space:nowrap">${l.erro === 'permissao' ? `<button class="btn btn-sm" data-fp="atualizar">Liberar acesso</button> ` : ''}<button class="btn btn-sm btn-ghost" data-fp="tirar" data-n="${es(l.n)}">Tirar</button></td></tr>`).join('')}</tbody></table></div>
+          ${lidas.some(l => l.erro === 'sem-arquivo') ? '<p class="small muted">«Sem dados do coordenador»: a pasta ainda não tem o arquivo do painel. Peça ao coordenador para gravar o painel na Central.</p>' : ''}`
+          : UI.empty('building', 'Nenhuma pasta indicada', 'Clique em «Indicar pasta» e escolha a pasta da sua unidade (a mesma onde fica a sua planilha). Se você cuida de mais de uma unidade, indique uma por vez.', '')}
+        ${ok ? `<div style="display:flex;justify-content:flex-end;margin-top:12px"><a class="btn btn-primary" href="#/inicio">Entrar no painel</a></div>` : ''}
+      </div></div>`;
+    const sel = el.querySelector('[data-fp="quem"]'), txt = el.querySelector('[data-fp="quem-txt"]');
+    const mudar = async v => { try { localStorage.setItem(QUEM, v); } catch (_) {} await Config.set({ operador: v }, { audit: false }); App.refreshChrome(); };
+    if (sel) sel.onchange = () => mudar(sel.value); if (txt) txt.onchange = () => mudar(txt.value.trim());
+    el.querySelectorAll('[data-fp="atualizar"]').forEach(b => b.onclick = async () => { await carregar(true); Router.render(); });
+    el.querySelector('[data-fp="indicar"]').onclick = async () => {
+      let h; try { h = await fio.escolher(); } catch (e) { if (e.name !== 'AbortError') UI.toast(e.message, 'erro'); return; }
+      const ja = (await fio.todas()).find(x => x.h.name === h.name); if (ja && await ja.h.isSameEntry?.(h)) { UI.toast('Essa pasta já está na lista.', 'info'); return; }
+      await fio.guardar('fat:' + Date.now(), h); await carregar(true); Router.render();
+    };
+    el.querySelectorAll('[data-fp="tirar"]').forEach(b => b.onclick = async () => { await fio.guardar(b.dataset.n, null); await carregar(); Router.render(); });
+  }
+  function orientacoes(el) {
+    const os = Config.get().orientacoes || [], es = U.esc;
+    el.innerHTML = `<div class="card"><div class="card-h">${icon('info')}<h3>Orientações do coordenador</h3></div><div class="card-b">${os.length ? os.map(o => `<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><div class="small muted">${o.data ? U.fmtDate(o.data) : ''}${o.por ? ' · ' + es(o.por) : ''}</div><div style="white-space:pre-wrap">${es(o.texto)}</div></div>`).join('') : '<p class="muted" style="margin:0">Nenhuma orientação no momento.</p>'}</div></div>
+      <div class="card"><div class="card-h">${icon('help')}<h3>Como usar o painel</h3></div><div class="card-b"><ol style="margin:0;padding-left:18px;line-height:1.9">
+        <li>Em <a href="#/entrada">Minhas unidades</a>, escolha o seu nome e indique a pasta de cada unidade sua, uma vez.</li>
+        <li>Todo dia, clique em «Atualizar». O painel mostra o que o coordenador sincronizou por último, com a data no alto.</li>
+        <li>No <a href="#/inicio">Início</a>, veja os alertas, os prazos e os valores. Use os filtros de unidade, convênio, faturista e competência.</li>
+        <li>Em <a href="#/cronogramas">Cronograma</a>, os prazos de entrega dos convênios. Em <a href="#/previsoes">Notas e pagamentos</a>, as remessas, as NFs e as previsões.</li>
+        <li>Em <a href="#/nao-conformidades">Não conformidades</a>, as NCs da sua unidade vindas do Repasse Médico, com o número do atendimento.</li>
+        <li>Achou algo errado? Corrija na sua planilha. O painel só consulta e não guarda mudanças.</li></ol></div></div>`;
+  }
+  /** Faixa no alto: data dos dados e «Atualizar». */
+  function faixaTopo() {
+    const c = Config.get(), ok = lidas.filter(l => !l.erro).length, pend = lidas.length - ok;
+    return `<div class="fat-faixa ${pend || !ok ? 'warn' : ''}"><span class="nc-bola ${pend || !ok ? 'warn' : ''}"></span><b>${ok ? 'Dados do coordenador' : 'Sem dados'}</b><span class="small muted">${c.painelDados ? U.fmtDateTime(c.painelDados) + ' · ' : ''}${U.plural(ok, 'unidade')}${pend ? ` · ${pend} com pendência` : ''}</span><button class="btn btn-sm" data-fp-top="atualizar">Atualizar</button></div>`;
+  }
+  return { ARQ, SCHEMA, SO_CONSULTA, dadosUnidade, gravar, cartao, ligarCartao, link, instalarMemoria, carregar, entrada, orientacoes, faixaTopo, fio, lidas: () => lidas };
 })();
 
 /* ============================== NC: NÃO CONFORMIDADES (lidas do Repasse Médico) ==============================
@@ -3716,10 +3893,10 @@ const NC = (() => {
     b.querySelector('#nc-dir').onchange = ev => { if (ev.target.files.length) lerArquivos(ev.target.files); ev.target.value = ''; };
   }
   function tela(el, act, tab = 'resumo') {
-    if (!['resumo', 'lista', 'pasta'].includes(tab)) tab = 'resumo';
-    act.innerHTML = `<button class="btn" data-nc="ligar">${meta()?.pasta ? 'Trocar pasta do Repasse' : 'Ligar pasta do Repasse'}</button><button class="btn btn-primary" data-nc="sinc">${icon('sync')} Sincronizar NCs</button>`;
+    if (!['resumo', 'lista', 'pasta'].includes(tab) || (MODO_FAT && tab === 'pasta')) tab = 'resumo';
+    act.innerHTML = MODO_FAT ? '' : `<button class="btn" data-nc="ligar">${meta()?.pasta ? 'Trocar pasta do Repasse' : 'Ligar pasta do Repasse'}</button><button class="btn btn-primary" data-nc="sinc">${icon('sync')} Sincronizar NCs</button>`;
     const { comps, comp, lista: l } = filtradas();
-    el.innerHTML = faixa() + UI.tabs('nao-conformidades', [['resumo', 'Resumo'], ['lista', 'Lista de NCs'], ['pasta', 'Pasta do Repasse']], tab) + (tab === 'pasta' ? '' : filtros(comps, comp)) + '<div id="nc-body" style="display:flex;flex-direction:column;gap:14px"></div>';
+    el.innerHTML = (MODO_FAT ? '' : faixa()) + UI.tabs('nao-conformidades', [['resumo', 'Resumo'], ['lista', 'Lista de NCs'], ...(MODO_FAT ? [] : [['pasta', 'Pasta do Repasse']])], tab) + (tab === 'pasta' ? '' : filtros(comps, comp)) + '<div id="nc-body" style="display:flex;flex-direction:column;gap:14px"></div>';
     const b = el.querySelector('#nc-body');
     ({ resumo, lista, pasta }[tab])(b, l);
     const ligarBotoes = raiz => raiz.querySelectorAll('[data-nc="ligar"],[data-nc="sinc"]').forEach(x => x.onclick = async () => { x.disabled = true; try { await (x.dataset.nc === 'ligar' ? ligar() : sincronizar()); } finally { x.disabled = false; } });
@@ -3836,7 +4013,7 @@ const NC = (() => {
      perguntas  [[pergunta, resposta]]                   cuidados   [texto]
    No texto: **negrito** e [nome](#/tela/aba) para link. */
 const Guia = (() => {
-  const ATUALIZADO = '0.10.1';
+  const ATUALIZADO = '0.11.0';
   const GRUPOS = [['comece', 'Comece aqui'], ['mes', 'Trabalho do mês'], ['config', 'Configurações'], ['consulta', 'Consulta']];
   const SECOES = [
     /* ---------- Comece aqui ---------- */
@@ -4023,6 +4200,13 @@ const Guia = (() => {
           ['Sem dúvida, grava direto', 'O quadro «Resultado da última sincronização» mostra as atualizadas, as sem mudança e as que precisam de atenção.'],
           ['Com dúvida, abre a prévia de sempre', 'Convênio não reconhecido, coluna faltando, remessa que sumiu ou código de outra unidade. Clique em «Ver dúvidas» ou «Abrir prévia de importação», resolva e confirme.'],
           ['Nome de arquivo fora do padrão?', 'Clique em «Indicar arquivo» e escolha a planilha da unidade. A Central passa a procurar aquele nome; se ele sumir, avisa e pede de novo.'],
+        ]],
+        ['Ligar o painel do faturista', [
+          ['Confira os acessos das pastas', 'Quem acessa a pasta da unidade vê as remessas, os valores, as glosas e as NCs daquela unidade (sem nome do paciente).'],
+          ['Ligue a gravação', 'No quadro «Painel do faturista», marque a caixa. A cada sincronização, a Central grava o arquivo central-faturista.json na pasta de cada unidade. A planilha não muda.'],
+          ['Clique em «Gravar agora»', 'O navegador pede para liberar a gravação em cada pasta: escolha «Permitir». Se uma pasta ficar sem gravação, clique de novo.'],
+          ['Envie o link ao faturista', '«Copiar link» copia o endereço do painel. O faturista abre no Edge ou no Chrome, escolhe o nome e indica a pasta de cada unidade dele.'],
+          ['Deixe um recado', 'Escreva a orientação e clique em «Salvar orientação». Ela aparece no Início do painel na próxima gravação.'],
         ]],
         ['Importar a exportação do Power BI', [
           ['Clique em «Selecionar exportação»', 'Escolha o arquivo .xlsx baixado do Power BI.'],
@@ -4317,6 +4501,13 @@ const ROUTES = [ // «grupo» abre um título no menu
   { id: 'procedimentos', title: 'Procedimentos', sub: 'Biblioteca de instruções de faturamento', icon: 'book', view: 'procedimentos', future: true, grupo: 'Em breve' },
   { id: 'indicadores', title: 'Indicadores', sub: 'Indicadores gerenciais do faturamento', icon: 'chart', view: 'indicadores', future: true },
 ];
+if (MODO_FAT) ROUTES.splice(0, ROUTES.length, // painel do faturista: menu próprio, só consulta
+  { id: 'inicio', title: 'Início', sub: 'Alertas, prazos e valores das suas unidades', icon: 'home', view: 'inicio', filters: true, grupo: 'Meu trabalho' },
+  { id: 'cronogramas', title: 'Cronograma', sub: 'Prazos de entrega dos convênios', icon: 'calendar', view: 'cronogramas', filters: true },
+  { id: 'previsoes', title: 'Notas e pagamentos', sub: 'Remessas, notas fiscais e previsões de pagamento', icon: 'money', view: 'previsoes', filters: true },
+  { id: 'nao-conformidades', title: 'Não conformidades', sub: 'NCs das suas unidades vindas do Repasse Médico', icon: 'alert', view: 'naoConformidades', grupo: 'Acompanhamento' },
+  { id: 'entrada', title: 'Minhas unidades', sub: 'Quem está usando e as pastas das suas unidades', icon: 'building', view: 'fatEntrada', grupo: 'Ajuda' },
+  { id: 'orientacoes', title: 'Orientações', sub: 'Orientações do coordenador e como usar o painel', icon: 'info', view: 'fatOrientacoes' });
 /* Telas abertas no topo: Início fica fixo; no máximo 8, e a aberta há mais tempo fecha sozinha. */
 const Guias = (() => {
   const MAX = 8; let lista = [];
@@ -4361,10 +4552,10 @@ const Router = {
     const { route, tab } = this.current();
     document.getElementById('page-title').textContent = route.title;
     document.getElementById('page-title').title = route.sub;
-    const aj = document.getElementById('btn-ajuda'), sec = Guia.daTela(route.id, tab); aj.hidden = !sec;
+    const aj = document.getElementById('btn-ajuda'), sec = MODO_FAT ? null : Guia.daTela(route.id, tab); aj.hidden = !sec;
     if (sec) { aj.href = '#/guia/' + sec.id; aj.setAttribute('aria-label', `Como usar esta tela: ${sec.titulo}`); aj.onclick = () => { UIState.guiaBusca = ''; }; }
     Guias.abrir(route, tab);
-    document.title = `${route.title} · Central do Faturamento`;
+    document.title = `${route.title} · ${MODO_FAT ? 'Painel do Faturista' : 'Central do Faturamento'}`;
     const fEl = document.getElementById('filters'); if (route.filters) Filtros.render(fEl); else fEl.innerHTML = '';
     const view = document.getElementById('view'), act = document.getElementById('page-actions');
     act.innerHTML = '';
@@ -4386,6 +4577,12 @@ const App = {
     document.getElementById('sb-foot').innerHTML = `<div class="pronto" title="Pronto">Pronto</div><strong>Processamento local</strong><p>Dados salvos só neste navegador.</p><div><span>Última sincronização</span><b>${imps[0] ? U.fmtDateTime(imps[0].ts) : 'nunca'}</b></div><div><span>Último backup</span><b>${c.ultimoBackup ? U.fmtDateTime(c.ultimoBackup) : 'nunca'}</b></div>`;
     document.getElementById('brand-versao').textContent = 'v' + APP_VERSION;
     document.getElementById('oper').textContent = c.operador || 'Operador não informado';
+    if (MODO_FAT) {
+      const o = document.getElementById('oper'); o.textContent = c.operador ? `Faturista: ${c.operador} · trocar` : 'Faturista não informado'; o.href = '#/entrada';
+      document.getElementById('sb-foot').innerHTML = `<div class="pronto">Pronto</div><strong>Só consulta</strong><p>Dados lidos da pasta da unidade.</p><div><span>Dados de</span><b>${c.painelDados ? U.fmtDateTime(c.painelDados) : '—'}</b></div>`;
+      let f = document.getElementById('fat-faixa'); if (!f) { f = document.createElement('div'); f.id = 'fat-faixa'; o.parentNode.insertBefore(f, o); f.onclick = async ev => { if (ev.target.closest('[data-fp-top]')) { await Painel.carregar(true); Router.render(); } }; }
+      f.innerHTML = Painel.faixaTopo();
+    }
   },
   async firstRun() {
     if (Data.get('config', 'app')) return;
@@ -4398,6 +4595,11 @@ const App = {
   },
   async boot() {
     try {
+      if (MODO_FAT) {
+        Painel.instalarMemoria(); document.querySelector('.brand-nome b').textContent = 'Painel do Faturista'; document.querySelector('.topbar .eyebrow').textContent = 'Faturista'; document.body.classList.add('modo-fat');
+        const l = await Painel.carregar(); if (!l.some(x => !x.erro)) location.hash = '#/entrada';
+        Router.start(); return;
+      }
       await DB.open(); await Data.loadAll();
       await App.firstRun();
       Cal.setHolidays(Data.all('feriados'));
@@ -4413,7 +4615,7 @@ const App = {
   },
 };
 window.addEventListener('error', e => { try { UI.toast('Erro inesperado: ' + (e.message || ''), 'erro'); } catch (_) {} });
-window.addEventListener('unhandledrejection', e => { try { UI.toast('Erro inesperado: ' + (e.reason?.message || e.reason || ''), 'erro'); } catch (_) {} });
+window.addEventListener('unhandledrejection', e => { try { if (MODO_FAT && e.reason?.message === Painel.SO_CONSULTA) { e.preventDefault(); return UI.toast(Painel.SO_CONSULTA, 'warn', 7000); } UI.toast('Erro inesperado: ' + (e.reason?.message || e.reason || ''), 'erro'); } catch (_) {} });
 /* ============================== INSTALAÇÃO (PWA) ==============================
    Só no site publicado: aberta pelo arquivo (file://), a ferramenta segue igual, sem instalação.
    O sw.js guarda uma cópia para abrir sem internet; com internet, vale sempre a versão publicada. */
