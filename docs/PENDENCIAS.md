@@ -75,7 +75,8 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Esperar a tela de NCs do Repasse ficar pronta: os campos ainda estão mudando.
 - Como é hoje no Repasse: um arquivo por competência, `02 - Não conformidades/nao_conformidades.json` na pasta do mês, com unidade, convênio, natureza e situação de cada NC. A Central só leria esse arquivo, nunca gravaria nele.
 - Depende do item 5 (ler pastas).
-- Decidido em 30/12/2026: o nome do paciente, que existe no arquivo, **fica de fora** da Central e do painel do faturista; mostrar só o ID do atendimento. Cuidar também dos textos livres (detalhe e observações), que podem trazer o nome.
+- Decidido em 30/12/2026 (troca a decisão anterior do mesmo dia): **mostrar o nome do paciente** nas NCs, junto com o ID do atendimento, para facilitar a pesquisa dos laudos. CPF continua de fora.
+- Cuidados propostos: o nome vale só para as NCs (da exportação do Power BI continuam só totais); seguir o prazo do Repasse (nome apagado depois de 60 dias, no padrão), também no arquivo do faturista; cada faturista vê só as NCs das unidades dele; backup sem os nomes, ou com aviso; nunca no GitHub.
 - A confirmar: abrir exceção na regra de independência só para essa leitura (código continua separado); quais NCs vão para o faturista (convênio, particular, correção de prestador) e se ele responde ou só consulta.
 
 ### Item 6 — Mesmo visual do Repasse Médico (parte 1 aprovada em 23/12/2026)
