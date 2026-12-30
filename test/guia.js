@@ -19,7 +19,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
       const s = await p.evaluate(id => { const s = Guia.SECOES.find(x => x.rota === id && x.grupo !== 'comece' && x.grupo !== 'consulta'); return s && (s.abas || []).map(a => a.slice(0, 2)); }, t.id);
       if (!s) semSecao.push(t.nome); else if (JSON.stringify(s) !== JSON.stringify(abas)) abasErradas.push(`${t.nome}: tela ${JSON.stringify(abas)}, guia ${JSON.stringify(s)}`);
     }
-    ok(telas.length === 6 && !semSecao.length, 'toda tela do menu está no guia ' + semSecao); ok(!abasErradas.length, 'abas do guia iguais às das telas ' + abasErradas.join(' | '));
+    ok(telas.length === 7 && !semSecao.length, 'toda tela do menu está no guia ' + semSecao); ok(!abasErradas.length, 'abas do guia iguais às das telas ' + abasErradas.join(' | '));
 
     // Links, situações e nomes entre «»
     const g = await p.evaluate(() => ({ ids: Guia.SECOES.map(s => s.id), txt: JSON.stringify(Guia.SECOES), rotas: Guia.SECOES.map(s => s.rota).filter(Boolean), sinais: Object.fromEntries(Guia.SECOES.flatMap(s => s.sinais || []).map(([, g, l]) => [g, l.map(x => x[0]).sort()])), st: Object.fromEntries(['pag', 'nf', 'entrega'].map(k => [k, Object.keys(ST[k]).sort()])) }));
@@ -38,12 +38,12 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
       if ((await p.textContent('.gu-cab h2')) !== titulo || (await p.locator('.gu-item.on').count()) !== 1 || /undefined|null|\*\*[\p{L}\d]|\]\(|\[object/u.test(t) || t.length < 400) ruins.push(id);
       if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], `guia-${id}.png`), fullPage: true });
     }
-    ok(g.ids.length === 13 && !ruins.length, 'as 13 seções abrem com o texto inteiro ' + ruins);
+    ok(g.ids.length === 14 && !ruins.length, 'as 14 seções abrem com o texto inteiro ' + ruins);
     await ir('guia/planilha'); ok(await p.locator('#gu-sec .tbl tbody tr').count() === await p.evaluate(() => Leitura.PADRAO.length), 'planilha padrão mostra todas as colunas');
     ok((await p.textContent('.gu-cab .chip')).includes('v' + await p.evaluate(() => Guia.ATUALIZADO)) && await p.evaluate(() => Guia.ATUALIZADO.localeCompare(APP_VERSION, 'en', { numeric: true }) <= 0), 'versão da última atualização à vista');
 
     // Navegação
-    await ir('guia'); ok((await p.textContent('.gu-cab h2')) === 'O mês em 6 passos' && (await lista()).length === 13, 'abre em «O mês em 6 passos», com o índice completo');
+    await ir('guia'); ok((await p.textContent('.gu-cab h2')) === 'O mês em 6 passos' && (await lista()).length === 14, 'abre em «O mês em 6 passos», com o índice completo');
     await p.evaluate(() => window.scrollTo(0, 500)); await p.locator('.gu-item', { hasText: 'Previsões de pagamento' }).click(); await p.waitForTimeout(80);
     ok(await p.evaluate(() => location.hash === '#/guia/previsoes' && window.scrollY === 0), 'escolher no índice abre a seção no alto');
     await p.locator('.gu-def a', { hasText: 'Conferência com o MV' }).click(); await p.waitForTimeout(80); ok((await p.evaluate(() => location.hash)) === '#/previsoes/conferencia', 'nome da aba leva à aba');
@@ -60,7 +60,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
       await p.evaluate(() => { UIState.guiaBusca = 'xyzxyz'; });
     }
     ok(!semAjuda.length, '«?» abre o guia na seção de cada tela, e a guia do topo volta para a mesma aba ' + semAjuda);
-    const sobrando = []; for (const r of ['guia', 'procedimentos', 'nao-conformidades', 'indicadores']) { await ir(r); if (await p.locator('#btn-ajuda').isVisible()) sobrando.push(r); }
+    const sobrando = []; for (const r of ['guia', 'procedimentos', 'indicadores']) { await ir(r); if (await p.locator('#btn-ajuda').isVisible()) sobrando.push(r); }
     ok(!sobrando.length, '«?» não aparece no próprio guia nem nas telas futuras ' + sobrando); await p.evaluate(() => { UIState.guiaBusca = ''; });
 
     // Busca: sem acento, em qualquer parte do texto, com a resposta já aberta
@@ -68,7 +68,7 @@ const ok = (v, t) => { if (!v) falhas++; console.log((v ? '✔ ' : '✘ ') + t);
     await p.fill('#gu-q', 'duas pessoas'); ok((await lista()).join() === 'Instalar, backup e outro computador' && await p.locator('.gu-faq[open]').count() === 1, 'busca acha a pergunta e abre a resposta');
     await p.fill('#gu-q', 'competencia estimada'); ok((await lista()).includes('Previsões de pagamento'), 'busca sem acento');
     await p.fill('#gu-q', 'xyzxyz'); ok((await lista()).length === 0 && (await p.textContent('#gu-lista')).includes('Nada encontrado'), 'busca sem resultado avisa');
-    await p.fill('#gu-q', ''); ok((await lista()).length === 13 && await p.evaluate(() => document.activeElement.id) === 'gu-q', 'limpar a busca traz tudo de volta');
+    await p.fill('#gu-q', ''); ok((await lista()).length === 14 && await p.evaluate(() => document.activeElement.id) === 'gu-q', 'limpar a busca traz tudo de volta');
 
     await p.setViewportSize({ width: 800, height: 900 }); await p.waitForTimeout(150); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'cabe em janela estreita');
     ok(!er.length, 'sem erros ' + er);

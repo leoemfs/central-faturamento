@@ -12,7 +12,7 @@
 | 7 | Baixa em lote de recebimentos e entregas | M | feita na v0.7.0; falta conferir com os dados reais |
 | 8 | Avisos na área superior, como no Repasse Médico | M | pedido em 30/12/2026; prévia antes |
 | 9 | Painel do faturista (link próprio, telas simples) | G | pedido em 30/12/2026; prévia aprovada em 30/12/2026; depende do item 5; construir em sessão própria |
-| 10 | Tela de Não conformidades, lendo as NCs do Repasse Médico | G | pedido em 30/12/2026; prévia simples aprovada em 30/12/2026; construir em sessão própria |
+| 10 | Tela de Não conformidades, lendo as NCs do Repasse Médico | G | feita na v0.9.0 (30/12/2026); falta conferir com a pasta real do Repasse |
 
 ### Ordem recomendada dos pedidos de 30/12/2026 (a aprovar)
 Uma sessão por etapa, cada uma com prévia antes:
@@ -43,7 +43,11 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Exemplos: verde «Planilhas sincronizadas» (Sincronizar agora); amarelo «planilha não encontrada» (Indicar arquivo); vermelho «3 alertas críticos» (Ver).
 - Os avisos de planilha e pasta dependem do item 5.
 
-### Item 10 — Não conformidades vindas do Repasse Médico (prévia aprovada em 30/12/2026)
+### Item 10 — Não conformidades vindas do Repasse Médico (feito na v0.9.0, 30/12/2026)
+- **Feito na v0.9.0**: tela com Resumo, Lista de NCs e Pasta do Repasse; «Ligar pasta do Repasse» (o navegador lembra) e «Selecionar pasta» (lê uma vez). Teste: `node test/nc.js`.
+- Valor retido = NCs abertas ou em tratativa que impactam o pagamento (regularizadas, em ressalva e não procede ficam fora).
+- Situação nova cadastrada no Repasse que não seja aberta, ressalva, regularizada ou não procede conta como «em tratativa».
+- Pedido ao Repasse: gravar no arquivo os nomes das situações e naturezas (`situacoes` e `naturezas`, lista de `{id, nome}`). Sem eles, a Central usa os nomes de hoje ou o código.
 - Pedido (Leonardo, 30/12/2026): criar a tela de Não conformidades (hoje «futuro» no menu) para receber as NCs do Repasse Médico. A pasta de NCs do Repasse é mais estável que as pastas das unidades.
 - Prévia simples aprovada («ficou bom»): `previas/nc-central/1-resumo-v1.png` e `2-lista-v1.png` nos arquivos do projeto. Abas **Resumo** (totais por situação, valor retido, quadros por unidade, natureza e faturista), **Lista de NCs** e **Pasta do Repasse**. Faixa no topo com a origem, a data da leitura e «Sincronizar agora».
 - Como funciona: a pessoa indica uma vez a pasta raiz do Repasse; no «Sincronizar», a Central acha «AAAA-MM - Mês › 02 - Não conformidades › nao_conformidades.json» de cada competência e **só lê** (nunca grava nessa pasta). Conferir o `schema` do arquivo (`repasse-medico/nao-conformidades-sync`) e avisar se o formato mudar, em vez de ler errado.
@@ -52,7 +56,8 @@ Uma sessão por etapa, cada uma com prévia antes:
 - Situações e naturezas vêm com o nome do arquivo (o cadastro delas está mudando no Repasse); não fixar a lista no código.
 - **Futuro** (Leonardo, 30/12/2026): NCs vindas da **conciliação**. Já prever o campo «Origem» (Repasse, Conciliação) na lista e no filtro, e uma faixa por origem.
 - Depois: levar as NCs de cada unidade ao painel do faturista (item 9).
-- **Falta o Leonardo autorizar** a exceção à regra «independente» do `CLAUDE.md` (só a leitura desse arquivo).
+- Exceção à regra «independente» do `CLAUDE.md` autorizada pelo Leonardo em 30/12/2026 (só a leitura desse arquivo).
+- Observação livre: **não é guardada** até o Leonardo decidir (pode ter dado de paciente).
 
 ### Item 9 — Painel do faturista (prévia aprovada em 30/12/2026)
 - Pedido: a Central continua sendo o painel do coordenador; o faturista abre um link com telas mais simples, escolhe a unidade dele (às vezes mais de uma, com vários convênios) e vê controle, indicadores, guia de uso, recomendações e orientações do coordenador.
@@ -171,7 +176,7 @@ Anteriores:
 ## Decidido
 - Baixa em lote: o valor recebido fica **vazio**; remessa já paga não pode ser marcada; data no futuro não é aceita; observações antigas são mantidas; uma linha de histórico por registro; «Desfazer» por 12 segundos, sem mexer no que foi mudado depois.
 - Alertas agrupados: «ciente» no grupo inteiro só para atenção e informativos, com confirmação da quantidade; críticos continuam um a um.
-- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js`, `node test/guia.js` e `node test/vinculo.js`.
+- v0.4.1: a ferramenta pode ser instalada como aplicativo (PWA) e abre sem internet; com internet, vale sempre a versão publicada. Ao lançar versão, rodar `node test/pwa.js`, `node test/alertas.js`, `node test/visual.js`, `node test/uso.js`, `node test/lote.js`, `node test/guia.js`, `node test/vinculo.js` e `node test/nc.js`.
 - Repositório **público**, para publicar a ferramenta. Vão só código e documentação; antes de publicar, conferir se não há dado real no HTML, nas imagens e nos testes.
 - Do arquivo local para o site: fazer backup no arquivo e restaurar no site (o navegador separa os dados por endereço).
 - Planilha padrão obrigatória a partir de 2027; até lá, as atuais continuam sendo lidas.
