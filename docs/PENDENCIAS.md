@@ -14,6 +14,10 @@
 ### Item 5 — Conectar pastas (proposta, a aprovar na prévia)
 - Parte 1: escolher a pasta uma vez, a ferramenta lembrar dela e um botão «Atualizar da pasta» listar as planilhas novas ou alteradas, com a prévia de importação de sempre. Backup do dia gravado na pasta.
 - Parte 2: base compartilhada entre duas pessoas, com escolha nos conflitos.
+- **Uma pasta por unidade** (pedido em 30/12/2026; amplia a parte 1): não existe pasta central, cada unidade tem a sua.
+  - Ligar a pasta de cada unidade uma vez; «Atualizar das pastas» procura planilhas novas ou alteradas em todas e abre a prévia de sempre.
+  - Quadro por unidade: pasta ligada ou não, data da última planilha e situação (em dia, sem atualização há X dias, falta ligar). Fazer depois das pastas; juntar com o «Quadro por unidade» das Sugestões.
+  - A confirmar com o Leonardo: ele acessa as pastas de todas as unidades pelo computador dele, ou alguma planilha chega por e-mail ou Teams? De quanto em quanto tempo cada unidade deve atualizar (define o atraso)?
 - Nunca apagar, mover ou alterar as planilhas dos faturistas. Continua possível importar escolhendo arquivos.
 - O navegador pode pedir para liberar o acesso de novo ao reabrir.
 
