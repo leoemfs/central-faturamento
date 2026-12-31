@@ -53,6 +53,7 @@ Uma sessão por etapa, cada uma com prévia antes:
 - **Feito na v0.9.0**: tela com Resumo, Lista de NCs e Pasta do Repasse; «Ligar pasta do Repasse» (o navegador lembra) e «Selecionar pasta» (lê uma vez). Teste: `node test/nc.js`.
 - Valor retido = NCs abertas ou em tratativa que impactam o pagamento (regularizadas, em ressalva e não procede ficam fora).
 - Situação nova cadastrada no Repasse que não seja aberta, ressalva, regularizada ou não procede conta como «em tratativa».
+- **v0.10.2** (pedido de 30/12/2026): ao ligar uma pasta que não é a raiz (mês, NCs ou ano), a Central avisa que só lerá aquele pedaço e pede a raiz; a aba Pasta do Repasse e a faixa avisam enquanto estiver assim.
 - **v0.10.1** (pedido de 30/12/2026): «Exportar planilha» na Lista de NCs, no esquema da planilha de NCs do Repasse (abas, colunas, cores, nome do arquivo), importável no Repasse. Nome do paciente e observação saem vazios. A Central passou a guardar título do laudo/estudo, médico e prestadores, para o Repasse reconhecer a mesma NC e não repetir (conferido com a importação do Repasse v3.0.0-alpha.121). NC sem número do atendimento pode repetir: a Central avisa. Em ressalva e Não procede ficam fora das abas, como no Repasse.
 - **v0.9.1**: lê `situacoes` [{id, nome, base}] e `naturezas` [{id, nome}] do arquivo; os totais seguem a `base`. Sem esses campos, nomes padrão.
 - Pedido (Leonardo, 30/12/2026): criar a tela de Não conformidades (hoje «futuro» no menu) para receber as NCs do Repasse Médico. A pasta de NCs do Repasse é mais estável que as pastas das unidades.
