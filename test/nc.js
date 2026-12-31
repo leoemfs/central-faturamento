@@ -73,6 +73,10 @@ const arquivo = (comp, itens, extra = {}) => JSON.stringify({ schema: 'repasse-m
     // Pasta do Repasse: só entra nas pastas do caminho
     await ir('nao-conformidades/pasta'); ok((await p.locator('[data-t="arqs"] tbody tr').count()) === 2, 'aba Pasta do Repasse lista os arquivos lidos');
     ok(await p.evaluate(() => ['02 - Repasse 2026', '2026-12 - Dezembro', '02 - Não conformidades', 'Competências', 'Comp_12-2026'].every(NC.pastaDoCaminho) && !['01 - Sistema', '05 - Relatórios de repasse MV', '04 - Planilhas de conferência'].some(NC.pastaDoCaminho)), 'busca só nas pastas de ano, mês e NCs');
+    ok(await p.evaluate(() => ['', 'App repasse médico', 'Repasse'].every(n => NC.tipoPasta(n) === 'raiz') && NC.tipoPasta('2026-12 - Dezembro') === 'mes' && NC.tipoPasta('02 - Não conformidades') === 'nc' && NC.tipoPasta('03 - Repasse 2027') === 'ano'), 'reconhece pasta raiz, de ano, de mês e de NCs');
+    ok(await p.evaluate(() => NC.pastaDoCaminho('03 - Repasse 2027') && NC.pastaDoCaminho('2027-01 - Janeiro')), 'a raiz acha também as competências de 2027');
+    await p.evaluate(async () => { await Config.set({ ncSync: { ...Config.get().ncSync, pasta: '02 - Não conformidades' } }, { audit: false }); }); await ir('nao-conformidades/resumo'); await ir('nao-conformidades/pasta');
+    ok((await p.textContent('#view')).includes('A pasta ligada é a pasta de NCs de uma competência só') && (await p.textContent('.nc-faixa')).includes('só um pedaço'), 'pasta de um mês ligada: aviso para trocar pela raiz');
     ok(await p.evaluate(() => DB.STORES.ncs === 'id'), 'NCs entram no backup (tabela ncs)');
     if (process.argv[2]) for (const t of ['resumo', 'lista', 'pasta']) { await ir('nao-conformidades/' + t); await p.screenshot({ path: path.join(process.argv[2], `nc-${t}.png`), fullPage: true }); }
     ok(!er.length, 'sem erros no console ' + er.join(' | '));

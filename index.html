@@ -3738,9 +3738,14 @@ const NC = (() => {
   async function pastaGuardada() { try { const d = await abrirPastas(); return await new Promise(res => { const q = d.transaction('pastas').objectStore('pastas').get('repasse'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (_) { return null; } }
   async function guardarPasta(h) { const d = await abrirPastas(); await new Promise((res, rej) => { const t = d.transaction('pastas', 'readwrite'); t.objectStore('pastas').put(h, 'repasse'); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
   const podeLigar = () => typeof window.showDirectoryPicker === 'function';
+  // Que pasta foi escolhida: a raiz lê todos os meses (e os anos novos, como «03 - Repasse 2027»); as outras, só uma parte.
+  const tipoPasta = nome => { const n = U.norm(nome); return /NAO CONFORMIDADES/.test(n) ? 'nc' : /^\d{4}[- ]\d{2}( |$)/.test(n) || /^COMP_?\d{2}-\d{4}/.test(n) ? 'mes' : /REPASSE \d{4}$/.test(n) || n === 'COMPETENCIAS' ? 'ano' : 'raiz'; };
+  const avisoPasta = nome => ({ nc: 'é a pasta de NCs de uma competência só', mes: 'é a pasta de uma competência só', ano: 'é a pasta de um ano só' }[tipoPasta(nome)] || '');
   async function ligar() {
     if (!podeLigar()) { UI.toast('Este navegador não deixa ligar pastas. Use «Selecionar pasta» na aba Pasta do Repasse.', 'warn', 7000); return false; }
     let h; try { h = await window.showDirectoryPicker({ id: 'repasse-medico', mode: 'read' }); } catch (e) { if (e.name !== 'AbortError') UI.toast(e.message, 'erro'); return false; }
+    const av = avisoPasta(h.name);
+    if (av && !(await UI.confirm(`<p>«${U.esc(h.name)}» ${av}. Assim a Central só lê esse pedaço e os outros meses ficam de fora.</p><p>Para ler <b>todos os meses</b>, inclusive os anos novos, escolha a <b>pasta raiz</b> do Repasse: a que tem «01 - Sistema» e «02 - Repasse 2026».</p>`, { title: 'Esta pasta não é a raiz', ok: 'Ligar mesmo assim' }))) return false;
     await guardarPasta(h); await Config.set({ ncSync: { ...(meta() || {}), pasta: h.name } }, { audit: false });
     UI.toast(`Pasta «${h.name}» ligada. Lendo as NCs…`, 'info'); return sincronizar();
   }
@@ -3795,7 +3800,7 @@ const NC = (() => {
     const m = meta(), es = U.esc;
     if (!m?.lidoEm) return `<div class="card nc-faixa"><span class="nc-bola off"></span><div style="flex:1;min-width:0"><b>Nenhuma NC lida ainda</b><div class="muted small">Ligue a pasta raiz do Repasse Médico. A Central só lê o arquivo de NCs de cada competência; nunca grava nessa pasta.</div></div><button class="btn btn-primary btn-sm" data-nc="ligar">Ligar pasta do Repasse</button></div>`;
     const arqs = Object.values(m.arquivos || {}).sort((a, b) => b.competencia.localeCompare(a.competencia)), ult = arqs[0], n = todas().filter(x => x.origem === 'repasse').length;
-    return `<div class="card nc-faixa"><span class="nc-bola ${m.avisos?.length ? 'warn' : ''}"></span><div style="flex:1;min-width:0"><b>NCs lidas da pasta do Repasse Médico</b> · ${U.fmtDateTime(m.lidoEm)} · ${U.plural(n, 'NC')} de ${U.plural(arqs.length, 'competência')}${m.avisos?.length ? ` · <a href="#/nao-conformidades/pasta">${U.plural(m.avisos.length, 'aviso')}</a>` : ''}
+    return `<div class="card nc-faixa"><span class="nc-bola ${m.avisos?.length || avisoPasta(m.pasta || '') ? 'warn' : ''}"></span><div style="flex:1;min-width:0"><b>NCs lidas da pasta do Repasse Médico</b> · ${U.fmtDateTime(m.lidoEm)} · ${U.plural(n, 'NC')} de ${U.plural(arqs.length, 'competência')}${m.avisos?.length ? ` · <a href="#/nao-conformidades/pasta">${U.plural(m.avisos.length, 'aviso')}</a>` : ''}${m.pasta && avisoPasta(m.pasta) ? ` · <a href="#/nao-conformidades/pasta">só um pedaço da pasta está ligado</a>` : ''}
       <div class="muted small">${ult ? es(ult.caminho) + ' · ' : ''}<b>só leitura</b>: a Central nunca grava nessa pasta. Nome do paciente não é guardado.</div></div><button class="btn btn-sm" data-nc="sinc">Sincronizar agora</button></div>`;
   }
   function filtros(comps, comp) {
@@ -3879,7 +3884,8 @@ const NC = (() => {
     const m = meta() || {}, es = U.esc, arqs = Object.values(m.arquivos || {}).sort((a, b) => b.competencia.localeCompare(a.competencia));
     b.innerHTML = `<div class="card"><div class="card-h"><h3>Pasta do Repasse Médico</h3></div><div class="card-b" style="display:flex;flex-direction:column;gap:12px">
         <div>${m.pasta ? `Pasta ligada: <b>${es(m.pasta)}</b>` : 'Nenhuma pasta ligada.'} ${m.lidoEm ? `<span class="muted">· última leitura em ${U.fmtDateTime(m.lidoEm)}</span>` : ''}</div>
-        <p class="muted small">Escolha a pasta raiz do Repasse Médico (a que tem «02 - Repasse 2026»). A Central procura «AAAA-MM - Mês › 02 - Não conformidades › ${ARQ}» de cada competência e <b>só lê</b>. Mudanças nas NCs continuam sendo feitas no Repasse.</p>
+        ${m.pasta && avisoPasta(m.pasta) ? UI.banner('warn', 'alert', `A pasta ligada ${avisoPasta(m.pasta)}.`, ' Os outros meses não são lidos. Clique em «Trocar pasta» e escolha a pasta raiz do Repasse (a que tem «01 - Sistema» e «02 - Repasse 2026»).') : ''}
+        <p class="muted small">Escolha a pasta raiz do Repasse Médico (a que tem «01 - Sistema» e «02 - Repasse 2026»), não a pasta de um mês. Ligada uma vez, ela serve para todos os meses e anos, inclusive «03 - Repasse 2027». A Central procura «AAAA-MM - Mês › 02 - Não conformidades › ${ARQ}» de cada competência e <b>só lê</b>. Mudanças nas NCs continuam sendo feitas no Repasse.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" data-nc="ligar">${icon('file')} ${m.pasta ? 'Trocar pasta' : 'Ligar pasta do Repasse'}</button>${m.pasta ? `<button class="btn" data-nc="sinc">${icon('sync')} Sincronizar NCs</button>` : ''}
           <label class="btn">${icon('upload')} Selecionar pasta<input type="file" id="nc-dir" webkitdirectory multiple hidden></label></div>
         <p class="muted small">«Selecionar pasta» lê uma vez, sem ligar: serve para o navegador que não deixa ligar pastas.</p></div></div>
@@ -3997,7 +4003,7 @@ const NC = (() => {
     const semId = l.filter(n => grupo(n.situacao) !== 'ressalva' && !n.idAtendimento).length;
     U.download(p.nome, p.blob); UI.toast(`Planilha com ${U.plural(p.n, 'NC')} baixada.${semId ? ` ${U.plural(semId, 'NC', 'NCs')} sem número do atendimento: se importar no Repasse, ${semId === 1 ? 'ela pode aparecer repetida' : 'elas podem aparecer repetidas'}.` : ''}`, semId ? 'warn' : 'ok', semId ? 9000 : 4200);
   }
-  return { SCHEMA, ARQ, SIT, NAT, lerArquivo, aplicar, lerArquivos, ligar, sincronizar, tela, grupo, retido, nomeSit, nomeNat, pastaDoCaminho, planilha, exportar };
+  return { SCHEMA, ARQ, SIT, NAT, lerArquivo, aplicar, lerArquivos, ligar, sincronizar, tela, grupo, retido, nomeSit, nomeNat, pastaDoCaminho, planilha, exportar, tipoPasta };
 })();
 
 /* ============================== Guia: GUIA DE USO ==============================
@@ -4259,7 +4265,7 @@ const Guia = (() => {
     { id: 'nao-conformidades', grupo: 'mes', titulo: 'Não conformidades', rota: 'nao-conformidades',
       resumo: 'Mostra as **não conformidades (NCs) do Repasse Médico**, lidas da pasta do Repasse. Aqui é **só leitura**: para mudar uma NC, use o Repasse Médico.',
       passos: [
-        ['Ligue a pasta do Repasse uma vez', 'Clique em «Ligar pasta do Repasse» e escolha a pasta raiz do Repasse Médico (a que tem «02 - Repasse 2026»). O navegador lembra dela.'],
+        ['Ligue a pasta do Repasse uma vez', 'Clique em «Ligar pasta do Repasse» e escolha a **pasta raiz** do Repasse Médico (a que tem «01 - Sistema» e «02 - Repasse 2026»), não a pasta de um mês. O navegador lembra dela, e ela serve para todos os meses e anos. Se escolher a pasta de um mês, a Central avisa.'],
         ['Traga as NCs', 'Clique em «Sincronizar NCs». A Central procura o arquivo de NCs de cada competência e mostra quantas leu. Se o navegador perguntar, escolha «Permitir».'],
         ['Veja o resumo', 'Em [Resumo](#/nao-conformidades/resumo), os totais por situação, o valor retido e os quadros por unidade, natureza e responsável. Clicar numa linha abre a lista filtrada.'],
         ['Consulte a lista', 'Em [Lista de NCs](#/nao-conformidades/lista), clique numa NC para ver o histórico. O botão «CSV» baixa a lista dos filtros atuais.'],
@@ -4281,6 +4287,7 @@ const Guia = (() => {
         ['O nome do paciente fica guardado?', 'Não. Fica só o número do atendimento. A observação livre da NC também não vem.'],
         ['Mudei uma NC no Repasse e aqui não mudou.', 'Clique em «Sincronizar agora». A Central só enxerga o que estava no arquivo na hora da leitura.'],
         ['A planilha exportada apaga algo no Repasse?', 'Não. A importação do Repasse só acrescenta: reconhece a NC que já existe pelo atendimento, data e título e não mexe nela. A NC **sem número do atendimento** pode aparecer repetida; a Central avisa quando houver.'],
+        ['Liguei a pasta de um mês. Como troco?', 'Na aba [Pasta do Repasse](#/nao-conformidades/pasta), clique em «Trocar pasta» e escolha a pasta raiz. As NCs já lidas continuam.'],
         ['Meu navegador não deixa ligar a pasta.', 'Na aba [Pasta do Repasse](#/nao-conformidades/pasta), use «Selecionar pasta». Ela lê uma vez, sem ligar.'],
       ],
       cuidados: ['Se aparecer aviso de **formato novo**, a Central não lê aquele arquivo, para não mostrar dado errado. Atualize a Central.'] },
